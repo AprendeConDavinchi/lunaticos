@@ -175,6 +175,18 @@ body.spectral #game{filter:saturate(.45) brightness(1.08) hue-rotate(-12deg)}bod
 .acch{display:flex;align-items:center;gap:12px;margin-bottom:12px}.acch b{font-size:20px;display:block}.acch small{opacity:.7}
 .accst{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:8px 10px;border-radius:10px;background:rgba(75,224,138,.12);color:#9ff0c0;margin-bottom:12px}.accst.bad{background:rgba(255,77,94,.14);color:#ffb0b8}
 .accrow{display:flex;gap:8px}.accrow button{flex:1;white-space:nowrap;font-size:13px;padding-left:8px;padding-right:8px}.accout{width:100%;margin-top:10px}
+#pubPick{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06)}#pubPick button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:10px;border:1px solid transparent;background:none;color:#b8c4e0;font:700 14px Fredoka,Arial,sans-serif;cursor:pointer}
+#pubPick button.on{background:#2f3b74;color:#fff;border-color:rgba(111,220,255,.45)}#pubHint{font-size:11.5px;color:#9aa6c4;margin:-2px 0 2px}
+#btnRooms{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.sdesc{display:block;font-size:11px;opacity:.65;font-weight:500;margin-top:2px}
+#roomsBox{z-index:60}.roomsp{position:relative;width:min(640px,95vw);max-height:88vh;display:flex;flex-direction:column;padding:20px 22px 18px;border-radius:22px}
+.roomsp h3{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--title)}.roomsp h3 #roomsUpd{margin-left:6px;padding:6px 9px;border-radius:10px}#roomsUpd.spin svg{animation:rspin .6s linear infinite}@keyframes rspin{to{transform:rotate(360deg)}}
+.rsub{font-size:12.5px;opacity:.7;margin:4px 0 12px}#roomsList{overflow:auto;display:grid;gap:10px;padding-right:4px}
+.rcard2{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.04);display:grid;gap:9px}.rcard2.busy{opacity:.55}
+.rtop{display:flex;align-items:center;gap:10px}.rav svg{width:40px;height:40px;display:block}.rname{flex:1;min-width:0}.rname b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rname small{opacity:.65;font-size:11.5px;letter-spacing:1px}
+.rpl{text-align:right;font-size:13px;color:#b8c4e0}.rpl b{font-size:22px;color:#fff;font-family:var(--title)}.rpl small{display:block;font-size:10.5px;opacity:.7}
+.rchips{display:flex;flex-wrap:wrap;gap:5px}.rchips span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:3px 8px;border-radius:999px;background:rgba(111,220,255,.1);color:#cfe9ff}
+.rjoin{justify-self:end;padding:8px 18px}.rempty{display:grid;place-items:center;gap:8px;text-align:center;padding:30px 10px;color:#b8c4e0}.rempty b{color:#fff;font-size:16px}.rempty span{font-size:13px;opacity:.8;max-width:360px}
 #trackArrow{position:fixed;z-index:9;color:#7df0ff;pointer-events:none;filter:drop-shadow(0 0 6px #000);transform-origin:center}
 body.nolock[data-view=pov] #game canvas{cursor:none}
 #fpsBox{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:80;font:600 12px/1 Inter,system-ui,sans-serif;color:#cfd8f0;background:rgba(5,8,18,.65);padding:5px 9px;border-radius:8px;pointer-events:none;display:none}#fpsBox b{font-size:14px}
@@ -5897,37 +5909,41 @@ function menuErr(t){$('#menuErr').textContent=t}
 function createRoom(tries=0){
  if(typeof Peer==='undefined'){menuErr('No se pudo cargar la librería de red. Revisa tu conexión.');return}
  mode='host';const code=genCode();menuErr('Creando sala…');
+ let started=false;
+ // la sala arranca cuando PeerJS responde; si tarda o falla, arranca igual solo con la red de reserva
+ const start=id=>{if(started||S.phase!=='menu'||mode!=='host')return;started=true;ME.id=id;S.hostId=id;S.code=code;init3D();hostInit();S.settings.pub=!!store.get('pubPref',false);NET.roomSecret=newTok()+newTok();
+  hostAddPlayer(ME.id,ME.name,ME.look,false);S.players[ME.id].pp=id;H.order=[ME.id];H.tok={};H.tok[ME.id]=newTok();sessSave(code,ME.id,H.tok[ME.id]);rlHostStart(code);enterLobby();roomsPublish(true)};
+ setTimeout(()=>start('h'+newTok().slice(0,10)),7000);
  iceCfg().then(()=>{
  peer=new Peer(PREFIX+code,peerOpts());vpeer=peer;
- peer.on('open',id=>{ME.id=id;S.hostId=id;S.code=code;init3D();hostInit();hostAddPlayer(ME.id,ME.name,ME.look,false);S.players[ME.id].pp=id;H.order=[ME.id];H.tok={};H.tok[ME.id]=newTok();sessSave(code,ME.id,H.tok[ME.id]);enterLobby()});
+ peer.on('open',id=>start(id));
  peer.on('error',e=>{
-  if(e.type==='unavailable-id'&&tries<5&&S.phase==='menu'){peer.destroy();createRoom(tries+1);return}
-  if(S.phase==='menu')menuErr('Error al crear la sala ('+e.type+').');else if(e.type!=='peer-unavailable')console.warn('red',e.type);
+  if(e.type==='unavailable-id'&&tries<5&&S.phase==='menu'&&!started){started=true;peer.destroy();mode=null;createRoom(tries+1);return}
+  if(S.phase!=='menu'&&e.type!=='peer-unavailable')console.warn('red',e.type);
  });
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(peer.disconnected&&!peer.destroyed)peer.reconnect()}catch(e){}},800)});
  hostListen(peer)});
 }
 function joinRoom(code,sess){
  if(typeof Peer==='undefined'){menuErr('No se pudo cargar la librería de red. Revisa tu conexión.');return}
- mode='client';menuErr(sess?'Volviendo a la sala…':'Conectando…');S.code=code;
+ mode='client';menuErr(sess?'Volviendo a la sala…':'Conectando…');S.code=code;NET.viaRelay=false;
+ let opened=false,relayed=false,pc=null;const race={won:null};const hello=()=>sess?{t:'rejoin',pid:sess.pid,tok:sess.tok,name:ME.name,look:ME.look}:{t:'join',name:ME.name,look:ME.look};
+ // si la conexión directa no llega a tiempo (o la sala solo está en la red de reserva), se entra por la red de reserva
+ const viaRelay=()=>{if(opened||relayed||S.phase!=='menu'||mode!=='client')return;relayed=true;NET.viaRelay=true;
+  ME.id=sess?sess.pid:(ME.id&&!/^me$/.test(ME.id)?ME.id:'r'+newTok().slice(0,10));menuErr('Conectando por la red de reserva…');connectHost(code,hello(),()=>{opened=true},true,race)};
+ setTimeout(viaRelay,6000);
+ setTimeout(()=>{if(!opened&&S.phase==='menu'&&mode==='client')menuErr('La sala '+code+' no responde. Comprueba el código y que el anfitrión siga dentro.')},22000);
  iceCfg().then(()=>{
  peer=new Peer(peerOpts());vpeer=peer;
- let opened=false;
- peer.on('open',id=>{
-  ME.id=sess?sess.pid:id;
-  connectHost(code,sess?{t:'rejoin',pid:sess.pid,tok:sess.tok,name:ME.name,look:ME.look}:{t:'join',name:ME.name,look:ME.look},()=>{opened=true});
- });
- peer.on('error',e=>{
-  if(e.type==='peer-unavailable'){if(S.phase==='menu'){menuErr('No existe ninguna sala con el código '+code+'.');mode=null;sessClear();try{peer.destroy()}catch(x){}}}
-  else if(S.phase==='menu')menuErr('Error de conexión ('+e.type+').');
- });
+ peer.on('open',id=>{if(relayed)return;ME.id=sess?sess.pid:id;pc=connectHost(code,hello(),()=>{opened=true;NET.viaRelay=false},false,race)});
+ peer.on('error',e=>{if(S.phase==='menu'&&!opened)viaRelay()});
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(peer.disconnected&&!peer.destroyed)peer.reconnect()}catch(e){}},800)});
- setTimeout(()=>{if(!opened&&S.phase==='menu'&&mode==='client')menuErr('No responde la sala. Revisa el código.')},9000)});
+ });
 }
-function connectHost(code,hello,onOpen){
- const c=peer.connect(PREFIX+code,{reliable:true});if(!c)return null;
- c.on('open',()=>{if(onOpen)onOpen();if(hostConn&&hostConn!==c){try{hostConn.close()}catch(e){}}hostConn=c;NET.lastRx=now();c.send(hello)});
- c.on('data',m=>{if(c!==hostConn)return;NET.lastRx=now();if(m&&typeof m==='object')applyEv(m)});
+function connectHost(code,hello,onOpen,relay,race){
+ const c=relay?rlClientConn(code,ME.id):(peer&&!peer.destroyed?peer.connect(PREFIX+code,{reliable:true}):null);if(!c)return null;
+ c.on('open',()=>{if(race){if(race.won&&race.won!==c){try{c.close()}catch(e){}return}race.won=c}if(onOpen)onOpen();menuErr('');if(!relay)NET.viaRelay=false;if(hostConn&&hostConn!==c){try{hostConn.close()}catch(e){}}hostConn=c;NET.lastRx=now();c.send(hello)});
+ c.on('data',m=>{if(c!==hostConn)return;NET.lastRx=now();if(m&&m.t==='rejoinme'){const s=store.get('sess',null);c.send({t:'rejoin',pid:ME.id,tok:s&&s.tok,name:ME.name,look:ME.look});return}if(m&&typeof m==='object')applyEv(m)});
  c.on('close',()=>{if(c===hostConn)onHostLost()});
  c.on('error',()=>{});
  return c}
@@ -5999,7 +6015,10 @@ function hostBeginCount(){if(S.phase!=='lobby'||H.countAt)return;if(Object.keys(
 function hostCancelCount(){if(!H.countAt)return;H.countAt=0;bcast({t:'count',ms:0})}
 // sitio alrededor de la mesa: con más gente, un corro más grande para no estar pegados
 const seatR=n=>Math.min(CUR_MAP===2?3:3.3,2.6+Math.max(0,n-5)*.12);
-function hostStart(){H.countAt=0;S.countdown=0;applyMap(S.settings.map|0);
+function hostStart(){H.countAt=0;S.countdown=0;
+ // aviso: el anfitrión va a cargar el mapa y puede quedarse unos segundos sin contestar
+ if(mode==='host'){try{sendOthers({t:'busy',ms:35000});if(typeof rlFlush==='function')rlFlush()}catch(e){}}
+ applyMap(S.settings.map|0);
  const ids=Object.keys(S.players);const n=ids.length;
  if(n<3){toast('Hacen falta al menos 3 jugadores.');return}
  const st=S.settings;
@@ -6346,6 +6365,7 @@ function applyEv(m){
  case 'off':if(S.players[m.id])S.players[m.id].off=!!m.off;break;
  case 'sync':resync(m);break;
  case 'hostleave':NET.hostLeft=true;setTimeout(()=>{if(mode==='client'&&hostConn){const c=hostConn;hostConn=null;try{c.close()}catch(e){}onHostLost()}},400);break;
+ case 'busy':NET.busyUntil=now()+(m.ms||30000);break;
  case 'hb':break;
  case 'you':resetPriv();PRIV.role=m.role;PRIV.tasks=m.tasks.map(id=>({id,steps:(TDEF[id]||{steps:[id]}).steps.slice(),step:0,done:false,waitUntil:0}));PRIV.mates=m.mates||[];PRIV.dict=m.dict||null;PRIV.killReadyAt=now()+(m.killMs||0);PRIV.abReadyAt=now()+(m.abMs||0);PRIV.own=!!m.dict;break;
  case 'start':
@@ -8145,9 +8165,9 @@ const MODEKEYS=['ventUses','gmFinal','taskSec','imp','speed','impSpeed','vision'
 const MODEPRESET={0:{imp:1,speed:1,impSpeed:1,vision:1,impVision:1.4,killCd:25,killDist:1,tasks:4,longTasks:2,gmTime:240,emerg:1,emergCd:15,disc:15,vote:45},
  1:{ventUses:3,gmFinal:60,taskSec:4,imp:1,speed:1,impSpeed:1.25,vision:1,impVision:1.5,killCd:25,killDist:1,tasks:5,longTasks:1,gmTime:300,emerg:1,emergCd:15,disc:15,vote:45},
  2:{gmFinal:60,taskSec:4,imp:1,speed:1,impSpeed:1.1,vision:1,impVision:1.2,killCd:10,killDist:1,tasks:4,longTasks:1,gmTime:240,emerg:1,emergCd:15,disc:15,vote:45}};
-const MODECATS={0:{modo:['gm','map','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],roles:1,rcfg:1,test:['bots','testRole']},
- 1:{modo:['gm','map','gmTime','gmFinal','modeinfo'],general:['speed','impSpeed','vision','impVision','ventUses','ventTime','voice'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']},
- 2:{modo:['gm','map','gmTime','modeinfo'],general:['speed','impSpeed','vision','impVision','voice'],imp:['killCd','killDist'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']}};
+const MODECATS={0:{modo:['gm','map','pub','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],roles:1,rcfg:1,test:['bots','testRole']},
+ 1:{modo:['gm','map','pub','gmTime','gmFinal','modeinfo'],general:['speed','impSpeed','vision','impVision','ventUses','ventTime','voice'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']},
+ 2:{modo:['gm','map','pub','gmTime','modeinfo'],general:['speed','impSpeed','vision','impVision','voice'],imp:['killCd','killDist'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']}};
 function stepName(k){const gm=S.settings.gm|0;if(gm===1)return{impSpeed:'Velocidad del buscador',impVision:'Visión del buscador'}[k]||STEPS[k].n;if(gm===2)return{impSpeed:'Velocidad de los infectados',impVision:'Visión de los infectados',killCd:'Recarga de contagio',killDist:'Distancia para contagiar'}[k]||STEPS[k].n;return STEPS[k].n}
 function switchMode(nv){const s=S.settings,ov=s.gm|0;if(nv===ov)return;s.prof=s.prof||{};
  s.prof[ov]=Object.fromEntries(MODEKEYS.map(k=>[k,s[k]]));Object.assign(s,MODEPRESET[nv],s.prof[nv]||{});s.gm=nv;
@@ -8173,6 +8193,7 @@ function renderLaptop(){
    h+='</div>'}
  }else for(const k of (MC[lapCat]&&MC[lapCat].length?MC[lapCat]:CATKEYS[lapCat])||[]){
   if(STEPS[k])h+=`<div class="srow"><span>${stepName(k)}</span><div class="stepper"><button data-k="${k}" data-d="-1" ${host?'':'disabled'}>−</button><output>${fmtStep(k,s[k])}</output><button data-k="${k}" data-d="1" ${host?'':'disabled'}>+</button></div></div>`;
+  else if(k==='pub'){if(!test)h+=`<div class="srow"><span>${ico('globe',16)} Partida pública <small class="sdesc">${s.pub?'Sale en «Partidas públicas»: puede entrar cualquiera.':'Privada: solo entra quien tenga el código.'}</small></span><button class="toggle ${s.pub?'on':''}" data-t="pub" ${host?'':'disabled'}><i></i></button></div>`}
   else if(k==='confirm'||k==='anon')h+=`<div class="srow"><span>${k==='confirm'?'Revelar si el expulsado era impostor':'Votos anónimos'}</span><button class="toggle ${s[k]?'on':''}" data-t="${k}" ${host?'':'disabled'}><i></i></button></div>`;
   else if(k==='modeinfo')h+=`<div class="gminfo">${[['Clásico','Impostores, roles especiales, reuniones y votaciones.'],['Escondite','El buscador se transforma durante 10 s y sale a cazar (recarga de 1 s). Cada tarea quita tiempo al marcador. En el tiempo final, el buscador ve dónde estáis cada 5 s.'],['Infección','Un infectado contagia a los demás al tocarlos. Cada tarea quita tiempo al marcador. Si queda alguien sano al acabar, gana la tripulación.']].map((x,i)=>`<div class="${(s.gm|0)===i?'on':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
   else if(k==='testRole')h+=`<div class="srow col"><span>Tu rol en la prueba</span><div class="rolepick">${(s.gm==1?['random','crew','impostor']:s.gm==2?['random','crew','infectado']:['random',...Object.keys(ROLES).filter(r=>r!=='infectado')]).map(r=>`<button data-tr="${r}" class="${s.testRole===r?'on':''}">${r==='random'?ico('gear',18)+'Aleatorio':ico(ROLES[r].i,18)+(s.gm==1&&r==='impostor'?'Buscador':ROLES[r].n)}</button>`).join('')}</div></div>`;
@@ -8267,7 +8288,7 @@ function renderLobbySets(){const s=S.settings;if(!s)return;const k=JSON.stringif
  const keys=['gm','map','gmTime','imp','speed','impSpeed','killCd','tasks','longTasks','disc','vote'].filter(k=>k==='gm'||k==='map'||modeShows(k));
  const gmn=s.gm|0;const short={gm:'Modo',map:'Mapa',gmTime:'Duración',imp:'Impostores',speed:'Velocidad tripulación',impSpeed:gmn===1?'Velocidad buscador':gmn===2?'Velocidad infectados':'Velocidad impostores',killCd:gmn===2?'Recarga de contagio':'Recarga de matar',tasks:'Tareas cortas',longTasks:'Tareas largas',disc:'Debate',vote:'Votación'};
  const roles=Object.keys(s.roles||{}).filter(r=>s.roles[r]&&ROLES[r]).map(r=>ROLES[r].n);
- $('#lSets').innerHTML=keys.filter(k=>STEPS[k]&&s[k]!=null).map(k=>`<span>${short[k]}</span><b>${fmtStep(k,s[k])}</b>`).join('')+(gmn?`<div class="roles">${gmn===1?'Buscador con recarga de 1 s · sin reuniones':'1 infectado al empezar · sin reuniones'}</div>`:`<div class="roles">${roles.length?'Roles: '+esc(roles.join(', ')):'Sin roles especiales'}</div>`)}
+ $('#lSets').innerHTML=(mode!=='test'?`<span>Sala</span><b>${s.pub?'Pública':'Privada'}</b>`:'')+keys.filter(k=>STEPS[k]&&s[k]!=null).map(k=>`<span>${short[k]}</span><b>${fmtStep(k,s[k])}</b>`).join('')+(gmn?`<div class="roles">${gmn===1?'Buscador con recarga de 1 s · sin reuniones':'1 infectado al empezar · sin reuniones'}</div>`:`<div class="roles">${roles.length?'Roles: '+esc(roles.join(', ')):'Sin roles especiales'}</div>`)}
 // guardar ajustes (anfitrión): anuncia lo que ha cambiado
 let LAPSNAP=null;
 function settingsDiff(a,b){const out=[];
@@ -8502,7 +8523,7 @@ function cTag(txt){const el=$('#cine');const d=document.createElement('div');d.c
 function cType(txt,start=.6,cps=26){const el=$('#cine');const d=document.createElement('div');d.className='ctype';el.appendChild(d);let shown=0;CN.tick.push(t=>{const n=Math.max(0,Math.min(txt.length,Math.floor((t-start)*cps)));if(n>shown){shown=n;d.textContent=txt.slice(0,n);if(txt[n-1]!==' ')P('type',{v:.18,rate:rnd(.9,1.2)})}});return d}
 
 // ---------- motor de reproducción ----------
-CN.play=function(spec){
+CN.play=function(spec){netBusy(25000);
  return new Promise(res=>{
   if(!renderer){res(false);return}cnInit();if(CN.on)cnEnd(false);
   const sc=new THREE.Scene();CN.sc=sc;CN.ps=new Parts(sc,2600,true);CN.sm=new Parts(sc,900,false);CN.deb=new Debris(sc,500,false);CN.gdeb=new Debris(sc,500,true);
@@ -9873,7 +9894,9 @@ function sessLoad(){const s=store.get('sess',null);return s&&s.code&&Date.now()-
 setInterval(()=>{const s=store.get('sess',null);if(s&&(S.phase==='play'||S.phase==='meeting'||S.phase==='lobby'||S.phase==='end')&&mode!=='test'){s.ts=Date.now();store.set('sess',s)}},10000);
 // ---- anfitrión: conexiones ----
 function hostListen(pr){pr.on('connection',conn=>{conn.on('data',m=>hostConnData(conn,m));conn.on('close',()=>hostConnClose(conn));conn.on('error',()=>{})})}
-function hostConnData(conn,m){if(!m||typeof m!=='object')return;conn._rx=now();
+// las cinemáticas pueden dejar el navegador ocupado unos segundos: se avisa para que nadie piense que se ha ido
+function netBusy(ms){try{if(mode==='host')sendOthers({t:'busy',ms});else if(mode==='client')sendToHost({t:'busy',ms});if(typeof rlFlush==='function')rlFlush()}catch(e){}}
+function hostConnData(conn,m){if(!m||typeof m!=='object')return;conn._rx=now();if(m.t==='busy'){conn._busy=now()+(m.ms|0);return}
  if(m.t==='join'){
   if(S.phase!=='lobby'){conn.send({t:'error',text:'La partida ya ha empezado. Espera a que vuelvan al lobby.'});setTimeout(()=>conn.close(),500);return}
   if(Object.keys(S.players).length>=MAXP){conn.send({t:'error',text:'La sala está llena (máximo 20).'});setTimeout(()=>conn.close(),500);return}
@@ -9887,7 +9910,9 @@ function hostConnData(conn,m){if(!m||typeof m!=='object')return;conn._rx=now();
    sendTo(pid,syncFor(pid));bcast({t:'off',id:pid,off:false});if(was)hostSys(`${p.name} ha vuelto.`);succUpdate();if(S.phase==='lobby')pushLobby();return}
   if(S.phase==='lobby'){m.t='join';return hostConnData(conn,m)}
   conn.send({t:'error',text:'Ya no estás en esta partida. Espera a que vuelvan al lobby y vuelve a entrar.'});setTimeout(()=>conn.close(),500);return}
- const pid=conn._pid;if(pid&&conns[pid]===conn)hostRecv(pid,m)}
+ const pid=conn._pid;if(pid&&conns[pid]===conn)hostRecv(pid,m);
+ // alguien de la red de reserva sigue hablando pero su conexión se dio por perdida: que vuelva a presentarse
+ else if(conn._relay&&!conn._askRe){conn._askRe=1;conn.send({t:'rejoinme'})}}
 function hostConnClose(conn){const pid=conn._pid;if(!pid||conns[pid]!==conn)return;delete conns[pid];hostLost(pid)}
 function hostLost(pid){const p=S.players[pid];if(!p||p.gone||p.bot)return;
  if(H.leaving&&H.leaving[pid]){hostDrop(pid);succUpdate();return}
@@ -9897,11 +9922,13 @@ function succUpdate(){if(!H)return;const s=(H.order||[]).find(id=>id!==ME.id&&S.
  if(s!==H.succ){H.succ=s;bcast({t:'succ',id:s})}}
 function hSnap(){return JSON.parse(JSON.stringify(H,(k,v)=>k==='timers'?undefined:v))}
 function netHostTick(t){if(mode!=='host')return;
+ // si el propio navegador se ha quedado congelado un rato (cargando el mapa, pestaña en segundo plano…), no se echa a nadie por eso
+ if(NET.hTick&&t-NET.hTick>3000)for(const id in conns)conns[id]._rx=t;NET.hTick=t;
  for(const id in H.grace)if(t>=H.grace[id]){delete H.grace[id];const p=S.players[id];if(p&&p.off){hostDrop(id);succUpdate()}}
  if(t-NET.hbAt>1000){NET.hbAt=t;sendOthers({t:'hb'});
   // conexiones mudas (wifi caído sin aviso): se dan por perdidas a los 9 s
-  for(const id in conns){const c=conns[id];if(c._rx&&t-c._rx>20000){delete conns[id];c._pid=null;try{c.close()}catch(e){}hostLost(id)}}}
- if(H.succ&&t-NET.bkAt>1500){NET.bkAt=t;sendTo(H.succ,{t:'bk',ts:t,h:hSnap()})}}
+  for(const id in conns){const c=conns[id];if(c._rx&&t-c._rx>Math.max(20000,(c._busy||0)-t)){delete conns[id];c._pid=null;try{c.close()}catch(e){}hostLost(id)}}}
+ if(H.succ&&t-NET.bkAt>(conns[H.succ]&&conns[H.succ]._relay?5000:1500)){NET.bkAt=t;sendTo(H.succ,{t:'bk',ts:t,h:hSnap()})}}
 // todo lo que necesita alguien que vuelve a entrar
 function syncFor(pid){const h=H.p[pid]||{},t=now(),role=h.role;
  const imps=Object.keys(H.p).filter(id=>H.p[id].role&&ROLES[H.p[id].role]&&ROLES[H.p[id].role].team==='imp');
@@ -9938,19 +9965,22 @@ function reconnectLoop(){if(NET.rc)return;const rc=NET.rc={t0:now(),n:0};const s
  const step=()=>{if(NET.rc!==rc||mode!=='client')return;
   if(now()-rc.t0>45000){NET.rc=null;netBox(false);fatal('No se ha podido volver a la sala. Puede que la partida se haya cerrado.');return}
   rc.n++;$('#netTries')&&($('#netTries').textContent=`Intento ${rc.n}`);
+  // por la red de reserva (o si la directa falla varias veces)
+  if(NET.viaRelay||rc.n>4){NET.viaRelay=true;connectHost(S.code,{t:'rejoin',pid:ME.id,tok:sess&&sess.tok,name:ME.name,look:ME.look},null,true);setTimeout(step,3000);return}
   if(!peer||peer.destroyed){iceCfg().then(()=>{peer=new Peer(peerOpts());peer.on('error',()=>{});peer.on('open',()=>{vpeer=peer})});setTimeout(step,2000);return}
   if(peer.disconnected){try{peer.reconnect()}catch(e){}setTimeout(step,1500);return}
   connectHost(S.code,{t:'rejoin',pid:ME.id,tok:sess&&sess.tok,name:ME.name,look:ME.look});
   setTimeout(step,2500)};
  setTimeout(step,NET.hostLeft?300:1200)}
 // latido del cliente y detección de anfitrión mudo
-setInterval(()=>{if(mode!=='client'||!hostConn||!hostConn.open)return;try{hostConn.send({t:'hb'})}catch(e){}
- if(NET.lastRx&&now()-NET.lastRx>(NET.hostLeft?1500:12000)&&S.phase!=='menu'){const c=hostConn;hostConn=null;try{c.close()}catch(e){}onHostLost()}},1000);
+setInterval(()=>{const tt=now();if(NET.cTick&&tt-NET.cTick>3000&&NET.lastRx)NET.lastRx=tt;NET.cTick=tt;if(mode!=='client'||!hostConn||!hostConn.open)return;try{hostConn.send({t:'hb'})}catch(e){}
+ if(NET.lastRx&&now()-NET.lastRx>(NET.hostLeft?1500:Math.max(20000,(NET.busyUntil||0)-now()))&&S.phase!=='menu'){const c=hostConn;hostConn=null;try{c.close()}catch(e){}onHostLost()}},1000);
 // ---- el sucesor se convierte en anfitrión ----
 function promote(){mode='host';const oldHost=S.hostId;netBox(true,'El anfitrión se ha ido. Ahora el anfitrión eres tú: preparando la sala…');
- let tries=0;const claim=()=>{iceCfg().then(()=>{const hp=new Peer(PREFIX+S.code,peerOpts());
-  hp.on('open',()=>{vpeer=vpeer||peer;peer=hp;hostListen(hp);becomeHost(oldHost);hp.on('disconnected',()=>{setTimeout(()=>{try{if(hp.disconnected&&!hp.destroyed)hp.reconnect()}catch(e){}},800)})});
-  hp.on('error',e=>{if(e.type==='unavailable-id'&&tries++<30){try{hp.destroy()}catch(x){}setTimeout(claim,1000)}else if(e.type==='unavailable-id'){netBox(false);fatal('No se ha podido recuperar la sala.')}})})};claim()}
+ let tries=0,became=false;const go=()=>{if(became||mode!=='host')return;became=true;becomeHost(oldHost)};setTimeout(go,7000);
+ const claim=()=>{iceCfg().then(()=>{const hp=new Peer(PREFIX+S.code,peerOpts());
+  hp.on('open',()=>{vpeer=vpeer||peer;peer=hp;hostListen(hp);go();hp.on('disconnected',()=>{setTimeout(()=>{try{if(hp.disconnected&&!hp.destroyed)hp.reconnect()}catch(e){}},800)})});
+  hp.on('error',e=>{if(e.type==='unavailable-id'&&tries++<30){try{hp.destroy()}catch(x){}setTimeout(claim,1000)}})})};claim()}
 const TIMEK=new Set(['sabReadyAt','gmEnd','countAt','huntAt','pingAt','lastMeetingEnd','voteStart','end','until','resumeAt','killReadyAt','abReadyAt','postReadyAt','bittenAt','waitUntil','chatAt','voteAt','chaseT','at']);
 function shiftTimes(o,d,k){if(!o||typeof o!=='object')return;for(const key in o){const v=o[key];if(typeof v==='number'){if((TIMEK.has(key)||k==='doorCd'||k==='grace')&&v>1000&&v<1e14)o[key]=v+d}else if(typeof v==='object')shiftTimes(v,d,key)}}
 function becomeHost(oldHost){
@@ -9958,6 +9988,7 @@ function becomeHost(oldHost){
  else{H={p:{},meeting:null,sab:null,sabReadyAt:now()+15000,lastMeetingEnd:now(),botSeq:0,timers:[],order:Object.keys(S.players),tok:{},grace:{},succ:null};for(const id in S.players)H.p[id]=hp0()}
  H.order=H.order||[];H.tok=H.tok||{};H.grace=H.grace||{};H.leaving=H.leaving||{};if(!HOSTTICK)HOSTTICK=setInterval(hostTick,100);
  for(const k in conns)delete conns[k];S.hostId=ME.id;S.succ=null;H.succ=null;H.order=H.order.filter(id=>id!==oldHost);
+ RL.cconn=null;rlHostStart(S.code);NET.viaRelay=false;if(!NET.roomSecret)NET.roomSecret=newTok()+newTok();setTimeout(()=>roomsPublish(true),1500);
  // el antiguo anfitrión se va de la partida
  if(oldHost&&S.players[oldHost]){H.leaving[oldHost]=1;hostDrop(oldHost)}
  // los demás tienen 30 s para volver a conectarse al nuevo anfitrión
@@ -9982,7 +10013,7 @@ function clearBufs(){for(const id in S.players)delete S.players[id]._b}
 function rejoinUI(){const s=sessLoad();const b=$('#btnRejoin');if(!b)return;b.classList.toggle('hide',!s);if(s)b.innerHTML=ico('play',18)+` Volver a la sala ${esc(s.code)}`}
 setTimeout(()=>{const f=$('#menu .mform');if(!f)return;const b=document.createElement('button');b.id='btnRejoin';b.className='gold hide';f.prepend(b);b.onclick=()=>{const s=sessLoad();if(!s)return;ME.name=s.name||$('#nameIn').value.trim()||'Jugador';$('#nameIn').value=ME.name;joinRoom(s.code,s)};rejoinUI()},50);
 // si el anfitrión cierra la pestaña, avisa para que los demás no esperen
-addEventListener('pagehide',()=>{if(mode==='host'&&!NET.leaving){try{sendOthers({t:'hostleave'})}catch(e){}}});
+addEventListener('pagehide',()=>{if(mode==='host'&&!NET.leaving){try{sendOthers({t:'hostleave'});rlFlush()}catch(e){}}if(mode==='host')roomsUnpublish(true)});
 
 // =========================================================
 //  ALCANTARILLAS: entrar, moverse por dentro y salir cuando quieras
@@ -10458,6 +10489,115 @@ setTimeout(accSetup,0);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isShown('#accBox')){show('#accBox',false);e.stopImmediatePropagation()}},true);
 
 // =========================================================
+//  RED DE RESERVA (Supabase Realtime)
+//  Si la conexión directa entre navegadores (PeerJS) no funciona —redes del cole,
+//  datos móviles, routers estrictos o el servidor de PeerJS caído— los mensajes viajan
+//  por un canal de Supabase. El anfitrión siempre escucha también por aquí.
+//  Para no gastar mensajes, se agrupan y se envían como mucho 10 veces por segundo.
+// =========================================================
+const RL={ws:null,topic:null,ready:false,ref:0,jref:null,hb:0,queue:[],code:null,host:false,me:null,hconns:{},cconn:null,out:{},flushT:0,retry:0,want:false,status:'off'};
+const rlRef=()=>String(++RL.ref);
+function rlOpen(code){
+ if(RL.ws&&RL.code===code&&(RL.ws.readyState===0||RL.ws.readyState===1))return;
+ rlCloseWs();RL.code=code;RL.want=true;RL.topic='realtime:lun-'+code;RL.status='conectando';
+ let ws;try{ws=new WebSocket(window.__RL_WS||`${SUPA_URL.replace('https','wss')}/realtime/v1/websocket?apikey=${encodeURIComponent(SUPA_KEY)}&vsn=1.0.0`)}catch(e){RL.status='error';return}
+ RL.ws=ws;
+ ws.onopen=()=>{RL.jref=rlRef();ws.send(JSON.stringify({topic:RL.topic,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{enabled:false},private:false}},ref:RL.jref,join_ref:RL.jref}));
+  clearInterval(RL.hb);RL.hb=setInterval(()=>{if(ws.readyState===1)ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:rlRef()}))},25000)};
+ ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(m.event==='phx_reply'&&m.ref===RL.jref){if(m.payload&&m.payload.status==='ok'){RL.ready=true;RL.retry=0;RL.status='ok';const q=RL.queue.splice(0);for(const x of q)rlRaw(x);if(RL.cconn)RL.cconn._ready()}else{RL.status='rechazado';console.warn('relay join',m.payload)}return}
+  if(m.event==='broadcast'&&m.payload&&m.payload.event==='m')rlRecv(m.payload.payload)};
+ ws.onclose=()=>{if(RL.ws!==ws)return;RL.ready=false;clearInterval(RL.hb);RL.status='cortado';
+  // se ha caído el canal: las conexiones que iban por aquí se cierran (el juego ya sabe reconectar)
+  if(RL.cconn){const c=RL.cconn;RL.cconn=null;c._close()}for(const id in RL.hconns){const c=RL.hconns[id];delete RL.hconns[id];c._close()}
+  if(RL.want&&RL.retry<20){RL.retry++;setTimeout(()=>{if(RL.want&&RL.code)rlOpen(RL.code)},Math.min(8000,800*RL.retry))}};
+ ws.onerror=()=>{}}
+function rlCloseWs(){RL.ready=false;clearInterval(RL.hb);const w=RL.ws;RL.ws=null;if(w)try{w.close()}catch(e){}}
+function rlStop(){RL.want=false;RL.host=false;if(RL.cconn){try{RL.cconn.close()}catch(e){}}for(const id in RL.hconns){try{RL.hconns[id].close()}catch(e){}}rlCloseWs();RL.code=null;RL.status='off'}
+function rlRaw(p){if(!RL.ready||!RL.ws||RL.ws.readyState!==1){RL.queue.push(p);if(RL.queue.length>60)RL.queue.shift();return}
+ RL.ws.send(JSON.stringify({topic:RL.topic,event:'broadcast',payload:{type:'broadcast',event:'m',payload:p},ref:rlRef(),join_ref:RL.jref}))}
+// envío agrupado cada 100 ms
+function rlQueue(to,m){(RL.out[to]||(RL.out[to]=[])).push(m);if(!RL.flushT)RL.flushT=setTimeout(rlFlush,100)}
+function rlFlush(){RL.flushT=0;const o=RL.out;RL.out={};if(!Object.keys(o).length)return;
+ if(RL.host)rlRaw({f:'H',d:o});else for(const to in o)rlRaw({f:RL.me,to,b:o[to]})}
+function rlRecv(p){if(!p)return;
+ if(RL.host&&p.to==='H'&&p.f){let c=RL.hconns[p.f];
+  if(p.x){if(c){delete RL.hconns[p.f];c._close()}return}
+  if(!c){c=RL.hconns[p.f]=new RConn(p.f,true);c.open=true;if(RL.onConn)RL.onConn(c)}
+  for(const m of p.b||[]){if(m&&m.t==='knock'){c.send({t:'rejoinme'});continue}c._data(m)}return}
+ if(!RL.host&&p.f==='H'&&RL.cconn&&p.d){const mine=p.d[RL.me];if(mine)for(const m of mine)RL.cconn._data(m)}}
+// conexión que se comporta igual que una de PeerJS (open, send, close y eventos)
+class RConn{constructor(peer,hostSide){this.peer=peer;this.open=false;this._h={};this._relay=true;this._host=hostSide}
+ on(ev,fn){(this._h[ev]||(this._h[ev]=[])).push(fn);return this}
+ _emit(ev,a){for(const f of this._h[ev]||[])try{f(a)}catch(e){console.warn(e)}}
+ // en el lado del cliente, la conexión solo cuenta como abierta cuando el anfitrión contesta de verdad
+ _data(m){if(!this._host&&!this.open){if(m&&m.t==='rejoinme'){clearInterval(this._kt);this.open=true;this._emit('open')}return}this._emit('data',m)}
+ _ready(){if(this.open||this._kt)return;if(this._host){this.open=true;this._emit('open');return}const k=()=>{if(this.open||this._closed){clearInterval(this._kt);return}rlQueue('H',{t:'knock'})};k();this._kt=setInterval(k,2000)}
+ _close(){clearInterval(this._kt);if(this._closed)return;this._closed=true;this.open=false;this._emit('close')}
+ send(m){if(this._closed||(!this._host&&!this.open))return;if(this._host)rlQueue(this.peer,m);else rlQueue('H',m)}
+ close(){if(this._closed)return;if(this._host){delete RL.hconns[this.peer]}else{rlFlush();rlRaw({f:RL.me,to:'H',x:1});if(RL.cconn===this)RL.cconn=null}this._close()}}
+// anfitrión: escucha también por el canal de reserva
+function rlHostStart(code){RL.host=true;RL.me='H';RL.onConn=conn=>{conn.on('data',m=>hostConnData(conn,m));conn.on('close',()=>hostConnClose(conn))};rlOpen(code)}
+// cliente: conexión con el anfitrión a través del canal
+function rlClientConn(code,myId){RL.host=false;RL.me=myId;if(RL.cconn){try{RL.cconn._close()}catch(e){}}const c=new RConn('H',false);RL.cconn=c;rlOpen(code);if(RL.ready)setTimeout(()=>c._ready(),0);return c}
+
+// =========================================================
+//  PARTIDAS PÚBLICAS Y PRIVADAS
+//  El anfitrión de una sala pública la anuncia en Supabase cada pocos segundos.
+//  En el menú, «Partidas públicas» enseña la lista con sus ajustes principales.
+// =========================================================
+ICON.globe='<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5z"/>';
+ICON.refresh='<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/>';
+ICON.run='<circle cx="14" cy="4.8" r="1.8"/><path d="M7 20l3.2-5.2 3 2.2V21M10.2 14.8l1.3-5.3 3.6 2.6 3 .4M11.5 9.5 8 10.5l-1.5 3"/>';
+const ROOMS_PUB={on:false,t:0,last:''};
+function roomInfo(){const s=S.settings,hum=Object.values(S.players).filter(p=>!p.bot&&!p.gone);const host=S.players[ME.id];
+ return{v:1,host:host?host.name:ME.name,hc:host?host.color:0,n:hum.length,bots:Object.values(S.players).filter(p=>p.bot&&!p.gone).length,max:MAXP,ph:S.phase,
+  gm:s.gm|0,map:s.map|0,imp:s.imp,speed:s.speed,impSpeed:s.impSpeed,killCd:s.killCd,vision:s.vision,voice:s.voice|0,tasks:s.tasks,longTasks:s.longTasks,disc:s.disc,vote:s.vote,gmTime:s.gmTime,
+  roles:Object.keys(s.roles||{}).filter(r=>s.roles[r]).length}}
+async function roomsPublish(force){if(mode!=='host'||!S.code||S.code==='PRUEBA'||!NET.roomSecret)return;
+ if(!S.settings.pub){if(ROOMS_PUB.on)roomsUnpublish();return}
+ const info=roomInfo();const k=JSON.stringify(info);const t=Date.now();if(!force&&k===ROOMS_PUB.last&&t-ROOMS_PUB.t<12000)return;
+ ROOMS_PUB.t=t;ROOMS_PUB.last=k;try{await rpc('lun_room_put',{p_code:S.code,p_secret:NET.roomSecret,p_info:info});ROOMS_PUB.on=true}catch(e){if(e.message!=='sala_ocupada')console.warn('salas',e.message)}}
+function roomsUnpublish(keep){if(!ROOMS_PUB.on||!S.code||!NET.roomSecret)return;ROOMS_PUB.on=false;ROOMS_PUB.last='';rpc('lun_room_del',{p_code:S.code,p_secret:NET.roomSecret},keep).catch(()=>{})}
+setInterval(()=>{try{roomsPublish(false)}catch(e){}},2500);
+
+// ---------- menú: pública o privada antes de crear ----------
+function pubPickRender(){const el=$('#pubPick');if(!el)return;const pub=!!store.get('pubPref',false);
+ el.innerHTML=`<button data-pp="0" class="${pub?'':'on'}">${ico('lock',15)} Privada</button><button data-pp="1" class="${pub?'on':''}">${ico('globe',15)} Pública</button>`;
+ const h=$('#pubHint');if(h)h.textContent=pub?'Saldrá en la lista de partidas públicas: cualquiera podrá unirse.':'Solo entra quien tenga el código.'}
+// ---------- lista de partidas públicas ----------
+let roomsT=0;
+async function roomsLoad(){const box=$('#roomsList');if(!box)return;$('#roomsUpd').classList.add('spin');
+ try{const list=await rpc('lun_room_list',{});roomsRender(Array.isArray(list)?list:[])}catch(e){box.innerHTML=`<div class="rempty">${ico('alert',28)}<b>No se ha podido cargar la lista</b><span>${esc(accMsg(e))}</span></div>`}
+ setTimeout(()=>{const u=$('#roomsUpd');u&&u.classList.remove('spin')},300)}
+const GMN=['Clásico','Escondite','Infección'],MAPN=()=>MAPS.map(m=>m.n);
+function roomsRender(list){const box=$('#roomsList');
+ if(!list.length){box.innerHTML=`<div class="rempty">${ico('globe',34)}<b>Ahora mismo no hay partidas públicas</b><span>Crea una tú marcando «Pública» y aparecerá aquí para los demás.</span></div>`;return}
+ box.innerHTML=list.map(r=>{const i=r.info||{};const inGame=i.ph&&i.ph!=='lobby';const full=(i.n+(i.bots||0))>=(i.max||20);
+  const chips=[[i.gm===1?'eye':i.gm===2?'radiation':'knife',GMN[i.gm|0]||'Clásico'],['map',MAPN()[i.map|0]||'Base Selene'],
+   ...(i.gm===1?[['timer',Math.round((i.gmTime||240)/60)+' min']]:[['knife',(i.imp||1)+' impostor'+((i.imp|0)===1?'':'es')]]),
+   ['run','Velocidad '+(+i.speed||1)+'×'],...(i.gm===0?[['skull','Matar cada '+(i.killCd|0)+' s'],['mask',(i.roles|0)+' roles']]:[]),['check',(i.tasks|0)+'+'+(i.longTasks|0)+' tareas'],...(i.voice?[['mic','Chat de voz']]:[])];
+  return `<div class="rcard2 ${inGame||full?'busy':''}"><div class="rtop"><span class="rav">${avSvg(i.hc|0,40,false,0)}</span><div class="rname"><b>Sala de ${esc(i.host||'alguien')}</b><small>Código ${esc(r.code)}</small></div>
+   <div class="rpl"><b>${i.n|0}</b>/${i.max||20}${i.bots?`<small>+${i.bots} bots</small>`:''}</div></div>
+   <div class="rchips">${chips.map(([ic,t])=>`<span>${ico(ic,13)}${esc(t)}</span>`).join('')}</div>
+   <button class="gold rjoin" data-code="${esc(r.code)}" ${inGame||full?'disabled':''}>${inGame?'En partida…':full?'Llena':ico('play',16)+' Unirse'}</button></div>`}).join('')}
+function roomsOpen(){show('#roomsBox');$('#roomsList').innerHTML=`<div class="rempty"><div class="spin"></div><span>Buscando partidas…</span></div>`;roomsLoad();clearInterval(roomsT);roomsT=setInterval(()=>{if(isShown('#roomsBox'))roomsLoad();else clearInterval(roomsT)},5000)}
+function roomsSetup(){const f=$('#menu .mform');if(!f||$('#btnRooms'))return;
+ // selector pública / privada justo encima de «Crear sala»
+ const pick=document.createElement('div');pick.id='pubPick';const hint=document.createElement('div');hint.id='pubHint';
+ const create=$('#btnCreate');f.insertBefore(pick,create);f.insertBefore(hint,create);pubPickRender();
+ pick.onclick=e=>{const b=e.target.closest('[data-pp]');if(!b)return;store.set('pubPref',b.dataset.pp==='1');pubPickRender();P('click',{v:.3})};
+ const b=document.createElement('button');b.id='btnRooms';b.className='ghostb';b.innerHTML=`${ico('globe',18)} Partidas públicas`;
+ const row2=f.querySelector('.row2');f.insertBefore(b,row2);b.onclick=()=>{if(!readName())return;roomsOpen()};
+ const o=document.createElement('div');o.id='roomsBox';o.className='overlay dim hide';
+ o.innerHTML=`<div class="roomsp glass"><button class="mx" id="roomsX">${ico('close',18)}</button><h3>${ico('globe',22)} Partidas públicas<button class="ghostb" id="roomsUpd" title="Actualizar">${ico('refresh',16)}</button></h3><p class="rsub">Salas abiertas por otros jugadores. Se actualiza sola cada pocos segundos.</p><div id="roomsList"></div></div>`;
+ document.body.appendChild(o);
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('#roomsX')){show('#roomsBox',false);return}if(e.target.closest('#roomsUpd')){roomsLoad();return}
+  const j=e.target.closest('.rjoin');if(j&&!j.disabled){show('#roomsBox',false);if(!readName())return;joinRoom(j.dataset.code)}});}
+setTimeout(roomsSetup,30);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&isShown('#roomsBox')){show('#roomsBox',false);e.stopImmediatePropagation()}},true);
+
+// =========================================================
 //  MENÚ, TECLADO Y ARRANQUE
 // =========================================================
 $('#menuArt').innerHTML=menuArt();$('#menuCrew').innerHTML=menuCrew();
@@ -10528,7 +10668,7 @@ if('ontouchstart' in window||navigator.maxTouchPoints>0){document.body.classList
 setInterval(()=>{if(document.body.dataset.ph!==S.phase)setPhaseClass()},200);
 
 // para pruebas automáticas
-window.__L={EGG,addCoins:n=>addCoins(n),STATIONS_ALL:()=>[...STATIONS,...FIXES],get AV(){return AV},get cam(){return camera},applyView:v=>applyView(v),hostSab:(a,b)=>hostSab(a,b),ROLES,RC:(a,b)=>RC(a,b),SPEC,endGame:(w,r)=>endGame(w,r),applyEv:m=>applyEv(m),hostSetBots:n=>hostSetBots(n),get CUR_MAP(){return CUR_MAP},vt:()=>{try{voiceTick();return "ok"}catch(e){return String(e)}},vg:id=>voiceGain(id),get SNDctx(){return SND.ctx&&SND.ctx.state},get VOICE(){return VOICE},finishStation:s=>finishStation(s),castVote:id=>castVote(id),get TUT(){return TUT},get MT(){return MT},openWardrobe:()=>openWardrobe(),statAdd:(k,n)=>statAdd(k,n),thumb:(k,i,c)=>thumb(k,i,c),get yawv(){return +yaw.toFixed(3)},get PERF(){return typeof PERF!=="undefined"?PERF:null},get renderer(){return renderer},get scene(){return scene},get camera(){return camera},VENTS,PINGS,DOORBLOCK,CAMV,openAch,statAdd,get PRIVX(){return PRIV},chatTest:(f,t)=>lobbyChatAdd({from:f,text:t}),sysTest:t=>hostSys(t),DOORS,OBST,FX,CINE,CN,hostKill:(a,b)=>hostKill(a,b),setYaw:(y,p)=>{yaw=y;pitch=p},WALLITEMS,walk,thumb,makeAvatar,openTask,closeTask,S,get PRIV(){return PRIV},get H(){return H},get INTER(){return INTER},ME,hostStart,doAct,startMeeting,STMAP,FIXES,canStand,findPath,OBSTR,STATIONS,VENTS,openLaptop,openWardrobe,CH,PUZ};
+window.__L={EGG,RConn,RL,NET,get hostConn(){return hostConn},get conns(){return conns},addCoins:n=>addCoins(n),STATIONS_ALL:()=>[...STATIONS,...FIXES],get AV(){return AV},get cam(){return camera},applyView:v=>applyView(v),hostSab:(a,b)=>hostSab(a,b),ROLES,RC:(a,b)=>RC(a,b),SPEC,endGame:(w,r)=>endGame(w,r),applyEv:m=>applyEv(m),hostSetBots:n=>hostSetBots(n),get CUR_MAP(){return CUR_MAP},vt:()=>{try{voiceTick();return "ok"}catch(e){return String(e)}},vg:id=>voiceGain(id),get SNDctx(){return SND.ctx&&SND.ctx.state},get VOICE(){return VOICE},finishStation:s=>finishStation(s),castVote:id=>castVote(id),get TUT(){return TUT},get MT(){return MT},openWardrobe:()=>openWardrobe(),statAdd:(k,n)=>statAdd(k,n),thumb:(k,i,c)=>thumb(k,i,c),get yawv(){return +yaw.toFixed(3)},get PERF(){return typeof PERF!=="undefined"?PERF:null},get renderer(){return renderer},get scene(){return scene},get camera(){return camera},VENTS,PINGS,DOORBLOCK,CAMV,openAch,statAdd,get PRIVX(){return PRIV},chatTest:(f,t)=>lobbyChatAdd({from:f,text:t}),sysTest:t=>hostSys(t),DOORS,OBST,FX,CINE,CN,hostKill:(a,b)=>hostKill(a,b),setYaw:(y,p)=>{yaw=y;pitch=p},WALLITEMS,walk,thumb,makeAvatar,openTask,closeTask,S,get PRIV(){return PRIV},get H(){return H},get INTER(){return INTER},ME,hostStart,doAct,startMeeting,STMAP,FIXES,canStand,findPath,OBSTR,STATIONS,VENTS,openLaptop,openWardrobe,CH,PUZ};
 requestAnimationFrame(loop);
 
 }
