@@ -232,6 +232,20 @@ img.thl{background:radial-gradient(circle,rgba(160,120,80,.18),transparent 70%);
 .micBtn{position:relative;overflow:hidden}.micBtn .mlv{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--lv,0)*100%);background:#5dffa0;transition:width .08s}
 .micBtn.on{background:rgba(40,160,90,.55)!important;box-shadow:0 0 14px rgba(93,255,160,.45)}.micBtn.muted{background:rgba(160,40,50,.55)!important}
 .lbl.talk span::before{content:'';display:inline-block;width:8px;height:8px;margin:0 6px 0 -2px;border-radius:50%;background:#5dffa0;box-shadow:0 0 6px #5dffa0;vertical-align:1px;animation:pulse .5s infinite alternate}
+/* desafíos semanales y perfil */
+#weeklyBox{margin-bottom:12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(69,224,255,.12),rgba(36,98,255,.08));border:1px solid rgba(69,224,255,.3)}
+#weeklyBox .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}#weeklyBox .dh b{font-size:16px;color:#7fe9ff}#weeklyBox .dh small{color:#9aa6c4}#weeklyBox .dh b .ico{color:#45e0ff!important}
+#profBox{z-index:91}.profPnl{width:min(440px,94vw);padding:20px;position:relative}.pfh{display:flex;align-items:center;gap:14px;margin-bottom:14px}.pfh h3{margin:0;font-size:22px}.pfh small{color:#8f9bbd}
+.pfg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pfc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.06)}
+.pfc .ico{color:#45e0ff!important}.pfc b{font-size:18px}.pfc small{font-size:11px;color:#9fb0d0;text-align:center}.pff{margin:12px 0 0;font-size:13.5px;color:#c9d3f2;text-align:center}
+@media(max-width:420px){.pfg{grid-template-columns:repeat(2,1fr)}}
+/* mapa de la reunión */
+#meet .mchat{position:relative}#mMapBtn{display:inline-flex;align-items:center;gap:4px;margin-left:auto;margin-right:6px;padding:3px 9px;border-radius:999px;font-size:12px;background:rgba(69,224,255,.12);color:#9feeff;box-shadow:none;min-height:0}
+#mMapBtn.on{background:#45e0ff;color:#03202a}#mMapBtn .ico{color:inherit!important}
+#mMap{position:absolute;left:10px;right:10px;top:46px;bottom:62px;z-index:3;background:#0a1330;border-radius:14px;border:1px solid rgba(69,224,255,.35);display:flex;flex-direction:column;padding:8px;gap:6px}
+#mMapBtn+#mReplay{margin-left:0}#mMap.hide{display:none}#mMap canvas{width:100%;flex:1;min-height:0;object-fit:contain;cursor:pointer;border-radius:10px}#mMap p{margin:0;font-size:12px;color:#9fb4d8;display:flex;align-items:center;gap:6px}
+/* pista del cadáver */
+.mClue{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(69,224,255,.14);color:#9feeff;font-size:.92em}.mClue .ico{color:#45e0ff!important}
 /* menciones y cierre de sala */
 .msg.mention .mb{box-shadow:0 0 0 2px #ffd25e;background:rgba(255,210,94,.16)!important}
 #lClose{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 14px;border-radius:14px;border:1px solid rgba(255,181,71,.5);color:#ffd9a0;animation:pmIn .2s}
@@ -653,7 +667,7 @@ input[type=range]{accent-color:#45e0ff}
  <div class="mtop"><div id="mIcon" class="micon"></div><div id="mCaller"></div><div style="flex:1"><div id="mTitle"></div><div id="mSub"></div></div><button id="mLeave" title="Abandonar la partida" data-ico="exit" data-s="18"></button><div class="mtimer"><span id="mPhase"></span><div style="position:relative;width:46px;height:46px"><svg width="46" height="46"><circle cx="23" cy="23" r="18" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><circle id="mRing" cx="23" cy="23" r="18" fill="none" stroke="#45e0ff" stroke-width="5" stroke-dasharray="113" stroke-linecap="round"/></svg><span id="mTimerTxt"></span></div></div></div>
  <div class="mbody">
   <div class="mleft"><div id="mCards"></div><div class="mbot"><button id="mSkip" class="ghostb" data-ico="skip">Saltar voto</button><span id="mSkipCf" class="cf hide" style="position:static"><button class="yes">✓</button><button class="no">✕</button></span><span id="mSkipDots"></span><span id="mStatus"></span></div></div>
-  <div class="mchat"><div class="apph" data-ico="chat" data-s="16">Chat de la base<button id="mReplay" title="Mi repetición"></button></div><div id="mLog"></div><div id="mQuick"></div><div class="mrow2"><input id="mIn" maxlength="140" placeholder="Escribe un mensaje…"><button id="mPost" class="hide" title="Pegatinas"></button><button id="mSend" class="gold" title="Enviar"></button></div></div>
+  <div class="mchat"><div class="apph" data-ico="chat" data-s="16">Chat de la base<button id="mReplay" title="Mi repetición"></button></div><div id="mLog"></div><div class="mrow2"><input id="mIn" maxlength="140" placeholder="Escribe un mensaje…"><button id="mPost" class="hide" title="Pegatinas"></button><button id="mSend" class="gold" title="Enviar"></button></div></div>
  </div>
  <div id="mBanner" class="hide"></div>
 </div></div></div>
@@ -5392,15 +5406,17 @@ const ROLES={
  guardian:{n:'Guardián',team:'crew',i:'lock',ab:'Proteger sala',get d(){const n=RC('guardian','uses');return `${n===1?'Una vez':n+' veces'} por ronda proteges la sala en la que estás (F): hasta la próxima reunión nadie puede matar dentro, y si alguien lo intenta te enteras.`}},
  espia:{n:'Espía',team:'crew',i:'spy',ab:'Espiar',get d(){return `Cuando miras las cámaras no se enciende la luz roja. Con F ves durante ${RC('espia','dur')} s en el plano dónde está cada jugador (sin saber quién es).`}},
  dinamitero:{n:'Dinamitero',team:'imp',i:'bomb',kill:true,vent:true,ab:'Bomba',get d(){return `Impostor que planta bombas (F). Explotan a los ${RC('dinamitero','fuse')} segundos y eliminan a quien esté cerca.`}},
+ saboteador:{n:'Saboteador',team:'imp',i:'wrench',vent:true,get d(){return `Impostor que no puede eliminar a nadie, pero sabotea muchísimo más a menudo (espera del ${RC('saboteador','pct')} % de lo normal). Siembra el caos para que tus compañeros maten.`}},
  espectro:{n:'Espectro',team:'imp',i:'wisp',kill:true,vent:true,ab:'Desvanecerse',get d(){return `Impostor que se convierte en un fantasma invisible para todos (F) durante ${RC('espectro','dur')} s. Vuelve a aparecer donde esté al acabar el tiempo o cuando quiera (F otra vez).${RC('espectro','killInv')?'':' No puede matar mientras es invisible.'}`}},
  infectado:{n:'Infectado',team:'imp',i:'radiation',kill:true,d:'Toca a los supervivientes para contagiarlos (Q). Si todos acaban infectados, ganáis.'},
  bufon:{n:'Bufón',team:'neutral',i:'jester',d:'Ganas tú solo si consigues que te expulsen. ¡Haz el sospechoso sin pasarte!'},
  superviviente:{n:'Superviviente',team:'neutral',i:'vest',ab:'Chaleco',get d(){const n=RC('superviviente','uses');return `Ganas si sigues vivo al final, gane quien gane. Ponte el chaleco (F) y durante ${RC('superviviente','dur')} s nadie podrá eliminarte (${n===1?'1 vez':n+' veces'} por partida). Si te expulsan, pierdes.`}}
 };
 const CREW_SP=['sheriff','medico','detective','ingeniero','vidente','alcalde','rastreador','influencer','hacker','poltergeist','guardian','espia'];
-const IMP_SP=['cambiaformas','vampiro','limpiador','silenciador','dinamitero','espectro'];
+const IMP_SP=['cambiaformas','vampiro','limpiador','silenciador','dinamitero','espectro','saboteador'];
 // ajustes de cada rol (recargas, duraciones y límites). k: clave · n: nombre · def: por defecto
 const ROLECFG={
+ saboteador:[{k:'pct',n:'Espera entre sabotajes',min:20,max:80,step:10,def:40,suf:' %'}],
  superviviente:[{k:'uses',n:'Chalecos por partida',min:1,max:5,step:1,def:2},{k:'dur',n:'Duración del chaleco',min:5,max:20,step:1,def:10,suf:' s'},{k:'cd',n:'Espera entre chalecos',min:10,max:60,step:5,def:20,suf:' s'}],
  sheriff:[{k:'shots',n:'Disparos por partida (9 = sin límite)',min:1,max:9,step:1,def:9},{k:'cd',n:'Recarga del disparo',min:10,max:60,step:5,def:25,suf:' s'}],
  medico:[{k:'uses',n:'Escudos por ronda',min:1,max:3,step:1,def:1}],
@@ -5633,7 +5649,7 @@ const VENTS=[
 const SABS={
  lights:{n:'Apagón',i:'bulb',d:'La tripulación casi no ve. Se arregla en Electricidad.'},
  reactor:{n:'Fusión del reactor',i:'radiation',ms:40000,d:'Si no lo estabilizan en 40 s, ganáis.'},
- comms:{n:'Comunicaciones',i:'antenna',d:'Esconde la lista de tareas. Se arregla en Comunicaciones.'},
+ comms:{n:'Comunicaciones',i:'antenna',d:'Esconde la lista de tareas, apaga las cámaras y corta el chat de voz. Se arregla en Comunicaciones.'},
  gravity:{n:'Gravedad cero',i:'planet',ms:15000,d:'Todos patinan durante 15 s.'},
  fog:{n:'Niebla',i:'cloud',ms:20000,d:'Menos visión para todos durante 20 s.'}
 };
@@ -5642,7 +5658,7 @@ const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:
 
 // ---------- estado ----------
 const SET_KEYS=['imp','killCd','killDist','speed','impSpeed','vision','impVision','tasks','disc','vote','emerg','emergCd','confirm','anon','bots','testRole','roles'];
-const DEFSET={dark:false,names:true,ventTime:8,sabCd:30,voice:1,map:0,gm:0,gmTime:240,gmFinal:60,taskSec:4,ventUses:3,imp:1,killCd:25,killDist:1,speed:1,impSpeed:1,vision:1,impVision:1.4,tasks:4,longTasks:2,disc:15,vote:45,emerg:1,emergCd:15,confirm:true,anon:false,bots:7,testRole:'random',roles:Object.fromEntries([...CREW_SP,...IMP_SP,'bufon'].map(r=>[r,true]))};
+const DEFSET={dark:false,names:true,visTasks:true,ventTime:8,sabCd:30,voice:1,map:0,gm:0,gmTime:240,gmFinal:60,taskSec:4,ventUses:3,imp:1,killCd:25,killDist:1,speed:1,impSpeed:1,vision:1,impVision:1.4,tasks:4,longTasks:2,disc:15,vote:45,emerg:1,emergCd:15,confirm:true,anon:false,bots:7,testRole:'random',roles:Object.fromEntries([...CREW_SP,...IMP_SP,'bufon'].map(r=>[r,true]))};
 const ME={id:null,name:'',look:{color:0,hat:0,outfit:0,visor:0,pet:0}};
 let mode=null; // 'host' | 'client' | 'test'
 const S={doorsClosed:{},doorCd:{},sabReadyAt:0,gm:0,gmEnd:0,reveal:[],infected:{},camUsers:{},phase:'menu',players:{},bodies:{},settings:JSON.parse(JSON.stringify(DEFSET)),hostId:null,code:'',taskDone:0,taskTotal:0,sab:null,shape:{},scan:{},countdown:0};
@@ -5661,6 +5677,8 @@ function cleanLook(l){l=l||{};return{color:l.color|0,hat:Math.max(0,Math.min(HAT
 //  ICONOS PROPIOS (SVG dibujados a mano, 24x24, trazo redondo)
 // =========================================================
 const ICON={
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
  vest:'<path d="M8 3h2.5c.4 1.4 1.7 2.4 3 2.4s2.6-1 3-2.4H19l2 4-2.6 1.6V20a1 1 0 0 1-1 1H6.6a1 1 0 0 1-1-1V8.6L3 7z"/><path d="M12 9v12M8.5 12.5h2M13.5 12.5h2"/>',
  hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 10.5V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11a1.5 1.5 0 0 1 3 0v3.5a7 7 0 0 1-7 7h-1a6 6 0 0 1-4.8-2.4L4.4 15a1.6 1.6 0 0 1 2.4-2.1L8 14"/>',
  megaphone:'<path d="M3 10v4a1 1 0 0 0 1 1h2l9 5V4L6 9H4a1 1 0 0 0-1 1z"/><path d="M6 15l1.5 5h2.5l-1-4.5"/><path d="M18.5 8.5a5 5 0 0 1 0 7"/><path d="M20.8 6a8.5 8.5 0 0 1 0 12"/>',
@@ -6036,7 +6054,7 @@ function hostSetBots(n){
  while(bots.length<n){const id='bot'+(++H.botSeq);const nm=BOTNAMES.find(x=>!usedN.has(x))||('Bot '+H.botSeq);usedN.add(nm);hostAddPlayer(id,nm,{hat:Math.floor(Math.random()*HATS.length),outfit:Math.floor(Math.random()*OUTFITS.length),visor:Math.floor(Math.random()*VISORS.length),pet:Math.random()<.3?1+Math.floor(Math.random()*(PETS.length-1)):0},true);bots.push(S.players[id])}
  S.settings.bots=n;pushLobby();
 }
-function pushLobby(){bcast({t:'lobby',succ:H.succ,players:Object.values(S.players).map(p=>({id:p.id,name:p.name,look:p.look,bot:p.bot,x:p.x,z:p.z,off:!!p.off,pp:p.pp,net:p.bot?'b':p.id===S.hostId?'h':conns[p.id]?(conns[p.id]._relay?'r':'d'):mode==='test'?'h':'x'})),settings:S.settings,hostId:S.hostId,code:S.code,kv:kvPublic(),test:isTest()})}
+function pushLobby(){bcast({t:'lobby',succ:H.succ,players:Object.values(S.players).map(p=>({id:p.id,name:p.name,look:p.look,bot:p.bot,x:p.x,z:p.z,off:!!p.off,pp:p.pp,acct:p.acct||null,net:p.bot?'b':p.id===S.hostId?'h':conns[p.id]?(conns[p.id]._relay?'r':'d'):mode==='test'?'h':'x'})),settings:S.settings,hostId:S.hostId,code:S.code,kv:kvPublic(),test:isTest()})}
 function hostSys(text){bcast({t:'chat',from:null,text,sys:true})}
 function hostDrop(id,why){
  const p=S.players[id];if(!p)return;const nm=p.name;if(H.kv){delete H.kv[id];for(const k in H.kv)H.kv[k]=H.kv[k].filter(v=>v!==id)}
@@ -6048,6 +6066,7 @@ function hostDrop(id,why){
 function hostRecv(pid,m){
  const p=S.players[pid];if(!p||!H)return;
  switch(m.t){
+  case 'where':hostWhere(pid,String(m.room||''));break;
   case 'kickvote':hostKickVote(pid,String(m.id||''));break;
   case 'pos':if(S.phase==='play'||S.phase==='lobby'){if([m.x,m.z,m.r].every(Number.isFinite)){p.x=m.x;p.z=m.z;p.r=m.r;p.mv=m.mv?1:0;posBuf(p,remoteT(pid,m.ts),!!(conns[pid]&&conns[pid]._relay))}}break;
   case 'hb':break;
@@ -6066,7 +6085,7 @@ function hostRecv(pid,m){
   case 'fix':hostFix(pid,m.kind);break;
   case 'ability':hostAbility(pid,m.target);break;
   case 'post':hostPost(pid,m);break;
-  case 'scan':if(S.phase==='play')bcast({t:'scan',id:pid,on:!!m.on});break;
+  case 'scan':if(S.phase==='play'&&S.settings.visTasks!==false)bcast({t:'scan',id:pid,on:!!m.on});break;
   case 'em':if(S.phase==='play'||S.phase==='lobby')bcast({t:'em',id:pid,e:Math.max(1,Math.min(6,m.e|0))});break;
   case 'cam':if(S.phase==='play')bcast({t:'camuse',id:pid,on:!!m.on});break;
   case 'ventIn':hostVentIn(pid,m.v|0);break;
@@ -6110,6 +6129,8 @@ function hostStart(force){
   for(const id of ids)roles[id]=id===hunter?(gm===1?'impostor':'infectado'):'crew';order.length=0}
  let impN=Object.values(roles).filter(r=>ROLES[r].team==='imp').length;
  while(!gm&&impN<nImp&&order.length){const id=order.shift();roles[id]=(impPool.length&&Math.random()<.75)?impPool.shift():'impostor';impN++}
+ // siempre tiene que haber al menos un impostor que pueda eliminar (el Saboteador no puede)
+ {const im=Object.keys(roles).filter(id=>ROLES[roles[id]].team==='imp');if(im.length&&im.every(id=>!ROLES[roles[id]].kill)){const c=im.find(i=>!(isTest()&&i===ME.id));if(c)roles[c]='impostor'}}
  if(!gm&&st.roles.bufon&&n>=5&&!Object.values(roles).includes('bufon')&&order.length>1)roles[order.shift()]='bufon';
  if(!gm&&st.roles.superviviente&&n>=5&&!Object.values(roles).includes('superviviente')&&order.length>1)roles[order.shift()]='superviviente';
  for(const id of order)roles[id]=(crewPool.length&&Math.random()<.8)?crewPool.shift():'crew';
@@ -6139,6 +6160,7 @@ function hostStart(force){
 function die(id,withBody,killerId,tpKiller,info){
  const p=S.players[id];if(!p||!p.alive)return;if(p.vent!=null)hostVentOut(id,true);
  const body=withBody?{id:'b'+id+'_'+Math.floor(now()),pid:id,x:+p.x.toFixed(2),z:+p.z.toFixed(2),color:p.color}:null;
+ H.deathAt=H.deathAt||{};H.deathAt[id]=now(); // para la pista de la reunión: cuánto hace que murió
  if(killerId)botWitness(killerId,p);
  {const by=killerId||(info&&info.by);if(H.st&&H.st[id])H.st[id].dt=now()-H.t0;if(by&&H.st&&H.st[by]&&(!info||info.kind!=='misfire')){H.st[by].kills++;if(!H.st[by].fk)H.st[by].fk=now()-H.t0}if(by&&(!info||info.kind!=='misfire'))sendTo(by,{t:'stat',k:'kills'});if(by||info)sendTo(id,{t:'killcine',kid:by||null,k:by&&S.players[by]?S.players[by].color:null,role:by&&H.p[by]?H.p[by].role:null,kind:info&&info.kind||null})}
  bcast({t:'kill',victim:id,body});
@@ -6193,7 +6215,9 @@ function startMeeting(callerId,body){
  const t=now();H.meeting={votes:{},voteStart:t+st.disc*1000,end:t+(st.disc+st.vote)*1000,silenced};
  const bp=body?S.players[body.pid]:null;
  for(const id in H.p){const h=H.p[id];h.mt={chatAt:t+rnd(1500,st.disc*1000+4000),voteAt:t+st.disc*1000+rnd(1500,Math.min(st.vote*1000-1000,12000)),chatted:false}}
- bcast({t:'meeting',caller:callerId,anon:!!st.anon,bodyColor:body?body.color:null,bodyName:bp?bp.name:null,room:body?(roomAt(body.x,body.z)||{id:''}).id:'',discMs:st.disc*1000,voteMs:st.vote*1000,seats,silenced});
+ // pista: cuánto hace que murió (redondeado a 5 s, para que sea una pista y no un dato exacto)
+ const ago=body&&H.deathAt&&H.deathAt[body.pid]?Math.max(5,Math.round((t-H.deathAt[body.pid])/5000)*5):null;
+ bcast({t:'meeting',caller:callerId,anon:!!st.anon,bodyColor:body?body.color:null,bodyName:bp?bp.name:null,ago,room:body?(roomAt(body.x,body.z)||{id:''}).id:'',discMs:st.disc*1000,voteMs:st.vote*1000,seats,silenced});
 }
 function hostVote(pid,target){
  const m=H.meeting;if(S.phase!=='meeting'||!m)return;const p=S.players[pid];if(!p||!p.alive)return;
@@ -6231,7 +6255,9 @@ function hostTask(pid,st){
  if(t.waitUntil&&now()<t.waitUntil-800)return;
  const p=S.players[pid],s=STMAP[st];if(p.alive&&s&&dist(p,s)>3)return;
  if(H.gm===1&&(!p.alive||H.final))return;
- t.step++;if(H.st&&H.st[pid]&&!h.fake)H.st[pid].tasks++;const def=TDEF[t.id];if(def&&def.wait&&t.step===1)t.waitUntil=now()+def.wait;if(t.step>=t.steps.length)t.done=true;if(!h.fake){bcast({t:'tasks',done:S.taskDone+1,total:S.taskTotal});if(H.gm&&H.gmEnd){const sec=S.settings.taskSec!=null?S.settings.taskSec:4;if(sec>0){H.gmEnd-=sec*1000;bcast({t:'gmtime',ms:H.gmEnd-now(),sec,by:pid})}}checkWin()}
+ t.step++;if(H.st&&H.st[pid]&&!h.fake)H.st[pid].tasks++;
+ // tareas visuales: los demás ven el efecto (solo si es una tarea de verdad)
+ if(!h.fake&&S.settings.visTasks!==false&&s&&VISG[s.g])bcast({t:'vis',st,id:pid});const def=TDEF[t.id];if(def&&def.wait&&t.step===1)t.waitUntil=now()+def.wait;if(t.step>=t.steps.length)t.done=true;if(!h.fake){bcast({t:'tasks',done:S.taskDone+1,total:S.taskTotal});if(H.gm&&H.gmEnd){const sec=S.settings.taskSec!=null?S.settings.taskSec:4;if(sec>0){H.gmEnd-=sec*1000;bcast({t:'gmtime',ms:H.gmEnd-now(),sec,by:pid})}}checkWin()}
 }
 function hostChat(pid,text){
  text=cleanText(String(text||'').trim().slice(0,140));if(!text)return;const p=S.players[pid];
@@ -6241,7 +6267,7 @@ function hostChat(pid,text){
 function hostSab(pid,kind){
  const p=S.players[pid],h=H.p[pid];if(S.phase!=='play'||!SABS[kind]||!h||ROLES[h.role].team!=='imp'||H.gm)return;
  if(S.sab||now()<H.sabReadyAt)return;
- const ms=SABS[kind].ms||0;H.sab={kind,until:ms?now()+ms:0};const sc=(S.settings.sabCd||30)*1000;H.sabReadyAt=now()+sc+5000;bcast({t:'sabcd',at:sc+5000});
+ const ms=SABS[kind].ms||0;H.sab={kind,until:ms?now()+ms:0};const sc=(S.settings.sabCd||30)*1000*(h.role==='saboteador'?RC('saboteador','pct')/100:1);H.sabReadyAt=now()+sc+5000;bcast({t:'sabcd',at:sc+5000});
  bcast({t:'sab',kind,ms});
 }
 function endSab(){if(!S.sab)return;H.sab=null;H.sabReadyAt=Math.max(H.sabReadyAt,now()+(S.settings.sabCd||30)*1000);bcast({t:'sabEnd'});bcast({t:'sabcd',at:H.sabReadyAt-now()})}
@@ -6437,7 +6463,7 @@ function applyEv(m){
   const wasEnd=S.phase!=='lobby';if(m.succ!==undefined)S.succ=m.succ;
   S.settings=m.settings;S.hostId=m.hostId;if(mode==='client'&&S.code&&m.code&&m.code!==S.code)codeChanged(m.code);S.code=m.code;S.kv=m.kv||{};if(mode==='client')S.testRoom=!!m.test;
   if(mode==='client'){
-   const keep={};for(const q of m.players){const old=S.players[q.id];keep[q.id]=Object.assign(old||{x:q.x,z:q.z,r:0,mv:0},{id:q.id,name:q.name,look:q.look,color:q.look.color,bot:q.bot,alive:true,off:!!q.off,pp:q.pp,net:q.net});if(wasEnd||!old){keep[q.id].x=q.x;keep[q.id].z=q.z}}
+   const keep={};for(const q of m.players){const old=S.players[q.id];keep[q.id]=Object.assign(old||{x:q.x,z:q.z,r:0,mv:0},{id:q.id,name:q.name,look:q.look,color:q.look.color,bot:q.bot,alive:true,off:!!q.off,pp:q.pp,net:q.net,acct:q.acct||null});if(wasEnd||!old){keep[q.id].x=q.x;keep[q.id].z=q.z}}
    S.players=keep;
   }
   if(wasEnd){S.phase='lobby';S.bodies={};S.sab=null;S.shape={};S.scan={};S.taskDone=0;S.taskTotal=0;resetPriv();enterLobbyUI()}
@@ -6517,6 +6543,8 @@ function applyEv(m){
  case 'bodyGone':delete S.bodies[m.id];break;
  case 'shape':shapeEgg(m.id,m.as);break;
  case 'spec':onSpec(m);break;
+ case 'vis':visFx(m);break;
+ case 'where':onWhere(m);break;
  case 'scan':if(m.on){S.scan[m.id]=1;const p=S.players[m.id];if(p&&meP()&&m.id!==ME.id&&dist(meP(),p)<8)SFX.scan()}else delete S.scan[m.id];break;
  case 'em':{const a=AV[m.id];if(a)a.emote={e:m.e,t:0};break}
  case 'vin':onVentIn(m);break;
@@ -8075,7 +8103,7 @@ function renderTasks(){
  if(team==='neutral')h+=PRIV.role==='superviviente'?`<div class="tl neu">${ico('vest',15)} Tareas falsas: tú solo tienes que seguir vivo</div>`:`<div class="tl neu">${ico('jester',15)} Tareas falsas: haz el sospechoso</div>`;
  const me0=meP();if(S.gm===1&&team==='crew'&&S.final)h+=`<div class="tl warn">${ico('alert',15)} ¡Tiempo final! Se acabaron las tareas: sobrevive</div>`;
  else if(S.gm===1&&team==='crew'&&me0&&!me0.alive)h+=`<div class="tl warn">${ico('ghost',15)} En el Escondite los fantasmas no hacen tareas. Pulsa G para seguir a alguien.</div>`;
- else if(comms&&team==='crew')h+=`<div class="tl warn">${ico('antenna',15)} Comunicaciones caídas: tareas ocultas</div>`;
+ else if(comms&&team==='crew')h+=`<div class="tl warn">${ico('antenna',15)} Comunicaciones caídas: sin tareas, cámaras ni voz</div>`;
  else for(const t of PRIV.tasks){const s=STMAP[curSt(t)];const def=TDEF[t.id]||{};const multi=t.steps.length>1;const w=waiting(t);h+=`<div class="tl ${t.done?'done':''} ${team!=='crew'?'fake':''} ${def.long?'long':''}"><i></i><span><small>${esc(roomName(s.room))}${def.long?' · <b>LARGA</b>':''}</small>${esc(def.n||s.n)}${multi&&!t.done?` <em>(${t.step+1}/${t.steps.length})</em>`:''}${w?` <em class="wt">· espera ${Math.ceil((t.waitUntil-now())/1000)} s</em>`:''}</span></div>`}
  if(S.sab&&!comms)h+=`<div class="tl sab">${ico(SABS[S.sab.kind].i,15)} ${SABS[S.sab.kind].n}${fixFor(S.sab.kind)?' · ¡arréglalo!':''}</div>`;
  $('#taskList').innerHTML=h;
@@ -8085,17 +8113,21 @@ function renderRole(){
  $('#roleBox').innerHTML=`<div class="rb" style="--tc:${TEAMCOL[R.team]}">${ico(R.i,26)}<div><b>${esc(R.n)}</b><small>${esc(R.d)}</small></div></div>`;
 }
 
+function agoTxt(s){return s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+(s%60)+' s':'')}
+// color del nombre en el chat: los colores muy oscuros (negro, marrón…) se aclaran para que se lean sobre fondo oscuro
+function nameCol(c){const h=(COLORS[c]||COLORS[0])[1];const n=parseInt(h.slice(1),16);let r=n>>16&255,g=n>>8&255,b=n&255;
+ const L=(.299*r+.587*g+.114*b)/255;if(L>=.45)return h;const k=(.62-L)/(1-L);r=Math.round(r+(255-r)*k);g=Math.round(g+(255-g)*k);b=Math.round(b+(255-b)*k);return`rgb(${r},${g},${b})`}
 // =========================================================
 //  REUNIONES: la tablet de votación
 // =========================================================
 let MT=null;
-function openMeeting(m){memoSnap();
+function openMeeting(m){memoSnap();setTimeout(()=>{try{meetMapToggle(false)}catch(e){}},0);
  const t=now();MT={caller:m.caller,body:m.bodyColor!=null,discEnd:t+m.discMs,voteEnd:t+m.discMs+m.voteMs,total:m.discMs+m.voteMs,voted:new Set(),myVote:null,sel:null,silenced:m.silenced||[],ended:false,anon:!!m.anon};
  const body=m.bodyColor!=null;
  $('#mIcon').innerHTML=body?ico('skull',34):ico('megaphone',34);$('#mIcon').className='micon '+(body?'body':'emerg');
  $('#mTitle').textContent=body?'¡Cadáver encontrado!':'Reunión de emergencia';
  const c=S.players[m.caller];
- $('#mSub').innerHTML=c?(body?`<b>${esc(c.name)}</b> ha informado: ha encontrado a ${esc(m.bodyName||'alguien')}${m.room?' en '+esc(roomName(m.room)):''}`:`<b>${esc(c.name)}</b> ha convocado la reunión pulsando el botón`):'';
+ $('#mSub').innerHTML=c?(body?`<b>${esc(c.name)}</b> ha informado: ha encontrado a ${esc(m.bodyName||'alguien')}${m.room?' en '+esc(roomName(m.room)):''}${m.ago?` <span class="mClue">${ico('lens',13)} murió hace unos ${agoTxt(m.ago)}</span>`:''}`:`<b>${esc(c.name)}</b> ha convocado la reunión pulsando el botón`):'';
  $('#mCaller').innerHTML=c?`<div class="cav" title="${esc(c.name)}">${avSvg(c.color,40,false,c.look&&c.look.visor)}<i class="mbadge">${ico('megaphone',15)}</i></div>`:'';
  const lb=$('#mLeave');lb.classList.remove('sure');lb.innerHTML=ico('exit',16)+'<span>Salir</span>';
  $('#mLog').innerHTML='';$('#mBanner').textContent='';$('#mBanner').classList.add('hide');
@@ -8147,7 +8179,7 @@ function addChat(m){if(m&&m.from&&!m.sys&&SIL.has(m.from))return;if(m&&m.text&&!
  const log=$('#mLog');
  if(m.sys)log.insertAdjacentHTML('beforeend',sysHtml(m.text));
  else{const p=S.players[m.from];const nm=p?p.name:'?';const mine=m.from===ME.id;
-  log.insertAdjacentHTML('beforeend',`<div class="msg ${mine?'mine':''} ${m.ghost?'ghost':''}"><div class="ma">${avSvg(p?p.color:0,30,m.ghost)}</div><div class="mb"><b style="color:${p?COLORS[p.color][1]:'#fff'}">${m.ghost?'(fantasma) ':''}${esc(nm)}</b>${m.post?postHtml(m.post)+(m.dec?`<div class="dec">${ico('lock',12)} ${esc(m.dec)}</div>`:''):`<span>${esc(m.text)}</span>`}</div></div>`)}
+  log.insertAdjacentHTML('beforeend',`<div class="msg ${mine?'mine':''} ${m.ghost?'ghost':''}"><div class="ma">${avSvg(p?p.color:0,30,m.ghost)}</div><div class="mb"><b style="color:${p?nameCol(p.color):'#fff'}">${m.ghost?'(fantasma) ':''}${esc(nm)}</b>${m.post?postHtml(m.post)+(m.dec?`<div class="dec">${ico('lock',12)} ${esc(m.dec)}</div>`:''):`<span>${esc(m.text)}</span>`}</div></div>`)}
  if(!m.sys)mentionMark(m,log);log.scrollTop=1e6;if(!m.sys)SFX.chat();
 }
 const sendMeet=()=>{const i=$('#mIn');if(i.value.trim()){sendToHost({t:'chat',text:i.value});i.value=''}};
@@ -8258,7 +8290,7 @@ $('#gearBtn').onclick=$('#gearBtn2').onclick=()=>{renderGear();show('#gear')};
 function lobbyChatAdd(m){if(m&&m.from&&!m.sys&&SIL.has(m.from))return;if(m&&m.text&&!m.sys)m=Object.assign({},m,{text:cleanText(m.text)});const log=$('#lChatLog');const p=m.from&&S.players[m.from];
  if(!m.sys)SFX.chat();
  if(m.sys)lobbyFeed(m.text);else if(m.from!==ME.id&&!isShown('#lchat'))lobbyBanner(p,m.text);
- log.insertAdjacentHTML('beforeend',m.sys?sysHtml(m.text):`<div class="msg ${m.from===ME.id?'mine':''}"><div class="ma">${avSvg(p?p.color:0,26)}</div><div class="mb"><b style="color:${p?COLORS[p.color][1]:'#fff'}">${esc(p?p.name:'?')}</b><span>${esc(m.text)}</span></div></div>`);if(!m.sys)mentionMark(m,log);log.scrollTop=1e6;
+ log.insertAdjacentHTML('beforeend',m.sys?sysHtml(m.text):`<div class="msg ${m.from===ME.id?'mine':''}"><div class="ma">${avSvg(p?p.color:0,26)}</div><div class="mb"><b style="color:${p?nameCol(p.color):'#fff'}">${esc(p?p.name:'?')}</b><span>${esc(m.text)}</span></div></div>`);if(!m.sys)mentionMark(m,log);log.scrollTop=1e6;
  if(!isShown('#lchat')&&!m.sys){lobbyUnread++;renderLobbyHud()}}
 $('#lChatIn').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){sendToHost({t:'chat',text:e.target.value});e.target.value=''}if(e.key==='Escape')e.target.blur();e.stopPropagation()};
 
@@ -8289,7 +8321,7 @@ const MODEKEYS=['ventUses','gmFinal','taskSec','imp','speed','impSpeed','vision'
 const MODEPRESET={0:{imp:1,speed:1,impSpeed:1,vision:1,impVision:1.4,killCd:25,killDist:1,tasks:4,longTasks:2,gmTime:240,emerg:1,emergCd:15,disc:15,vote:45},
  1:{ventUses:3,gmFinal:60,taskSec:4,imp:1,speed:1,impSpeed:1.25,vision:1,impVision:1.5,killCd:25,killDist:1,tasks:5,longTasks:1,gmTime:300,emerg:1,emergCd:15,disc:15,vote:45},
  2:{gmFinal:60,taskSec:4,imp:1,speed:1,impSpeed:1.1,vision:1,impVision:1.2,killCd:10,killDist:1,tasks:4,longTasks:1,gmTime:240,emerg:1,emergCd:15,disc:15,vote:45}};
-const MODECATS={0:{modo:['gm','map','pub','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],roles:1,rcfg:1,test:['bots','testRole']},
+const MODECATS={0:{modo:['gm','map','pub','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks','visTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],roles:1,rcfg:1,test:['bots','testRole']},
  1:{modo:['gm','map','pub','gmTime','gmFinal','dark','names','modeinfo'],general:['speed','impSpeed','vision','impVision','ventUses','ventTime','voice'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']},
  2:{modo:['gm','map','pub','gmTime','modeinfo'],general:['speed','impSpeed','vision','impVision','voice'],imp:['killCd','killDist'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']}};
 function stepName(k){const gm=S.settings.gm|0;if(gm===1)return{impSpeed:'Velocidad del buscador',impVision:'Visión del buscador'}[k]||STEPS[k].n;if(gm===2)return{impSpeed:'Velocidad de los infectados',impVision:'Visión de los infectados',killCd:'Recarga de contagio',killDist:'Distancia para contagiar'}[k]||STEPS[k].n;return STEPS[k].n}
@@ -8318,6 +8350,7 @@ function renderLaptop(){
  }else for(const k of (MC[lapCat]&&MC[lapCat].length?MC[lapCat]:CATKEYS[lapCat])||[]){
   if(STEPS[k])h+=`<div class="srow"><span>${stepName(k)}</span><div class="stepper"><button data-k="${k}" data-d="-1" ${host?'':'disabled'}>−</button><output>${fmtStep(k,s[k])}</output><button data-k="${k}" data-d="1" ${host?'':'disabled'}>+</button></div></div>`;
   else if(k==='dark'||k==='names'){const on=k==='dark'?!!s.dark:s.names!==false;h+=`<div class="srow"><span>${ico(k==='dark'?'flash':'tag',16)} ${k==='dark'?'Modo linterna':'Ver los nombres de los demás'} <small class="sdesc">${k==='dark'?'A oscuras: cada uno enciende y apaga su linterna con Espacio, y todos ven lo que alumbran los demás.':'Si lo quitas, nadie ve los nombres encima de los jugadores: más difícil reconocer a quién has visto.'}</small></span><button class="toggle ${on?'on':''}" data-t="${k}" ${host?'':'disabled'}><i></i></button></div>`}
+  else if(k==='visTasks'){const on=s.visTasks!==false;h+=`<div class="srow"><span>${ico('eye',16)} Tareas visuales <small class="sdesc">Algunas tareas (la basura, los asteroides y el escáner) se ven desde fuera: quien las hace demuestra que es inocente.</small></span><button class="toggle ${on?'on':''}" data-t="visTasks" ${host?'':'disabled'}><i></i></button></div>`}
   else if(k==='pub'){if(!test)h+=`<div class="srow"><span>${ico('globe',16)} Partida pública <small class="sdesc">${s.pub?'Sale en «Partidas públicas»: puede entrar cualquiera.':'Privada: solo entra quien tenga el código.'}</small></span><button class="toggle ${s.pub?'on':''}" data-t="pub" ${host?'':'disabled'}><i></i></button></div>`}
   else if(k==='confirm'||k==='anon')h+=`<div class="srow"><span>${k==='confirm'?'Revelar si el expulsado era impostor':'Votos anónimos'}</span><button class="toggle ${s[k]?'on':''}" data-t="${k}" ${host?'':'disabled'}><i></i></button></div>`;
   else if(k==='modeinfo')h+=`<div class="gminfo">${[['Clásico','Impostores, roles especiales, reuniones y votaciones.'],['Escondite','El buscador se transforma durante 10 s y sale a cazar (recarga de 1 s). Cada tarea quita tiempo al marcador. En el tiempo final, el buscador ve dónde estáis cada 5 s.'],['Infección','Un infectado contagia a los demás al tocarlos. Cada tarea quita tiempo al marcador. Si queda alguien sano al acabar, gana la tripulación.']].map((x,i)=>`<div class="${(s.gm|0)===i?'on':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
@@ -8409,7 +8442,7 @@ function feedTrim(){const f=$('#lFeed'),side=$('#lSide');if(!f||!side||!side.cli
  while(f.children.length>1&&side.scrollHeight>side.clientHeight+1)f.lastElementChild.remove()}
 addEventListener('resize',()=>feedTrim());
 function lobbyBanner(p,text){const box=$('#lBanners');if(!box||S.phase!=='lobby')return;
- const d=document.createElement('div');d.className='lban';d.innerHTML=`<div class="bav">${avSvg(p?p.color:0,28)}</div><b style="color:${p?COLORS[p.color][1]:'#fff'}">${esc(p?p.name:'?')}</b><span>${esc(text)}</span>`;
+ const d=document.createElement('div');d.className='lban';d.innerHTML=`<div class="bav">${avSvg(p?p.color:0,28)}</div><b style="color:${p?nameCol(p.color):'#fff'}">${esc(p?p.name:'?')}</b><span>${esc(text)}</span>`;
  box.prepend(d);while(box.children.length>3)box.lastElementChild.remove();
  setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),400)},5200)}
 let lSetsKey='';
@@ -8475,6 +8508,21 @@ FX.update=(dt)=>{for(let i=FX.parts.length-1;i>=0;i--){const p=FX.parts[i];p.t+=
  const s=S.phase==='play'&&S.sab;show('#staticFx',!!(s&&s.kind==='comms'));show('#fogFx',!!(s&&s.kind==='fog'));
  const rc=$('#reactorCount');if(s&&s.kind==='reactor'){const l=Math.max(0,Math.ceil((s.end-now())/1000));if(l<=10){rc.classList.remove('hide');if(rc.textContent!==String(l)){rc.textContent=l;rc.classList.remove('beat');void rc.offsetWidth;rc.classList.add('beat');tone({f:120,d:.15,type:'sine',v:.15})}}else rc.classList.add('hide')}else rc.classList.add('hide');
 };
+
+// ---------- tareas visuales: la basura sale por la compuerta y el cañón dispara a los asteroides ----------
+const VISG={filter:1,asteroids:1};
+function visFx(m){const s=STMAP[m.st];if(!s||!scene||S.phase!=='play')return;const me=meP();
+ const seen=me&&(dist(me,s)<16)&&(typeof canSee!=='function'||canSee(s.x,s.z));if(!seen)return;
+ if(s.g==='filter'){ // bolsas de basura que salen disparadas y caen
+  for(let k=0;k<18;k++){const m3=new THREE.Mesh(new THREE.BoxGeometry(rnd(.14,.3),rnd(.12,.26),rnd(.14,.3)),new THREE.MeshLambertMaterial({color:pick([0x4a4f5a,0x6b5a3e,0x2f6b3a,0x8a8f99])}));
+   m3.position.set(s.x,1.2,s.z);scene.add(m3);FX.parts.push({m:m3,vx:rnd(-1.6,1.6),vy:rnd(2.5,4.5),vz:rnd(-1.6,1.6),t:0})}
+  try{P('vent',{v:.35})}catch(e){}}
+ else if(s.g==='asteroids'){ // rayos del cañón hacia arriba
+  let n=0;const shot=()=>{if(n++>=6||!scene)return;const a=rnd(0,6.28),len=rnd(6,10);
+   const g=new THREE.CylinderGeometry(.07,.07,len,6);g.translate(0,len/2,0);const m3=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x45e0ff,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+   m3.position.set(s.x,1.4,s.z);m3.rotation.set(rnd(-.55,-.25),a,0,'YXZ');scene.add(m3);
+   const t0=now();const fade=()=>{const k=(now()-t0)/260;if(k>=1){scene.remove(m3);g.dispose();return}m3.material.opacity=.9*(1-k);requestAnimationFrame(fade)};fade();
+   try{tone({f:900,f2:300,d:.12,type:'square',v:.02})}catch(e){}setTimeout(shot,rnd(140,320))};shot()}}
 
 // =========================================================
 //  CINEMÁTICAS 3D: escenas con cámara, luces, partículas,
@@ -9195,7 +9243,7 @@ const ACH=[
 ];
 const STATN=[['games','Partidas','planet'],['wins','Victorias','star'],['tasks','Tareas','check'],['kills','Eliminaciones','knife'],['goodVotes','Votos certeros','eye'],['infects','Contagios','radiation']];
 function stats(){return store.get('stats',{})}
-function statAdd(k,n=1){const s=stats();s[k]=(s[k]||0)+n;store.set('stats',s);checkAch();dailyAdd(k,n);passStat(k,n)}
+function statAdd(k,n=1){const s=stats();s[k]=(s[k]||0)+n;store.set('stats',s);checkAch();dailyAdd(k,n);weeklyAdd(k,n);passStat(k,n)}
 // ---------- misiones diarias ----------
 const DPOOL=[
  {id:'t8',n:'Completa 8 tareas',k:'tasks',v:8,r:40,i:'check'},{id:'g3',n:'Juega 3 partidas',k:'games',v:3,r:30,i:'planet'},
@@ -9234,8 +9282,8 @@ function renderAch(){const s=stats(),got=store.get('ach',[]);
  $('#achStats').innerHTML=STATN.map(([k,n,i])=>`<div class="st">${ico(i,22)}<b>${s[k]||0}</b><span>${n}</span></div>`).join('');
  $('#achCount').textContent=`${got.length}/${ACH.length} logros`;
  $('#achList').innerHTML=ACH.map(a=>{const ok=got.includes(a.id);const v=Math.min(a.v,s[a.k]||0);return `<div class="ac ${ok?'ok':''}"><div class="ai">${ico(a.i,26)}</div><div class="ab"><b>${esc(a.n)}</b><span>${esc(a.d)}</span><div class="pb"><i style="width:${v/a.v*100}%"></i></div><small>${ok?'¡Conseguido!':v+' / '+a.v}</small></div><div class="ar">${ico('coin',16)}${a.r}</div></div>`}).join('')}
-function openAch(){renderDaily();renderAch();show('#achPanel')}
-function statsOnEnd(m,won){const mine=ROLES[PRIV.role];if(!mine)return;statAdd('games');if(!won)return;statAdd('wins');
+function openAch(){renderDaily();renderWeekly();renderAch();show('#achPanel')}
+function statsOnEnd(m,won){const mine=ROLES[PRIV.role];if(!mine)return;statAdd('games');statAdd('r_'+PRIV.role);if(!won)return;statAdd('wins');
  if(mine.team==='imp')statAdd('impWins');if(mine.team==='neutral')statAdd('jesterWins');
  if(mine.team==='crew'&&meP()&&meP().alive)statAdd('survived');if(mine.team==='crew'&&(m.gm|0)===1)statAdd('hideWins')}
 
@@ -9954,7 +10002,9 @@ function voiceAttach(id,st,call){voiceDetach(id);if(!SND.ctx)try{audioInit()}cat
 function voiceDetach(id,call){const v=VOICE.inc[id];if(!v||(call&&v.call!==call))return;try{v.src&&v.src.disconnect();v.g&&v.g.disconnect();v.pan&&v.pan.disconnect();for(const n of v.fx||[])n.disconnect()}catch(e){}try{v.el.pause()}catch(e){}v.el.srcObject=null;delete VOICE.inc[id]}
 function level(an,buf){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i+=4){const v=(buf[i]-128)/128;s+=v*v}return Math.sqrt(s/(buf.length/4))}
 // cuánto oyes a cada uno
-function voiceGain(id){const sp=S.players[id],me=meP();if(!sp||!me||SIL.has(id))return 0;const vm=voiceMode();if(vm===0)return 0;
+function voiceGain(id){const sp=S.players[id],me=meP();if(!sp||!me||SIL.has(id))return 0;
+ /* comunicaciones caídas: no hay voz */if(S.phase==='play'&&S.sab&&S.sab.kind==='comms')return 0;
+const vm=voiceMode();if(vm===0)return 0;
  if(S.phase==='lobby'||S.phase==='end'||S.phase==='menu')return 1;
  if(!sp.alive&&me.alive)return 0; // a los fantasmas solo les oyen otros fantasmas
  if(S.phase==='meeting')return 1;
@@ -10243,7 +10293,7 @@ function ventKey(code){if(PRIV.inVent==null)return false;const L=ventLinks(PRIV.
 setInterval(()=>{try{ventUITick();ventLidTick()}catch(e){}},50);
 
 // =========================================================
-//  EXTRAS: consejos de carga, repetición en las reuniones, frases rápidas, emotes y mascotas
+//  EXTRAS: consejos de carga, repetición en las reuniones, emotes y mascotas
 // =========================================================
 const TIPS=['Si ves a alguien salir de una alcantarilla, ¡es un impostor (o un Ingeniero)!','En las reuniones, di dónde estabas y con quién: los impostores suelen dudar.','Las tareas largas tienen varios pasos: mira la lista de arriba a la izquierda.',
  'Pulsa M para ver el plano: las estrellas amarillas son tus tareas.','Los fantasmas pueden seguir a alguien con G para ver lo que hace.','En el Escondite, las alcantarillas te salvan… pero solo un rato.',
@@ -10272,12 +10322,6 @@ function openReplay(){const F=MEMO.snap;if(!F||F.length<3){toast('No hay nada qu
   for(const[x,z,c]of f.bd){g.fillStyle=COLORS[c]?COLORS[c][1]:'#888';g.fillRect(ox+x*s-7,oy+z*s-3,14,6);g.fillStyle='#f4ecdc';g.fillRect(ox+x*s-1.5,oy+z*s-8,3,6)}
   for(const[id,x,z,c,al]of f.pl){const p=S.players[id];g.globalAlpha=al?1:.4;g.fillStyle=COLORS[c]?COLORS[c][1]:'#888';g.beginPath();g.arc(ox+x*s,oy+z*s,id===ME.id?8:7,0,7);g.fill();g.strokeStyle=id===ME.id?'#fff':'rgba(0,0,0,.6)';g.lineWidth=2;g.stroke();g.globalAlpha=1;g.fillStyle='#fff';g.font='600 11px Inter,sans-serif';g.textAlign='center';g.fillText(p?p.name:'?',ox+x*s,oy+z*s-12)}
   $('#rpT').style.width=((tt-t0)/(t1-t0)*100)+'%';$('#rpLbl').textContent=`hace ${((t1-tt)/1000).toFixed(1)} s · ${(roomAt(f.mx,f.mz)||{n:'Pasillo'}).n}`;b._raf=requestAnimationFrame(draw)};draw()}
-// ---------- frases rápidas en la reunión ----------
-const QPH=[['dónde','¿Dónde estabas?'],['yo','Yo estaba en {sala}'],['vi','¡Lo he visto!'],['ino','{sel} es inocente'],['sos','Sospecho de {sel}'],['vot','Votad a {sel}'],['skip','Saltemos la votación'],['tareas','Estaba haciendo tareas'],['acomp','{sel} estaba conmigo']];
-function qphRender(){const b=$('#mQuick');if(!b)return;const sel=MT&&MT.sel&&S.players[MT.sel]?S.players[MT.sel].name:null;
- b.innerHTML=QPH.map(([k,t])=>{const needs=t.includes('{sel}');return `<button data-q="${k}" ${needs&&!sel?'disabled title="Toca primero la tarjeta de alguien"':''}>${esc(t.replace('{sala}',lastRoom).replace('{sel}',sel||'…'))}</button>`}).join('')}
-document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('#mQuick button');if(!q||q.disabled)return;const t=(QPH.find(x=>x[0]===q.dataset.q)||[])[1];if(!t)return;const sel=MT&&MT.sel&&S.players[MT.sel]?S.players[MT.sel].name:'';sendToHost({t:'chat',text:t.replace('{sala}',lastRoom).replace('{sel}',sel)});P('click',{v:.3})});
-setInterval(()=>{if(S.phase==='meeting'&&isShown('#meet'))qphRender()},400);
 // ---------- mascotas que reaccionan ----------
 function petTick(a,p,dt,t,vis){const pt=a.pet;if(!pt)return false;
  if(S.phase==='play'&&!p.alive){if(a.petDeadT==null){a.petDeadT=t;a.pdx=a.px;a.pdz=a.pz}
@@ -10568,7 +10612,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyG'&&e.shiftKey){const me=meP();if
 ICON.user='<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/>';
 ICON.upload='<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-4"/>';
 const SUPA_URL='https://qcrhmaotcbjbeglkgpxt.supabase.co',SUPA_KEY='sb_publishable_drB905Wd3Ujy8EBKDKKyTA_XFwfKH6A';
-const SYNC_KEYS=['coins','owned','look','ach','stats','daily','pass26','tutDone'];
+const SYNC_KEYS=['coins','owned','look','ach','stats','daily','weekly','pass26','tutDone'];
 const ACCERR={usuario_invalido:'El usuario tiene que tener de 3 a 20 letras, números, puntos o guiones bajos (sin espacios).',nombre_invalido:'El nombre tiene que tener entre 1 y 16 letras.',
  clave_invalida:'La contraseña tiene que tener al menos 6 caracteres.',usuario_ocupado:'Ese usuario ya existe. Prueba con otro.',datos_incorrectos:'Usuario o contraseña incorrectos.',
  bloqueada:'Demasiados intentos. Espera 5 minutos y vuelve a probar.',sesion_caducada:'Tu sesión ha caducado. Vuelve a iniciar sesión.',demasiado_grande:'El progreso es demasiado grande para guardarlo.',clave_actual_mal:'La contraseña actual no es correcta.'};
@@ -10937,7 +10981,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#lPlayers [data-
 // ---- menú al pulsar a un jugador de la lista del lobby: silenciar / expulsar / votar ----
 const PM={id:null};
 function pmActs(p){const a=[];if(!p||p.id===ME.id||p.gone)return a;
- if(!p.bot)a.push('sil');if(!p.bot&&mode!=='test')a.push('rep');
+ if(!p.bot)a.push('prof');if(!p.bot)a.push('sil');if(!p.bot&&mode!=='test')a.push('rep');
  if(mode==='host'&&!p.bot&&conns[p.id]&&conns[p.id].open&&S.phase==='lobby')a.push('host');
  if(amHost()&&!(mode==='test'&&!p.bot))a.push('kick');
  else if(!amHost()&&!p.bot&&p.id!==S.hostId&&S.phase==='lobby')a.push('vote');
@@ -10950,6 +10994,7 @@ function pmOpen(id,refresh){const p=S.players[id];const row=document.querySelect
  if(!m){m=document.createElement('div');m.id='pMenu';m.className='glass';document.body.appendChild(m)}
  PM.id=id;const acts=pmActs(p),v=(S.kv||{})[id],mine=v&&v[2]&&v[2].includes(ME.id),sure=KSURE[id]&&now()<KSURE[id];
  m.innerHTML=`<div class="pmh">${avSvg(p.color,34,false,p.look&&p.look.visor)}<div><b>${esc(p.name)}</b><small>${p.bot?'Bot':p.id===S.hostId?'Anfitrión':'Jugador'}${NETN[netOf(p)]&&netOf(p)!=='h'?' · '+NETN[netOf(p)]:''}</small></div></div>`+
+  (acts.includes('prof')?`<button data-pa="prof">${ico('user',17)}<span>Ver perfil<small>${p.acct?'Partidas, victorias, rol favorito…':'Juega como invitado'}</small></span></button>`:'')+
   (acts.includes('sil')?`<button data-pa="sil">${ico(SIL.has(id)?'mic':'micoff',17)}<span>${SIL.has(id)?'Volver a oírle':'Silenciar'}<small>Su voz y sus mensajes, solo para ti</small></span></button>`:'')+
   (acts.includes('host')?`<button data-pa="host">${ico('crown',17)}<span>Hacerle anfitrión<small>Tú sigues en la sala como jugador</small></span></button>`:'')+
   (acts.includes('kick')?`<button data-pa="kick" class="danger${sure?' sure':''}">${ico('exit',17)}<span>${sure?'¿Seguro? Pulsa otra vez':'Expulsar de la sala'}<small>${S.settings.pub||mode==='test'?'No podrá volver a entrar':'No podrá volver y el código cambiará'}</small></span></button>`:'')+
@@ -10961,6 +11006,7 @@ function pmClose(){PM.id=null;const m=$('#pMenu');if(m)m.remove();document.query
 document.addEventListener('click',e=>{
  const a=e.target.closest('#pMenu [data-pa]');
  if(a){e.stopPropagation();const id=PM.id,p=S.players[id];if(!p){pmClose();return}const k=a.dataset.pa;
+  if(k==='prof'){pmClose();profileOpen(id);return}
   if(k==='sil'){silToggle(id);pmOpen(id,true)}
   else if(k==='host'){pmClose();passHost(id)}
   else if(k==='rep'){pmClose();repOpen('player',id)}
@@ -11104,6 +11150,84 @@ function lobbyCloseUI(ms){let b=$('#lClose');clearInterval(LCLOSE.iv);
  draw();LCLOSE.iv=setInterval(draw,1000)}
 
 // =========================================================
+//  MAPA DE LA REUNIÓN: cada uno toca la sala donde estaba y se ve de un vistazo quién dice qué
+// =========================================================
+function hostWhere(pid,room){if(!H.meeting||S.phase!=='meeting')return;const p=S.players[pid];if(!p||!p.alive)return;
+ if(!mapRooms().some(r=>r.id===room))return;H.meeting.where=H.meeting.where||{};if(H.meeting.where[pid]===room)return;H.meeting.where[pid]=room;
+ bcast({t:'where',id:pid,room})}
+function onWhere(m){if(!MT)return;MT.where=MT.where||{};MT.where[m.id]=m.room;const p=S.players[m.id],r=ROOMS.find(x=>x.id===m.room);
+ if(p&&r)addChat({sys:true,text:`${p.name} dice que estaba en ${r.n}.`});if(isShown('#mMap'))drawMeetMap()}
+// encuadre propio: solo las salas, para que se vean grandes
+function mmTf(){const MR=mapRooms().filter(r=>!r.out);const b=[1e9,1e9,-1e9,-1e9];for(const r of MR){b[0]=Math.min(b[0],r.r[0]);b[1]=Math.min(b[1],r.r[1]);b[2]=Math.max(b[2],r.r[0]+r.r[2]);b[3]=Math.max(b[3],r.r[1]+r.r[3])}
+ const W=660,H=480,s=Math.min((W-24)/(b[2]-b[0]),(H-24)/(b[3]-b[1]));return{s,ox:(W-(b[2]-b[0])*s)/2-b[0]*s,oy:(H-(b[3]-b[1])*s)/2-b[1]*s}}
+function drawMeetMap(){const cv=$('#mMapCv');if(!cv)return;const g=cv.getContext('2d'),{s,ox,oy}=mmTf();const MR=mapRooms().filter(r=>!r.out);
+ g.clearRect(0,0,cv.width,cv.height);g.fillStyle='#071026';g.fillRect(0,0,cv.width,cv.height);
+ const mine=MT&&MT.where&&MT.where[ME.id];
+ for(const r of MR){const x=ox+r.r[0]*s,y=oy+r.r[1]*s,w=r.r[2]*s,h=r.r[3]*s;const on=r.id===mine;
+  g.fillStyle=on?'rgba(255,210,94,.22)':r.out?'rgba(255,140,80,.10)':'rgba(69,224,255,.12)';g.fillRect(x,y,w,h);
+  g.strokeStyle=on?'#ffd25e':'rgba(69,224,255,.7)';g.lineWidth=on?3:1.5;g.strokeRect(x,y,w,h)}
+ g.textAlign='center';g.font=`600 ${s<6?14:16}px Fredoka,sans-serif`;
+ const by={};for(const id in (MT&&MT.where)||{}){(by[MT.where[id]]=by[MT.where[id]]||[]).push(id)}
+ for(const r of MR){const cx=ox+(r.r[0]+r.r[2]/2)*s,cy=oy+(r.r[1]+r.r[3]/2)*s;g.fillStyle='#cfeeff';g.fillText(r.n,cx,cy-6);
+  const L=by[r.id]||[];L.forEach((id,i)=>{const p=S.players[id];if(!p)return;const px=cx+(i-(L.length-1)/2)*20,py=cy+14;
+   g.fillStyle=COLORS[p.color][1];g.beginPath();g.arc(px,py,8,0,7);g.fill();g.strokeStyle=id===ME.id?'#ffd25e':'#fff';g.lineWidth=id===ME.id?2.5:1.5;g.stroke()})}}
+function meetMapToggle(on){const box=$('#mMap');if(!box)return;on=on==null?!isShown('#mMap'):on;show('#mMap',on);$('#mMapBtn').classList.toggle('on',on);if(on)drawMeetMap()}
+(function(){const head=document.querySelector('#meet .mchat .apph');if(!head)return;
+ const b=document.createElement('button');b.id='mMapBtn';b.title='Mapa: marca dónde estabas';b.innerHTML=ico('map',14)+'<span>Mapa</span>';head.insertBefore(b,$('#mReplay'));b.onclick=()=>meetMapToggle();
+ const box=document.createElement('div');box.id='mMap';box.className='hide';box.innerHTML=`<canvas id="mMapCv" width="660" height="480"></canvas><p>${ico('map',14)} Toca la sala donde estabas. Todos verán tu marca.</p>`;
+ document.querySelector('#meet .mchat').appendChild(box);
+ $('#mMapCv').onclick=e=>{const me=meP();if(!me||!me.alive||S.phase!=='meeting'){toast('Solo los vivos pueden marcar dónde estaban.',2200,'alert');return}
+  const cv=e.currentTarget,rc=cv.getBoundingClientRect();const k=Math.min(rc.width/cv.width,rc.height/cv.height),dx=(rc.width-cv.width*k)/2,dy=(rc.height-cv.height*k)/2; // el dibujo se encaja sin deformar
+  const x=(e.clientX-rc.left-dx)/k,y=(e.clientY-rc.top-dy)/k;const{s,ox,oy}=mmTf();
+  const wx=(x-ox)/s,wz=(y-oy)/s;const r=mapRooms().filter(r=>!r.out).find(r=>wx>=r.r[0]&&wx<=r.r[0]+r.r[2]&&wz>=r.r[1]&&wz<=r.r[1]+r.r[3]);if(!r)return;
+  sendToHost({t:'where',room:r.id});MT.where=MT.where||{};MT.where[ME.id]=r.id;drawMeetMap();try{SFX.click()}catch(e){}};})();
+
+// =========================================================
+//  DESAFÍOS SEMANALES (más largos que las misiones diarias) y PERFIL PÚBLICO de cada jugador con cuenta
+// =========================================================
+const WPOOL=[
+ {id:'wt40',n:'Completa 40 tareas',k:'tasks',v:40,r:150,i:'wrench'},{id:'wg10',n:'Juega 10 partidas',k:'games',v:10,r:120,i:'planet'},
+ {id:'ww5',n:'Gana 5 partidas',k:'wins',v:5,r:160,i:'star'},{id:'wi3',n:'Gana 3 veces como impostor',k:'impWins',v:3,r:200,i:'mask'},
+ {id:'wk8',n:'Elimina a 8 jugadores',k:'kills',v:8,r:160,i:'knife'},{id:'wr4',n:'Informa de 4 cadáveres',k:'reports',v:4,r:110,i:'megaphone'},
+ {id:'wv3',n:'Vota a 3 impostores que acaben expulsados',k:'goodVotes',v:3,r:160,i:'eye'},{id:'wh3',n:'Gana 3 partidas de Escondite',k:'hideWins',v:3,r:160,i:'ghost'},
+ {id:'ws3',n:'Gana 3 veces como tripulante sin morir',k:'survived',v:3,r:160,i:'shield'},{id:'wm8',n:'Vota en 8 reuniones',k:'meetings',v:8,r:90,i:'megaphone'},
+ {id:'wf6',n:'Contagia a 6 jugadores en Infección',k:'infects',v:6,r:130,i:'radiation'}
+];
+const WBONUS=200;
+// semana que empieza el lunes (la misma para todos)
+function weekId(){const d=new Date();const day=(d.getDay()+6)%7;const mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-day);return mon.getFullYear()+'-'+(mon.getMonth()+1)+'-'+mon.getDate()}
+function weekEnd(){const d=new Date();const day=(d.getDay()+6)%7;return new Date(d.getFullYear(),d.getMonth(),d.getDate()-day+7)}
+function weekly(){let w=store.get('weekly',null);const wk=weekId();
+ if(!w||w.wk!==wk){let h=7;for(const c of wk)h=(h*37+c.charCodeAt(0))>>>0;const pool=WPOOL.slice(),list=[];
+  while(list.length<3){h=(h*1103515245+12345)>>>0;list.push(pool.splice(h%pool.length,1)[0].id)}
+  w={wk,list,prog:{},done:[],bonus:false};store.set('weekly',w)}
+ return w}
+function weeklyAdd(k,n){const w=weekly();let ch=false;
+ for(const id of w.list){const m=WPOOL.find(x=>x.id===id);if(!m||m.k!==k||w.done.includes(id))continue;w.prog[id]=Math.min(m.v,(w.prog[id]||0)+n);ch=true;
+  if(w.prog[id]>=m.v){w.done.push(id);setTimeout(()=>{medalToast({n:m.n,r:m.r,i:m.i,t:'¡DESAFÍO SEMANAL COMPLETADO!'});addCoins(m.r)},1400)}}
+ if(ch&&!w.bonus&&w.done.length===w.list.length){w.bonus=true;setTimeout(()=>{medalToast({n:'¡Todos los desafíos de la semana!',r:WBONUS,i:'crown',t:'BONUS SEMANAL'});addCoins(WBONUS)},3600)}
+ if(ch){store.set('weekly',w);if(isShown('#achPanel'))renderWeekly()}}
+function renderWeekly(){let box=$('#weeklyBox');if(!box){box=document.createElement('div');box.id='weeklyBox';$('#dailyBox').after(box)}
+ const w=weekly();const left=weekEnd()-new Date();const dd=Math.floor(left/86400000),hh=Math.floor(left/3600000)%24;
+ box.innerHTML=`<div class="dh"><b>${ico('trophy',18)} Desafíos de la semana</b><small>Nuevos en ${dd?dd+' d ':''}${hh} h</small></div>`+
+  w.list.map(id=>{const m=WPOOL.find(x=>x.id===id);const v=w.prog[id]||0;const ok=w.done.includes(id);return `<div class="dm ${ok?'ok':''}"><div class="di">${ico(ok?'check':m.i,20)}</div><div class="db"><b>${esc(m.n)}</b><div class="pb"><i style="width:${v/m.v*100}%"></i></div><small>${ok?'¡Hecho!':v+' / '+m.v}</small></div><div class="dr">${ico('coin',16)}${m.r}</div></div>`}).join('')+
+  `<div class="dbonus"><span>Completa los 3 esta semana</span><b style="color:${w.bonus?'#5dffa0':'#ffd25e'}">${w.bonus?'¡Bonus conseguido!':'+'+WBONUS+' lunas'}</b></div>`}
+// ---------- perfil público ----------
+async function profileOpen(id){const p=S.players[id];if(!p)return;let b=$('#profBox');if(!b){b=document.createElement('div');b.id='profBox';b.className='overlay dim hide';document.body.appendChild(b)}
+ const head=`<button class="mx" id="profX">${ico('close',18)}</button><div class="pfh">${avSvg(p.color,64,false,p.look&&p.look.visor)}<div><h3>${esc(p.name)}</h3><small>${p.acct?'@'+esc(p.acct):'Invitado'}</small></div></div>`;
+ b.innerHTML=`<div class="glass profPnl">${head}<div id="profBody" class="gnote">${p.acct?'Cargando…':'Juega como invitado, sin cuenta: no tiene perfil guardado.'}</div></div>`;show('#profBox');
+ b.onclick=e=>{if(e.target.id==='profBox'||e.target.closest('#profX'))show('#profBox',false)};
+ if(!p.acct)return;
+ try{const d=await rpc('lun_profile',{p_user:p.acct});if(!d){$('#profBody').textContent='No se ha encontrado su perfil.';return}
+  const s=d.stats||{};const g=s.games||0,w=s.wins||0;const fav=Object.keys(s).filter(k=>k.startsWith('r_')&&ROLES[k.slice(2)]).sort((a,b)=>s[b]-s[a])[0];
+  const lv=typeof passLevel==='function'?passLevel({pts:+(d.pass&&d.pass.pts)||0}):0;
+  const since=d.since?new Date(d.since).toLocaleDateString('es-ES',{month:'long',year:'numeric'}):'';
+  const cell=(i,v,n)=>`<div class="pfc">${ico(i,18)}<b>${v}</b><small>${n}</small></div>`;
+  $('#profBody').className='';$('#profBody').innerHTML=`<div class="pfg">${cell('planet',g,'partidas')}${cell('star',w,'victorias')}${cell('chart',g?Math.round(w/g*100)+' %':'—','ganadas')}${cell('mask',s.impWins||0,'como impostor')}${cell('knife',s.kills||0,'eliminaciones')}${cell('check',s.tasks||0,'tareas')}${cell('trophy',d.ach||0,'logros')}${cell('gift',lv,'nivel del pase')}</div>`+
+   `<p class="pff">${fav?`Rol más jugado: <b style="color:${TEAMCOL[ROLES[fav.slice(2)].team]}">${ROLES[fav.slice(2)].n}</b>`:'Aún no tiene un rol favorito'}${since?` · Juega desde ${since}`:''}</p>`}
+ catch(e){$('#profBody').textContent='No se ha podido cargar el perfil (¿sin conexión?).'}}
+
+// =========================================================
 //  MENÚ, TECLADO Y ARRANQUE
 // =========================================================
 $('#menuArt').innerHTML=menuArt();$('#menuCrew').innerHTML=menuCrew();
@@ -11174,7 +11298,7 @@ if('ontouchstart' in window||navigator.maxTouchPoints>0){document.body.classList
 setInterval(()=>{if(document.body.dataset.ph!==S.phase)setPhaseClass()},200);
 
 // para pruebas automáticas
-window.__L={hostKill:(a,b)=>hostKill(a,b),hostAbility:(a,b)=>hostAbility(a,b),startMeeting:(a,b)=>startMeeting(a,b),SIL,voiceGain:i=>voiceGain(i),VOICE,voiceToggle:()=>voiceToggle(),hostKick:(i,h)=>hostKick(i,h),get H(){return H},setACC:v=>{ACC=v},get PREPEER(){return PREPEER},get renderer(){return renderer},EGG,RConn,RL,NET,get hostConn(){return hostConn},get conns(){return conns},addCoins:n=>addCoins(n),STATIONS_ALL:()=>[...STATIONS,...FIXES],get AV(){return AV},get cam(){return camera},applyView:v=>applyView(v),hostSab:(a,b)=>hostSab(a,b),ROLES,RC:(a,b)=>RC(a,b),SPEC,endGame:(w,r)=>endGame(w,r),applyEv:m=>applyEv(m),hostSetBots:n=>hostSetBots(n),get CUR_MAP(){return CUR_MAP},vt:()=>{try{voiceTick();return "ok"}catch(e){return String(e)}},vg:id=>voiceGain(id),get SNDctx(){return SND.ctx&&SND.ctx.state},get VOICE(){return VOICE},finishStation:s=>finishStation(s),castVote:id=>castVote(id),get TUT(){return TUT},get MT(){return MT},openWardrobe:()=>openWardrobe(),statAdd:(k,n)=>statAdd(k,n),thumb:(k,i,c)=>thumb(k,i,c),get yawv(){return +yaw.toFixed(3)},get PERF(){return typeof PERF!=="undefined"?PERF:null},get renderer(){return renderer},get scene(){return scene},get camera(){return camera},VENTS,PINGS,DOORBLOCK,CAMV,openAch,statAdd,get PRIVX(){return PRIV},chatTest:(f,t)=>lobbyChatAdd({from:f,text:t}),sysTest:t=>hostSys(t),DOORS,OBST,FX,CINE,CN,hostKill:(a,b)=>hostKill(a,b),setYaw:(y,p)=>{yaw=y;pitch=p},WALLITEMS,walk,thumb,makeAvatar,openTask,closeTask,S,get PRIV(){return PRIV},get H(){return H},get INTER(){return INTER},ME,hostStart,doAct,startMeeting,STMAP,FIXES,canStand,findPath,OBSTR,STATIONS,VENTS,openLaptop,openWardrobe,CH,PUZ};
+window.__L={openAch:()=>openAch(),profileOpen:i=>profileOpen(i),hostReport:(a,b)=>hostReport(a,b),hostSab:(a,b)=>hostSab(a,b),hostKill:(a,b)=>hostKill(a,b),hostAbility:(a,b)=>hostAbility(a,b),startMeeting:(a,b)=>startMeeting(a,b),SIL,voiceGain:i=>voiceGain(i),VOICE,voiceToggle:()=>voiceToggle(),hostKick:(i,h)=>hostKick(i,h),get H(){return H},setACC:v=>{ACC=v},get PREPEER(){return PREPEER},get renderer(){return renderer},EGG,RConn,RL,NET,get hostConn(){return hostConn},get conns(){return conns},addCoins:n=>addCoins(n),STATIONS_ALL:()=>[...STATIONS,...FIXES],get AV(){return AV},get cam(){return camera},applyView:v=>applyView(v),hostSab:(a,b)=>hostSab(a,b),ROLES,RC:(a,b)=>RC(a,b),SPEC,endGame:(w,r)=>endGame(w,r),applyEv:m=>applyEv(m),hostSetBots:n=>hostSetBots(n),get CUR_MAP(){return CUR_MAP},vt:()=>{try{voiceTick();return "ok"}catch(e){return String(e)}},vg:id=>voiceGain(id),get SNDctx(){return SND.ctx&&SND.ctx.state},get VOICE(){return VOICE},finishStation:s=>finishStation(s),castVote:id=>castVote(id),get TUT(){return TUT},get MT(){return MT},openWardrobe:()=>openWardrobe(),statAdd:(k,n)=>statAdd(k,n),thumb:(k,i,c)=>thumb(k,i,c),get yawv(){return +yaw.toFixed(3)},get PERF(){return typeof PERF!=="undefined"?PERF:null},get renderer(){return renderer},get scene(){return scene},get camera(){return camera},VENTS,PINGS,DOORBLOCK,CAMV,openAch,statAdd,get PRIVX(){return PRIV},chatTest:(f,t)=>lobbyChatAdd({from:f,text:t}),sysTest:t=>hostSys(t),DOORS,OBST,FX,CINE,CN,hostKill:(a,b)=>hostKill(a,b),setYaw:(y,p)=>{yaw=y;pitch=p},WALLITEMS,walk,thumb,makeAvatar,openTask,closeTask,S,get PRIV(){return PRIV},get H(){return H},get INTER(){return INTER},ME,hostStart,doAct,startMeeting,STMAP,FIXES,canStand,findPath,OBSTR,STATIONS,VENTS,openLaptop,openWardrobe,CH,PUZ};
 requestAnimationFrame(loop);
 
 }

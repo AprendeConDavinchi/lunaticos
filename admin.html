@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lunáticos · Panel</title>
+<style>
+:root{--bg:#070d22;--card:#111a3a;--line:rgba(255,255,255,.09);--txt:#e6ecff;--dim:#8f9bbd;--gold:#ffd25e;--cyan:#45e0ff;--red:#ff6b7a;--green:#4be08a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#16224f,var(--bg) 60%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,13,34,.9);backdrop-filter:blur(8px);z-index:5}
+header h1{margin:0;font-size:20px;color:var(--gold);letter-spacing:.5px}header .sp{flex:1}
+select,button,input{font:inherit;color:var(--txt);background:#1a2550;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+button{cursor:pointer}button.gold{background:var(--gold);color:#3a2a00;border:0;font-weight:700}button:hover{filter:brightness(1.1)}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.kpi small{color:var(--dim);display:block}.kpi b{font-size:28px}
+h2{font-size:17px;margin:26px 0 10px;color:var(--cyan)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600;font-size:12.5px}
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--cyan)}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}.bug{background:rgba(69,224,255,.15);color:var(--cyan)}.player{background:rgba(255,107,122,.15);color:var(--red)}
+.rep{border-bottom:1px solid var(--line);padding:10px 0}.rep:last-child{border:0}.rep .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rep .when{color:var(--dim);font-size:12.5px}.rep .sp{flex:1}
+.rep p{margin:6px 0;white-space:pre-wrap}.rep details{font-size:12.5px;color:var(--dim)}.rep pre{white-space:pre-wrap;word-break:break-word;background:#0a1230;padding:10px;border-radius:10px;max-height:260px;overflow:auto}
+.login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:10px}
+.login h1{margin:0 0 4px;color:var(--gold)}.err{color:var(--red);min-height:20px;font-size:14px}.dim{color:var(--dim)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.split{grid-template-columns:1fr}}
+.pill{display:inline-flex;gap:6px;align-items:center}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="login" class="login hide">
+  <h1>Panel de Lunáticos</h1>
+  <p class="dim" style="margin:0">Solo para la cuenta del creador.</p>
+  <input id="u" placeholder="Usuario" autocomplete="username">
+  <input id="p" type="password" placeholder="Contraseña" autocomplete="current-password">
+  <button class="gold" id="go">Entrar</button>
+  <div class="err" id="lerr"></div>
+</div>
+<div id="app" class="hide">
+  <header><h1>Panel de Lunáticos</h1><span class="sp"></span>
+    <label class="pill dim"><input type="checkbox" id="incTest"> Incluir pruebas con bots</label>
+    <select id="days"><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">1 año</option></select>
+    <button id="reload">Actualizar</button><button id="out">Salir</button></header>
+  <main>
+    <div class="grid" id="kpis"></div>
+    <div class="split">
+      <div><h2>¿Quién gana más?</h2><div class="card" id="teams"></div></div>
+      <div><h2>Por modo de juego</h2><div class="card" id="modes"></div></div>
+    </div>
+    <h2>Roles (partidas jugadas y % de victorias)</h2><div class="card"><table id="roles"></table></div>
+    <h2>Reportes <span class="dim" id="repN"></span></h2><div class="card" id="reps"></div>
+    <h2>Últimas partidas</h2><div class="card"><table id="games"></table></div>
+  </main>
+</div>
+<script>
+const URL='https://qcrhmaotcbjbeglkgpxt.supabase.co',KEY='sb_publishable_drB905Wd3Ujy8EBKDKKyTA_XFwfKH6A';
+const RN={crew:'Tripulante',impostor:'Impostor',sheriff:'Sheriff',medico:'Médico',detective:'Detective',ingeniero:'Ingeniero',vidente:'Vidente',alcalde:'Alcalde',rastreador:'Rastreador',influencer:'Influencer',hacker:'Hacker',poltergeist:'Poltergeist',guardian:'Guardián',espia:'Espía',cambiaformas:'Cambiaformas',vampiro:'Vampiro',limpiador:'Limpiador',silenciador:'Silenciador',dinamitero:'Dinamitero',espectro:'Espectro',saboteador:'Saboteador',bufon:'Bufón',superviviente:'Superviviente',infectado:'Infectado'};
+const IMP=new Set(['impostor','cambiaformas','vampiro','limpiador','silenciador','dinamitero','espectro','saboteador','infectado']),NEU=new Set(['bufon','superviviente']);
+const MODES=['Clásico','Escondite','Infección'],MAPS=['Base Selene','Marte','Estación Órbita'];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let TOK=sessionStorage.getItem('lunAdmTok');
+async function rpc(fn,args){const r=await fetch(`${URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+ const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.hint))||t||r.status);return j}
+function showLogin(msg){$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#lerr').textContent=msg||''}
+$('#go').onclick=async()=>{$('#lerr').textContent='Entrando…';try{const j=await rpc('lun_login',{p_user:$('#u').value,p_pass:$('#p').value});TOK=j.token;sessionStorage.setItem('lunAdmTok',TOK);$('#p').value='';load()}
+ catch(e){$('#lerr').textContent=/datos_incorrectos/.test(e.message)?'Usuario o contraseña incorrectos.':/bloqueada/.test(e.message)?'Demasiados intentos: espera 5 minutos.':'No se ha podido entrar: '+e.message}};
+$('#p').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+$('#out').onclick=()=>{sessionStorage.removeItem('lunAdmTok');TOK=null;showLogin()};
+$('#reload').onclick=()=>load();$('#days').onchange=()=>load();$('#incTest').onchange=()=>render(DATA);
+let DATA=null;
+async function load(){if(!TOK){// si ya has entrado en el juego con tu cuenta en este navegador, se usa esa sesión
+  try{const a=JSON.parse(localStorage.getItem('lun_acct')||'null');if(a&&a.token)TOK=a.token}catch(e){}}
+ if(!TOK){showLogin();return}
+ try{DATA=await rpc('lun_admin',{p_token:TOK,p_days:+$('#days').value});$('#login').classList.add('hide');$('#app').classList.remove('hide');render(DATA)}
+ catch(e){sessionStorage.removeItem('lunAdmTok');TOK=null;showLogin(/no_admin/.test(e.message)?'Esa cuenta no es la del creador.':/sesion_caducada/.test(e.message)?'La sesión ha caducado: vuelve a entrar.':'Error: '+e.message)}}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function render(d){if(!d)return;const inc=$('#incTest').checked;const G=(d.games||[]).filter(g=>inc||(!g.test&&g.humans>=2));
+ const n=G.length,crewW=G.filter(g=>g.winner==='crew').length,impW=G.filter(g=>g.winner==='imp').length,dur=n?Math.round(G.reduce((a,g)=>a+(g.dur_s||0),0)/n):0;
+ const players=G.reduce((a,g)=>a+(g.humans||0),0);
+ $('#kpis').innerHTML=[['Partidas',n],['Duración media',n?Math.floor(dur/60)+' min '+(dur%60)+' s':'—'],['Jugadores por partida',n?(players/n).toFixed(1):'—'],['Cuentas',d.accounts],['Cuentas nuevas',d.new_accounts],['Reportes',(d.reports||[]).length]].map(([k,v])=>`<div class="kpi"><small>${k}</small><b>${esc(v)}</b></div>`).join('');
+ const C=G.filter(g=>g.gm===0),cc=C.filter(g=>g.winner==='crew').length,ci=C.filter(g=>g.winner==='imp').length;
+ $('#teams').innerHTML=C.length?`<p class="dim" style="margin:0 0 10px">Solo modo Clásico (${C.length} partidas)</p>
+  <table><tr><td><span class="dot" style="background:var(--cyan)"></span> Tripulación</td><td style="width:55%"><div class="bar"><i style="width:${pct(cc,C.length)}%"></i></div></td><td><b>${pct(cc,C.length)} %</b></td></tr>
+  <tr><td><span class="dot" style="background:var(--red)"></span> Impostores</td><td><div class="bar"><i style="width:${pct(ci,C.length)}%;background:var(--red)"></i></div></td><td><b>${pct(ci,C.length)} %</b></td></tr></table>
+  <p class="dim" style="margin:10px 0 0;font-size:13px">${Math.abs(pct(cc,C.length)-50)<=12?'Está bastante equilibrado.':pct(cc,C.length)>50?'La tripulación gana demasiado: prueba más tiempo de matar corto o más visión para impostores.':'Los impostores ganan demasiado: prueba más recarga de matar o menos impostores.'}</p>`:'<p class="dim">Aún no hay partidas en Clásico.</p>';
+ $('#modes').innerHTML='<table><tr><th>Modo</th><th>Partidas</th><th>Duración media</th></tr>'+MODES.map((m,i)=>{const M=G.filter(g=>g.gm===i);const dd=M.length?Math.round(M.reduce((a,g)=>a+(g.dur_s||0),0)/M.length):0;return `<tr><td>${m}</td><td>${M.length}</td><td>${M.length?Math.floor(dd/60)+' min':'—'}</td></tr>`}).join('')+
+  '</table><table style="margin-top:8px"><tr><th>Mapa</th><th>Partidas</th></tr>'+MAPS.map((m,i)=>`<tr><td>${m}</td><td>${G.filter(g=>g.map===i).length}</td></tr>`).join('')+'</table>';
+ const R={};for(const g of G)for(const r of g.roles||[]){if(r.b&&!inc)continue;const o=R[r.r]||(R[r.r]={n:0,w:0});o.n++;if(r.w)o.w++}
+ const rows=Object.entries(R).sort((a,b)=>b[1].n-a[1].n);
+ $('#roles').innerHTML='<tr><th>Rol</th><th>Bando</th><th>Partidas</th><th>Victorias</th><th style="width:35%"></th></tr>'+(rows.length?rows.map(([k,o])=>{const t=IMP.has(k)?'Impostor':NEU.has(k)?'Neutral':'Tripulación';const c=IMP.has(k)?'var(--red)':NEU.has(k)?'#c58bff':'var(--cyan)';
+  return `<tr><td><b>${esc(RN[k]||k)}</b></td><td style="color:${c}">${t}</td><td>${o.n}</td><td>${pct(o.w,o.n)} %</td><td><div class="bar"><i style="width:${pct(o.w,o.n)}%;background:${c}"></i></div></td></tr>`}).join(''):'<tr><td colspan="5" class="dim">Sin datos todavía.</td></tr>');
+ const reps=d.reports||[];$('#repN').textContent=reps.length?`(${reps.length})`:'';
+ $('#reps').innerHTML=reps.length?reps.map(r=>`<div class="rep" data-id="${r.id}"><div class="top"><span class="tag ${r.kind}">${r.kind==='bug'?'Fallo':'Jugador'}</span>${r.target?`<b>${esc(r.target)}</b>`:''}<span class="when">${new Date(r.created_at).toLocaleString('es-ES')} · de ${esc(r.reporter||'anónimo')}</span><span class="sp"></span><button data-del="${r.id}">Borrar</button></div>
+  <p>${esc(r.text)}</p>${r.ctx?`<details><summary>Datos técnicos</summary><pre>${esc(JSON.stringify(r.ctx,null,2))}</pre></details>`:''}</div>`).join(''):'<p class="dim">No hay reportes. ¡Buena señal!</p>';
+ $('#games').innerHTML='<tr><th>Cuándo</th><th>Modo</th><th>Mapa</th><th>Ganó</th><th>Duración</th><th>Jugadores</th></tr>'+G.slice(0,40).map(g=>`<tr><td>${new Date(g.created_at).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${MODES[g.gm]||g.gm}</td><td>${MAPS[g.map]||g.map}</td><td>${g.winner==='crew'?'Tripulación':g.winner==='imp'?'Impostores':esc(g.winner)}</td><td>${Math.floor((g.dur_s||0)/60)} min</td><td>${g.humans}${g.bots?` + ${g.bots} bots`:''}${g.test?' · prueba':''}</td></tr>`).join('')}
+$('#reps').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(!confirm('¿Borrar este reporte? No se puede deshacer.'))return;
+ try{await rpc('lun_admin_del_report',{p_token:TOK,p_id:+b.dataset.del});DATA.reports=DATA.reports.filter(r=>r.id!==+b.dataset.del);render(DATA)}catch(e){alert('No se ha podido borrar: '+e.message)}};
+load();
+</script>
+</body>
+</html>
