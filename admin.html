@@ -6,27 +6,41 @@
 <meta name="robots" content="noindex">
 <title>Lunáticos · Panel</title>
 <style>
-:root{--bg:#070d22;--card:#111a3a;--line:rgba(255,255,255,.09);--txt:#e6ecff;--dim:#8f9bbd;--gold:#ffd25e;--cyan:#45e0ff;--red:#ff6b7a;--green:#4be08a}
+:root{--bg:#070d22;--card:#111a3a;--card2:#0c1431;--line:rgba(255,255,255,.09);--txt:#e6ecff;--dim:#8f9bbd;--gold:#ffd25e;--cyan:#45e0ff;--red:#ff6b7a;--green:#4be08a;--purple:#c58bff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#16224f,var(--bg) 60%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,13,34,.9);backdrop-filter:blur(8px);z-index:5}
-header h1{margin:0;font-size:20px;color:var(--gold);letter-spacing:.5px}header .sp{flex:1}
-select,button,input{font:inherit;color:var(--txt);background:#1a2550;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
-button{cursor:pointer}button.gold{background:var(--gold);color:#3a2a00;border:0;font-weight:700}button:hover{filter:brightness(1.1)}
-main{max-width:1100px;margin:0 auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.kpi small{color:var(--dim);display:block}.kpi b{font-size:28px}
-h2{font-size:17px;margin:26px 0 10px;color:var(--cyan)}
+header{display:flex;align-items:center;gap:10px;padding:12px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,13,34,.92);backdrop-filter:blur(8px);z-index:5;flex-wrap:wrap}
+header h1{margin:0;font-size:19px;color:var(--gold);letter-spacing:.5px}header .sp{flex:1}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border-color:transparent;color:var(--dim)}nav button.on{background:#1a2550;color:var(--txt);border-color:var(--line)}
+select,button,input,textarea{font:inherit;color:var(--txt);background:#1a2550;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+textarea{width:100%;resize:vertical;min-height:64px}input[type=checkbox]{padding:0}
+button{cursor:pointer}button.gold{background:var(--gold);color:#3a2a00;border:0;font-weight:700}button.danger{background:rgba(255,107,122,.18);border-color:rgba(255,107,122,.45);color:#ffd0d6}button:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:default}
+main{max-width:1150px;margin:0 auto;padding:18px 20px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.kpi small{color:var(--dim);display:block}.kpi b{font-size:26px}
+h2{font-size:16.5px;margin:24px 0 10px;color:var(--cyan)}h2:first-child{margin-top:4px}h3{margin:0 0 8px;font-size:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600;font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:600;font-size:12.5px}
 .bar{height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--cyan)}
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}.bug{background:rgba(69,224,255,.15);color:var(--cyan)}.player{background:rgba(255,107,122,.15);color:var(--red)}
-.rep{border-bottom:1px solid var(--line);padding:10px 0}.rep:last-child{border:0}.rep .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rep .when{color:var(--dim);font-size:12.5px}.rep .sp{flex:1}
-.rep p{margin:6px 0;white-space:pre-wrap}.rep details{font-size:12.5px;color:var(--dim)}.rep pre{white-space:pre-wrap;word-break:break-word;background:#0a1230;padding:10px;border-radius:10px;max-height:260px;overflow:auto}
+.ok{background:rgba(75,224,138,.15);color:var(--green)}.no{background:rgba(255,107,122,.15);color:var(--red)}.mid{background:rgba(255,210,94,.15);color:var(--gold)}
+.rep{border-bottom:1px solid var(--line);padding:12px 0}.rep:last-child{border:0}.rep .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rep .when{color:var(--dim);font-size:12.5px}.sp{flex:1}
+.rep p{margin:6px 0;white-space:pre-wrap}.rep details{font-size:12.5px;color:var(--dim)}pre{white-space:pre-wrap;word-break:break-word;background:#0a1230;padding:10px;border-radius:10px;max-height:260px;overflow:auto;font-size:12.5px}
+.repb{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.repb .txt{flex:1;min-width:240px}
 .login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:10px}
 .login h1{margin:0 0 4px;color:var(--gold)}.err{color:var(--red);min-height:20px;font-size:14px}.dim{color:var(--dim)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.split{grid-template-columns:1fr}}
-.pill{display:inline-flex;gap:6px;align-items:center}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.hide{display:none!important}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:780px){.split{grid-template-columns:1fr}}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.hide{display:none!important}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.row label{color:var(--dim);font-size:13.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;background:transparent;color:var(--dim)}.seg button.on{background:var(--cyan);color:#04202a;font-weight:700}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto}.chart .tip{position:absolute;pointer-events:none;background:#0a1230;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-110%)}
+.chart .hit{fill:transparent;cursor:crosshair}.chart .hit:hover+rect{filter:brightness(1.35)}
+.mm{background:#0a1230;border-radius:12px;display:block}
+.live{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.live .card{padding:12px}.pill{display:inline-flex;gap:6px;align-items:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a2550;border:1px solid var(--line);padding:10px 18px;border-radius:12px;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.rc{display:grid;grid-template-columns:1fr 160px 70px;gap:8px;align-items:center;padding:4px 0}.rc input[type=range]{width:100%;padding:0}.rc .chg{color:var(--gold);font-weight:700}
+.rolec{border-bottom:1px solid var(--line);padding:10px 0}.rolec:last-child{border:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.stats div{background:var(--card2);border-radius:10px;padding:8px 10px}.stats small{display:block;color:var(--dim);font-size:12px}
+a.lnk{color:var(--cyan);cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -39,47 +53,155 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="err" id="lerr"></div>
 </div>
 <div id="app" class="hide">
-  <header><h1>Panel de Lunáticos</h1><span class="sp"></span>
-    <label class="pill dim"><input type="checkbox" id="incTest"> Incluir pruebas con bots</label>
-    <select id="days"><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">1 año</option></select>
-    <button id="reload">Actualizar</button><button id="out">Salir</button></header>
+  <header><h1>Panel de Lunáticos</h1>
+    <nav id="tabs"><button data-t="res" class="on">Resumen</button><button data-t="live">En directo</button><button data-t="ply">Jugadores</button><button data-t="rep">Reportes</button><button data-t="cfg">Ajustes del juego</button><button data-t="tor">Torneos</button></nav>
+    <span class="sp"></span><button id="reload">Actualizar</button><button id="out">Salir</button></header>
   <main>
+   <section id="t-res">
+    <div class="row" style="margin-bottom:12px"><label><input type="checkbox" id="incTest"> Incluir pruebas con bots</label><span class="sp"></span>
+     <select id="days"><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">1 año</option></select></div>
     <div class="grid" id="kpis"></div>
+    <div class="split">
+      <div><h2>Partidas por día</h2><div class="card chart" id="chG"></div></div>
+      <div><h2>Jugadores distintos por día</h2><div class="card chart" id="chP"></div></div>
+    </div>
+    <p class="dim" style="font-size:12.5px;margin:6px 0 0">«Jugadores distintos» solo cuenta a quien juega con cuenta iniciada; los invitados no se pueden distinguir.</p>
     <div class="split">
       <div><h2>¿Quién gana más?</h2><div class="card" id="teams"></div></div>
       <div><h2>Por modo de juego</h2><div class="card" id="modes"></div></div>
     </div>
     <h2>Roles (partidas jugadas y % de victorias)</h2><div class="card"><table id="roles"></table></div>
-    <h2>Reportes <span class="dim" id="repN"></span></h2><div class="card" id="reps"></div>
     <h2>Últimas partidas</h2><div class="card"><table id="games"></table></div>
+   </section>
+
+   <section id="t-live" class="hide">
+    <div class="row"><span class="dim" id="liveAt"></span><span class="sp"></span><label><input type="checkbox" id="liveAuto" checked> Actualizar solo cada 15 s</label></div>
+    <div class="grid" id="liveK"></div>
+    <h2>Salas públicas abiertas</h2><div id="liveRooms" class="live"></div>
+    <h2>Conectados ahora (con cuenta)</h2><div class="card"><table id="liveOn"></table></div>
+    <p class="dim" style="font-size:12.5px">Solo aparecen los que han iniciado sesión. Las salas privadas se ven por el código que tienen sus jugadores.</p>
+   </section>
+
+   <section id="t-ply" class="hide">
+    <div class="row"><input id="qUser" placeholder="Usuario (por ejemplo: perlaneo)" style="flex:1;min-width:220px"><button class="gold" id="qGo">Buscar</button></div>
+    <div id="ficha"></div>
+   </section>
+
+   <section id="t-rep" class="hide">
+    <div class="row"><div class="seg" id="repF"><button data-f="all" class="on">Todos</button><button data-f="player">Jugadores</button><button data-f="bug">Fallos</button></div><span class="sp"></span><span class="dim" id="repN"></span></div>
+    <div class="card" id="reps"></div>
+   </section>
+
+   <section id="t-cfg" class="hide">
+    <h2>Anuncio en el menú</h2>
+    <div class="card">
+      <textarea id="nText" maxlength="220" placeholder="Por ejemplo: ¡Este sábado hay torneo a las 18:00!"></textarea>
+      <div class="row"><label>Tipo</label><div class="seg" id="nKind"><button data-v="info" class="on">Información</button><button data-v="event">Evento</button><button data-v="warn">Aviso</button></div>
+       <label style="margin-left:10px">Se quita solo el</label><input type="datetime-local" id="nUntil"><span class="sp"></span>
+       <button class="danger" id="nDel">Quitar anuncio</button><button class="gold" id="nSave">Publicar</button></div>
+      <div class="dim" id="nNow" style="font-size:13px"></div>
+    </div>
+    <h2>Interruptores</h2>
+    <div class="card">
+      <div class="row"><b style="width:150px">Navidad</b><div class="seg" id="fXmas"><button data-v="auto" class="on">Según la fecha</button><button data-v="on">Activada</button><button data-v="off">Desactivada</button></div></div>
+      <p class="dim" style="margin:0 0 8px;font-size:12.5px">La decoración cambia al volver a cargar el juego.</p>
+      <div class="row"><b style="width:150px">Lunas dobles</b><div class="seg" id="fDbl"><button data-v="off" class="on">No</button><button data-v="weekend">Fines de semana</button><button data-v="on">Siempre</button></div></div>
+      <div class="row"><b style="width:150px">Mantenimiento</b><label><input type="checkbox" id="fMaint"> Bloquear el juego a todos menos a ti</label></div>
+      <input id="fMaintT" maxlength="160" placeholder="Mensaje (por ejemplo: Arreglando el chat de voz, vuelve en 20 minutos)" style="width:100%">
+      <p class="dim" style="margin:8px 0 0;font-size:12.5px">Quien ya esté jugando no se corta: el aviso le sale al volver al menú. Los cambios llegan a los jugadores en unos 3 minutos (o al recargar).</p>
+      <div class="row" style="justify-content:flex-end"><button class="gold" id="fSave">Guardar interruptores</button></div>
+    </div>
+    <h2>Equilibrar roles</h2>
+    <div class="card">
+      <p class="dim" style="margin:0 0 6px;font-size:13px">Cambia el valor <b>por defecto</b> de cada rol. Solo afecta a salas nuevas; el anfitrión puede seguir cambiándolo en su sala. Junto a cada rol tienes su % de victorias (últimos días elegidos en Resumen).</p>
+      <div id="rdef"></div>
+      <div class="row" style="justify-content:flex-end"><button id="rReset">Volver todo a lo original</button><button class="gold" id="rSave">Guardar roles</button></div>
+    </div>
+   </section>
+
+   <section id="t-tor" class="hide">
+    <h2>Nuevo torneo</h2>
+    <div class="card" id="tForm">
+      <div class="row"><input id="tName" placeholder="Nombre (por ejemplo: Copa de Navidad)" maxlength="80" style="flex:1;min-width:220px"></div>
+      <div class="row"><label>Empieza</label><input type="datetime-local" id="tStart"><label>Termina</label><input type="datetime-local" id="tEnd"></div>
+      <textarea id="tPlayers" placeholder="Usuarios inscritos, separados por comas (por ejemplo: perlaneo, ana, pepe)"></textarea>
+      <div class="row" style="justify-content:flex-end"><button id="tCancel" class="hide">Cancelar edición</button><button class="gold" id="tSaveB">Crear torneo</button></div>
+      <p class="dim" style="margin:0;font-size:12.5px">La clasificación sale sola de las partidas reales (sin modo prueba) que jueguen los inscritos entre esas fechas: gana quien más victorias tenga, y si empatan, quien haya jugado menos partidas.</p>
+    </div>
+    <h2>Torneos</h2><div id="tList"></div>
+   </section>
   </main>
 </div>
 <script>
 const URL='https://qcrhmaotcbjbeglkgpxt.supabase.co',KEY='sb_publishable_drB905Wd3Ujy8EBKDKKyTA_XFwfKH6A';
-const RN={crew:'Tripulante',impostor:'Impostor',sheriff:'Sheriff',medico:'Médico',detective:'Detective',ingeniero:'Ingeniero',vidente:'Vidente',alcalde:'Alcalde',rastreador:'Rastreador',influencer:'Influencer',hacker:'Hacker',poltergeist:'Poltergeist',guardian:'Guardián',espia:'Espía',cambiaformas:'Cambiaformas',vampiro:'Vampiro',limpiador:'Limpiador',silenciador:'Silenciador',dinamitero:'Dinamitero',espectro:'Espectro',saboteador:'Saboteador',bufon:'Bufón',superviviente:'Superviviente',infectado:'Infectado'};
-const IMP=new Set(['impostor','cambiaformas','vampiro','limpiador','silenciador','dinamitero','espectro','saboteador','infectado']),NEU=new Set(['bufon','superviviente']);
+const D={"ROOMS":[{"id":"comedor","n":"Comedor","r":[26,3,14,11],"c":10465484,"light":16773590},{"id":"comms","n":"Comunicaciones","r":[5,4,13,8],"c":8828624,"light":10479359},{"id":"reactor","n":"Reactor","r":[2,18,10,12],"c":7040902,"light":16747098},{"id":"seguridad","n":"Seguridad","r":[15,14,9,8],"c":5991065,"light":9416959},{"id":"enfermeria","n":"Enfermería","r":[37,15,9,7],"c":14938608,"light":14679284},{"id":"electricidad","n":"Electricidad","r":[14,34,12,8],"c":10130810,"light":16769658},{"id":"almacen","n":"Almacén","r":[30,33,12,11],"c":10784115,"light":16769200},{"id":"taller","n":"Taller","r":[46,34,12,8],"c":10260358,"light":16763024},{"id":"lab","n":"Laboratorio","r":[50,18,12,10],"c":14017522,"light":14741759},{"id":"invernadero","n":"Invernadero","r":[45,3,15,11],"c":8367722,"light":14221232},{"id":"cupula","n":"Cúpula central","r":[79,192,18,14],"c":13220008,"light":16773336,"m":1},{"id":"hangar","n":"Hangar de rovers","r":[8,148,20,14],"c":10260358,"light":16767144,"m":1},{"id":"biocupula","n":"Biocúpula","r":[44,148,16,12],"c":8367722,"light":14221232,"m":1},{"id":"observ","n":"Observatorio","r":[80,148,12,10],"c":5991065,"light":11057407,"m":1},{"id":"torre","n":"Torre de comunicaciones","r":[114,148,14,11],"c":8828624,"light":10479359,"m":1},{"id":"geolab","n":"Laboratorio de geología","r":[150,150,16,13],"c":14207160,"light":16773344,"m":1},{"id":"dormit","n":"Dormitorios","r":[42,192,13,11],"c":11051208,"light":15259903,"m":1},{"id":"medica","n":"Enfermería","r":[120,194,12,10],"c":14938608,"light":14679284,"m":1},{"id":"reactorM","n":"Reactor nuclear","r":[152,190,16,14],"c":7040902,"light":16747098,"m":1},{"id":"mina","n":"Mina de hielo","r":[6,196,18,16],"c":9418960,"light":12577023,"m":1},{"id":"segM","n":"Seguridad","r":[44,236,12,10],"c":5991065,"light":9416959,"m":1},{"id":"oxigeno","n":"Planta de oxígeno","r":[78,238,16,12],"c":10473672,"light":13172720,"m":1},{"id":"almacenM","n":"Almacén","r":[114,236,14,12],"c":10784115,"light":16769200,"m":1},{"id":"electrica","n":"Sala eléctrica","r":[152,238,14,10],"c":10130810,"light":16769658,"m":1},{"id":"llanuraN","n":"Llanura del norte","r":[3,143,170,37],"c":13132858,"light":16765088,"m":1,"out":1},{"id":"valle","n":"Valle central","r":[3,180,170,38],"c":13132858,"light":16765088,"m":1,"out":1},{"id":"dunas","n":"Dunas del sur","r":[3,218,170,39],"c":13132858,"light":16765088,"m":1,"out":1},{"id":"puente","n":"Puente de mando","r":[22,353,12,9],"c":5991065,"light":13623551,"m":2},{"id":"motoresO","n":"Sala de motores","r":[2,353,10,9],"c":7040902,"light":16751194,"m":2},{"id":"hidro","n":"Hidropónico","r":[22,342,12,8],"c":8367722,"light":14221232,"m":2},{"id":"labO","n":"Laboratorio orbital","r":[44,342,11,8],"c":14017522,"light":14741759,"m":2},{"id":"comO","n":"Comunicaciones","r":[2,342,10,8],"c":8828624,"light":10479359,"m":2},{"id":"medO","n":"Enfermería","r":[44,353,11,9],"c":14938608,"light":14679284,"m":2},{"id":"segO","n":"Seguridad","r":[2,365,10,8],"c":5991065,"light":9416959,"m":2},{"id":"bodega","n":"Bodega de carga","r":[22,365,12,8],"c":10784115,"light":16769200,"m":2}],"MAPS":[],"SHOP":{"hat":[{"i":0,"n":"Sin gorro","p":0},{"i":1,"n":"Gorra","p":0},{"i":2,"n":"Gorro de lana","p":0},{"i":3,"n":"Casco de obra","p":0},{"i":4,"n":"Corona","p":300},{"i":5,"n":"Chistera","p":150},{"i":6,"n":"Gorro de fiesta","p":60},{"i":7,"n":"Gorro navideño","p":80},{"i":8,"n":"Cuernos","p":120},{"i":9,"n":"Cascos de música","p":100},{"i":10,"n":"Hélice","p":90},{"i":11,"n":"Sombrero vaquero","p":140},{"i":12,"n":"Aureola","p":220},{"i":13,"n":"Flor","p":50},{"i":14,"n":"Gorro de chef","p":110},{"i":15,"n":"Cono de tráfico","p":70},{"i":16,"n":"Corona de laurel","p":180},{"i":17,"n":"Antenas de bicho","p":90},{"i":18,"n":"Gafas de sol","p":30},{"i":19,"n":"Boina","p":40},{"i":20,"n":"Diadema con lazo","p":35},{"i":21,"n":"Gorro de pescador","p":45},{"i":22,"n":"Gorro de mago","p":450},{"i":23,"n":"Cresta punk","p":400},{"i":24,"n":"Corona de hielo","p":600},{"i":25,"n":"Antena satélite","p":500},{"i":26,"n":"Corona galáctica","p":1500},{"i":27,"n":"Halo de fuego","p":1800},{"i":28,"n":"Planeta orbital","p":2200},{"i":29,"n":"Gorro de punto con pompón","p":0},{"i":30,"n":"Orejeras peludas","p":0},{"i":31,"n":"Gorro de elfo","p":0},{"i":32,"n":"Cornamenta de reno","p":0},{"i":33,"n":"Corona de acebo","p":0},{"i":34,"n":"Árbol de Navidad","p":0},{"i":35,"n":"Gorro de Papá Noel VIP","p":0},{"i":36,"n":"Gorro de Papá Noel XL","p":160},{"i":37,"n":"Bola de nieve","p":480},{"i":38,"n":"Lazo de regalo","p":90},{"i":39,"n":"Campana dorada","p":150},{"i":40,"n":"Chistera nevada","p":190},{"i":41,"n":"Muérdago","p":110},{"i":42,"n":"Estrella del árbol","p":260},{"i":43,"n":"Gorro nórdico","p":140}],"outfit":[{"i":0,"n":"Sin ropa","p":0},{"i":1,"n":"Camiseta","p":0},{"i":2,"n":"Chaleco","p":0},{"i":3,"n":"Mono de mecánico","p":0},{"i":4,"n":"Bata de laboratorio","p":120},{"i":5,"n":"Chaqueta de piloto","p":160},{"i":6,"n":"Traje elegante","p":200},{"i":7,"n":"Bufanda","p":60},{"i":8,"n":"Capa de héroe","p":180},{"i":9,"n":"Armadura","p":280},{"i":10,"n":"Delantal de chef","p":90},{"i":11,"n":"Sudadera de ajedrez","p":150},{"i":12,"n":"Camisa hawaiana","p":110},{"i":13,"n":"Sudadera","p":40},{"i":14,"n":"Peto vaquero","p":50},{"i":15,"n":"Pañuelo","p":30},{"i":16,"n":"Traje de gala espacial","p":500},{"i":17,"n":"Kimono","p":450},{"i":18,"n":"Mochila cohete","p":650},{"i":19,"n":"Capa de rey","p":1400},{"i":20,"n":"Alas de ángel","p":1600},{"i":21,"n":"Armadura de neón","p":2000},{"i":22,"n":"Bufanda de rayas","p":0},{"i":23,"n":"Jersey de rombos","p":0},{"i":24,"n":"Traje de elfo","p":0},{"i":25,"n":"Abrigo de nieve","p":0},{"i":26,"n":"Traje de jengibre","p":0},{"i":27,"n":"Saco de regalos","p":0},{"i":28,"n":"Traje de Papá Noel VIP","p":0},{"i":29,"n":"Jersey feo navideño","p":170},{"i":30,"n":"Capa de invierno","p":240},{"i":31,"n":"Chaleco de cascabeles","p":130},{"i":32,"n":"Guirnalda de luces","p":210},{"i":33,"n":"Uniforme de cascanueces","p":390},{"i":34,"n":"Poncho de copos","p":150}],"visor":[{"i":0,"n":"Azul noche","p":0},{"i":1,"n":"Cian","p":0},{"i":2,"n":"Dorado","p":120},{"i":3,"n":"Rosa","p":80},{"i":4,"n":"Verde","p":80},{"i":5,"n":"Espejo","p":160},{"i":6,"n":"Lava","p":140},{"i":7,"n":"Neón morado","p":450},{"i":8,"n":"Rubí","p":400},{"i":9,"n":"Diamante","p":1300},{"i":10,"n":"Plasma","p":1700},{"i":11,"n":"Escarcha","p":0},{"i":12,"n":"Copos de nieve","p":0},{"i":13,"n":"Luces de Navidad","p":0},{"i":14,"n":"Bastón de caramelo","p":140},{"i":15,"n":"Dorado festivo","p":190},{"i":16,"n":"Aurora boreal","p":320}],"pet":[{"i":0,"n":"Sin mascota","p":0},{"i":1,"n":"Mini dron","p":150},{"i":2,"n":"Robotito","p":200},{"i":3,"n":"Peón saltarín","p":120},{"i":4,"n":"Medusa espacial","p":220},{"i":5,"n":"Satélite","p":170},{"i":6,"n":"Mini OVNI","p":600},{"i":7,"n":"Pingüino espacial","p":500},{"i":8,"n":"Dragón lunar","p":1800},{"i":9,"n":"Mini agujero negro","p":2500},{"i":10,"n":"Muñeco de nieve","p":0},{"i":11,"n":"Reno mini","p":0},{"i":12,"n":"Regalo saltarín","p":0},{"i":13,"n":"Estrella polar","p":0},{"i":14,"n":"Arbolito andante","p":200},{"i":15,"n":"Cascanueces","p":260},{"i":16,"n":"Bastón saltarín","p":150},{"i":17,"n":"Búho nival","p":230},{"i":18,"n":"Galleta de jengibre","p":180},{"i":19,"n":"Foca navideña","p":250}]},"ROLES":{"crew":{"n":"Tripulante","team":"crew"},"sheriff":{"n":"Sheriff","team":"crew"},"medico":{"n":"Médico","team":"crew"},"detective":{"n":"Detective","team":"crew"},"ingeniero":{"n":"Ingeniero","team":"crew"},"vidente":{"n":"Vidente","team":"crew"},"alcalde":{"n":"Alcalde","team":"crew"},"rastreador":{"n":"Rastreador","team":"crew"},"influencer":{"n":"Influencer","team":"crew"},"impostor":{"n":"Impostor","team":"imp"},"cambiaformas":{"n":"Cambiaformas","team":"imp"},"vampiro":{"n":"Vampiro","team":"imp"},"limpiador":{"n":"Limpiador","team":"imp"},"silenciador":{"n":"Silenciador","team":"imp"},"hacker":{"n":"Hacker","team":"crew"},"poltergeist":{"n":"Poltergeist","team":"crew"},"guardian":{"n":"Guardián","team":"crew"},"espia":{"n":"Espía","team":"crew"},"dinamitero":{"n":"Dinamitero","team":"imp"},"saboteador":{"n":"Saboteador","team":"imp"},"espectro":{"n":"Espectro","team":"imp"},"infectado":{"n":"Infectado","team":"imp"},"bufon":{"n":"Bufón","team":"neutral"},"superviviente":{"n":"Superviviente","team":"neutral"}},"ROLECFG":{"saboteador":[{"k":"pct","n":"Espera entre sabotajes","min":20,"max":80,"step":10,"def":40,"suf":" %"}],"superviviente":[{"k":"uses","n":"Chalecos por partida","min":1,"max":5,"step":1,"def":2},{"k":"dur","n":"Duración del chaleco","min":5,"max":20,"step":1,"def":10,"suf":" s"},{"k":"cd","n":"Espera entre chalecos","min":10,"max":60,"step":5,"def":20,"suf":" s"}],"sheriff":[{"k":"shots","n":"Disparos por partida (9 = sin límite)","min":1,"max":9,"step":1,"def":9},{"k":"cd","n":"Recarga del disparo","min":10,"max":60,"step":5,"def":25,"suf":" s"}],"medico":[{"k":"uses","n":"Escudos por ronda","min":1,"max":3,"step":1,"def":1}],"detective":[{"k":"foot","n":"Duración de las huellas","min":3,"max":20,"step":1,"def":9,"suf":" s"}],"vidente":[{"k":"uses","n":"Usos por partida","min":1,"max":3,"step":1,"def":1}],"alcalde":[{"k":"votes","n":"Valor de su voto","min":2,"max":3,"step":1,"def":2}],"rastreador":[{"k":"uses","n":"Marcas por ronda","min":1,"max":3,"step":1,"def":1}],"influencer":[{"k":"max","n":"Seguidores máximos","min":1,"max":6,"step":1,"def":3},{"k":"post","n":"Recarga de publicaciones","min":5,"max":40,"step":1,"def":12,"suf":" s"}],"hacker":[{"k":"dur","n":"Duración del hackeo","min":4,"max":20,"step":1,"def":10,"suf":" s"},{"k":"cd","n":"Recarga","min":15,"max":90,"step":5,"def":35,"suf":" s"}],"poltergeist":[{"k":"cd","n":"Recarga del susto","min":10,"max":60,"step":5,"def":20,"suf":" s"}],"guardian":[{"k":"uses","n":"Salas que protege por ronda","min":1,"max":3,"step":1,"def":1}],"espia":[{"k":"dur","n":"Tiempo viendo a todos en el plano","min":3,"max":15,"step":1,"def":8,"suf":" s"},{"k":"cd","n":"Recarga","min":15,"max":90,"step":5,"def":35,"suf":" s"}],"cambiaformas":[{"k":"dur","n":"Duración del disfraz","min":5,"max":40,"step":5,"def":15,"suf":" s"},{"k":"cd","n":"Recarga","min":15,"max":90,"step":5,"def":30,"suf":" s"}],"vampiro":[{"k":"delay","n":"Segundos hasta que cae la víctima","min":3,"max":15,"step":1,"def":8,"suf":" s"}],"limpiador":[{"k":"cd","n":"Recarga de limpiar","min":10,"max":60,"step":5,"def":30,"suf":" s"}],"silenciador":[{"k":"cd","n":"Recarga de silenciar","min":10,"max":60,"step":5,"def":30,"suf":" s"}],"dinamitero":[{"k":"fuse","n":"Segundos hasta que explota","min":3,"max":12,"step":1,"def":7,"suf":" s"},{"k":"radius","n":"Radio de la explosión","min":1.5,"max":4,"step":0.5,"def":3,"suf":" m"},{"k":"cd","n":"Recarga","min":20,"max":90,"step":5,"def":45,"suf":" s"}],"espectro":[{"k":"dur","n":"Tiempo invisible","min":3,"max":20,"step":1,"def":8,"suf":" s"},{"k":"cd","n":"Recarga","min":15,"max":90,"step":5,"def":30,"suf":" s"},{"k":"killInv","n":"Puede matar siendo invisible","bool":1,"def":0}]},"COLORS":[["Rojo","#e53935"],["Azul","#2462ff"],["Verde","#1aa64b"],["Rosa","#ff5fb4"],["Naranja","#ff8a1c"],["Amarillo","#f5d22c"],["Negro","#3d4250"],["Blanco","#e8eef5"],["Morado","#8e44dd"],["Marrón","#8a5a35"],["Cian","#2fd6e0"],["Lima","#9be23a"],["Granate","#8e1b2e"],["Coral","#ff7a6b"],["Gris","#8d96a3"],["Beige","#d9c19a"],["Turquesa","#16a39a"],["Lavanda","#b9a3ff"],["Oro","#d4a017"],["Menta","#8ff0c4"]]};
+const RN=Object.fromEntries(Object.entries(D.ROLES).map(([k,r])=>[k,r.n]));
+const TEAM=k=>(D.ROLES[k]||{}).team||'crew';
 const MODES=['Clásico','Escondite','Infección'],MAPS=['Base Selene','Marte','Estación Órbita'];
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TIERS=[[0,'Bronce','#c98a5a'],[100,'Plata','#c9d3e6'],[250,'Oro','#ffd25e'],[500,'Platino','#7fe9d9'],[900,'Diamante','#7fb8ff'],[1400,'Lunático','#c58bff']];
+const tierOf=p=>{let t=TIERS[0];for(const x of TIERS)if(p>=x[0])t=x;return t};
+const SHOPN={hat:'Gorros',outfit:'Trajes',visor:'Visores',pet:'Mascotas'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fdt=d=>d?new Date(d).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+const ago=d=>{if(!d)return '—';const s=Math.round((Date.now()-new Date(d))/1000);if(s<60)return 'hace '+s+' s';if(s<3600)return 'hace '+Math.round(s/60)+' min';if(s<86400)return 'hace '+Math.round(s/3600)+' h';return 'hace '+Math.round(s/86400)+' días'};
+const toLocalInput=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 let TOK=sessionStorage.getItem('lunAdmTok');
 async function rpc(fn,args){const r=await fetch(`${URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
  const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.hint))||t||r.status);return j}
+const A=(fn,args={})=>rpc(fn,Object.assign({p_token:TOK},args));
 function showLogin(msg){$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#lerr').textContent=msg||''}
 $('#go').onclick=async()=>{$('#lerr').textContent='Entrando…';try{const j=await rpc('lun_login',{p_user:$('#u').value,p_pass:$('#p').value});TOK=j.token;sessionStorage.setItem('lunAdmTok',TOK);$('#p').value='';load()}
- catch(e){$('#lerr').textContent=/datos_incorrectos/.test(e.message)?'Usuario o contraseña incorrectos.':/bloqueada/.test(e.message)?'Demasiados intentos: espera 5 minutos.':'No se ha podido entrar: '+e.message}};
+ catch(e){$('#lerr').textContent=/datos_incorrectos/.test(e.message)?'Usuario o contraseña incorrectos.':/^bloqueada/.test(e.message)?'Demasiados intentos: espera 5 minutos.':'No se ha podido entrar: '+e.message}};
 $('#p').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
 $('#out').onclick=()=>{sessionStorage.removeItem('lunAdmTok');TOK=null;showLogin()};
-$('#reload').onclick=()=>load();$('#days').onchange=()=>load();$('#incTest').onchange=()=>render(DATA);
+$('#reload').onclick=()=>{load();if(TAB==='live')liveLoad();if(TAB==='tor')torLoad()};$('#days').onchange=()=>load();$('#incTest').onchange=()=>render(DATA);
+// pestañas
+let TAB='res';
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;TAB=b.dataset.t;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ $$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+TAB));if(TAB==='live')liveLoad();if(TAB==='tor')torLoad();if(TAB==='cfg')cfgLoad()};
+function goTab(t){$(`#tabs [data-t="${t}"]`).click();scrollTo(0,0)}
+function segVal(id){const b=$(`#${id} .on`);return b?b.dataset.v:null}
+function segSet(id,v){$$(`#${id} button`).forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button[data-v]');if(b)segSet(b.parentNode.id,b.dataset.v)});
+
 let DATA=null;
-async function load(){if(!TOK){// si ya has entrado en el juego con tu cuenta en este navegador, se usa esa sesión
-  try{const a=JSON.parse(localStorage.getItem('lun_acct')||'null');if(a&&a.token)TOK=a.token}catch(e){}}
+async function load(){if(!TOK){try{const a=JSON.parse(localStorage.getItem('lun_acct')||'null');if(a&&a.token)TOK=a.token}catch(e){}}
  if(!TOK){showLogin();return}
- try{DATA=await rpc('lun_admin',{p_token:TOK,p_days:+$('#days').value});$('#login').classList.add('hide');$('#app').classList.remove('hide');render(DATA)}
+ try{DATA=await A('lun_admin',{p_days:+$('#days').value});$('#login').classList.add('hide');$('#app').classList.remove('hide');render(DATA)}
  catch(e){sessionStorage.removeItem('lunAdmTok');TOK=null;showLogin(/no_admin/.test(e.message)?'Esa cuenta no es la del creador.':/sesion_caducada/.test(e.message)?'La sesión ha caducado: vuelve a entrar.':'Error: '+e.message)}}
 function pct(a,b){return b?Math.round(a/b*100):0}
-function render(d){if(!d)return;const inc=$('#incTest').checked;const G=(d.games||[]).filter(g=>inc||(!g.test&&g.humans>=2));
- const n=G.length,crewW=G.filter(g=>g.winner==='crew').length,impW=G.filter(g=>g.winner==='imp').length,dur=n?Math.round(G.reduce((a,g)=>a+(g.dur_s||0),0)/n):0;
- const players=G.reduce((a,g)=>a+(g.humans||0),0);
- $('#kpis').innerHTML=[['Partidas',n],['Duración media',n?Math.floor(dur/60)+' min '+(dur%60)+' s':'—'],['Jugadores por partida',n?(players/n).toFixed(1):'—'],['Cuentas',d.accounts],['Cuentas nuevas',d.new_accounts],['Reportes',(d.reports||[]).length]].map(([k,v])=>`<div class="kpi"><small>${k}</small><b>${esc(v)}</b></div>`).join('');
+function gamesF(d){const inc=$('#incTest').checked;return(d.games||[]).filter(g=>inc||(!g.test&&g.humans>=2))}
+function roleStats(G,inc){const R={};for(const g of G)for(const r of g.roles||[]){if(r.b&&!inc)continue;const o=R[r.r]||(R[r.r]={n:0,w:0});o.n++;if(r.w)o.w++}return R}
+
+// ---------- gráfica de barras (una serie) ----------
+function barChart(el,pts,unit){const W=520,H=190,L=34,B=24,T=16,R=8;const max=Math.max(1,...pts.map(p=>p.v));const nice=max<=5?5:Math.ceil(max/5)*5;
+ const bw=(W-L-R)/pts.length,g=Math.max(1,Math.min(2,bw*.2));const y=v=>T+(H-T-B)*(1-v/nice);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${unit} por día">`;
+ for(const t of[0,nice/2,nice]){s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(255,255,255,.07)"/><text x="${L-6}" y="${y(t)+4}" fill="#8f9bbd" font-size="11" text-anchor="end">${t}</text>`}
+ const step=Math.ceil(pts.length/7);let peak=pts.reduce((a,p,i)=>p.v>pts[a].v?i:a,0);
+ pts.forEach((p,i)=>{const x=L+i*bw+g/2,w=Math.max(1,bw-g),h=(H-T-B)*(p.v/nice);const r=Math.min(4,w/2,h);
+  s+=`<rect class="hit" x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T-B}" data-i="${i}"/>`;
+  if(p.v>0)s+=`<path d="M${x},${y(0)} V${y(p.v)+r} Q${x},${y(p.v)} ${x+r},${y(p.v)} H${x+w-r} Q${x+w},${y(p.v)} ${x+w},${y(p.v)+r} V${y(0)}Z" fill="#45e0ff" pointer-events="none"/>`;
+  if(i%step===0||i===pts.length-1)s+=`<text x="${x+w/2}" y="${H-7}" fill="#8f9bbd" font-size="10.5" text-anchor="middle">${p.l}</text>`});
+ if(pts[peak].v>0){const x=L+peak*bw+bw/2;s+=`<text x="${x}" y="${y(pts[peak].v)-4}" fill="#e6ecff" font-size="11" font-weight="700" text-anchor="middle">${pts[peak].v}</text>`}
+ s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.25)"/></svg><div class="tip hide"></div>`;el.innerHTML=s;
+ const tip=el.querySelector('.tip'),svg=el.querySelector('svg');
+ svg.onmousemove=e=>{const h=e.target.closest('.hit');if(!h){tip.classList.add('hide');return}const p=pts[+h.dataset.i];const r=el.getBoundingClientRect(),sr=svg.getBoundingClientRect();
+  tip.innerHTML=`<b>${p.full}</b> · ${p.v} ${unit}`;tip.style.left=(sr.left-r.left+(+h.getAttribute('x')+bw/2)*sr.width/W)+'px';tip.style.top=(sr.top-r.top+y(p.v)*sr.height/H)+'px';tip.classList.remove('hide')};
+ svg.onmouseleave=()=>tip.classList.add('hide')}
+function perDay(G){const days=+$('#days').value,week=days>60;const map=new Map();const now=new Date();now.setHours(0,0,0,0);
+ const key=d=>{const x=new Date(d);x.setHours(0,0,0,0);if(week){const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd)}return x.getTime()};
+ const start=new Date(now);start.setDate(start.getDate()-days+1);for(let t=new Date(key(start));t<=now;t.setDate(t.getDate()+(week?7:1)))map.set(t.getTime(),{g:0,p:new Set()});
+ for(const g of G){const k=key(g.created_at);const o=map.get(k);if(!o)continue;o.g++;for(const r of g.roles||[])if(r.a)o.p.add(String(r.a).toLowerCase())}
+ const lab=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+ const arr=[...map.entries()];return{g:arr.map(([t,o])=>({v:o.g,l:lab(t),full:(week?'Semana del ':'')+lab(t)})),p:arr.map(([t,o])=>({v:o.p.size,l:lab(t),full:(week?'Semana del ':'')+lab(t)})),week}}
+
+function render(d){if(!d)return;const inc=$('#incTest').checked;const G=gamesF(d);
+ const n=G.length,dur=n?Math.round(G.reduce((a,g)=>a+(g.dur_s||0),0)/n):0,players=G.reduce((a,g)=>a+(g.humans||0),0);
+ const uniq=new Set();for(const g of G)for(const r of g.roles||[])if(r.a)uniq.add(String(r.a).toLowerCase());
+ $('#kpis').innerHTML=[['Partidas',n],['Duración media',n?Math.floor(dur/60)+' min '+(dur%60)+' s':'—'],['Jugadores por partida',n?(players/n).toFixed(1):'—'],['Cuentas que han jugado',uniq.size],['Cuentas en total',d.accounts],['Cuentas nuevas',d.new_accounts],['Reportes',(d.reports||[]).length]].map(([k,v])=>`<div class="kpi"><small>${k}</small><b>${esc(v)}</b></div>`).join('');
+ const pd=perDay(G);barChart($('#chG'),pd.g,'partidas');barChart($('#chP'),pd.p,'jugadores');
  const C=G.filter(g=>g.gm===0),cc=C.filter(g=>g.winner==='crew').length,ci=C.filter(g=>g.winner==='imp').length;
  $('#teams').innerHTML=C.length?`<p class="dim" style="margin:0 0 10px">Solo modo Clásico (${C.length} partidas)</p>
   <table><tr><td><span class="dot" style="background:var(--cyan)"></span> Tripulación</td><td style="width:55%"><div class="bar"><i style="width:${pct(cc,C.length)}%"></i></div></td><td><b>${pct(cc,C.length)} %</b></td></tr>
@@ -87,16 +209,167 @@ function render(d){if(!d)return;const inc=$('#incTest').checked;const G=(d.games
   <p class="dim" style="margin:10px 0 0;font-size:13px">${Math.abs(pct(cc,C.length)-50)<=12?'Está bastante equilibrado.':pct(cc,C.length)>50?'La tripulación gana demasiado: prueba más tiempo de matar corto o más visión para impostores.':'Los impostores ganan demasiado: prueba más recarga de matar o menos impostores.'}</p>`:'<p class="dim">Aún no hay partidas en Clásico.</p>';
  $('#modes').innerHTML='<table><tr><th>Modo</th><th>Partidas</th><th>Duración media</th></tr>'+MODES.map((m,i)=>{const M=G.filter(g=>g.gm===i);const dd=M.length?Math.round(M.reduce((a,g)=>a+(g.dur_s||0),0)/M.length):0;return `<tr><td>${m}</td><td>${M.length}</td><td>${M.length?Math.floor(dd/60)+' min':'—'}</td></tr>`}).join('')+
   '</table><table style="margin-top:8px"><tr><th>Mapa</th><th>Partidas</th></tr>'+MAPS.map((m,i)=>`<tr><td>${m}</td><td>${G.filter(g=>g.map===i).length}</td></tr>`).join('')+'</table>';
- const R={};for(const g of G)for(const r of g.roles||[]){if(r.b&&!inc)continue;const o=R[r.r]||(R[r.r]={n:0,w:0});o.n++;if(r.w)o.w++}
- const rows=Object.entries(R).sort((a,b)=>b[1].n-a[1].n);
- $('#roles').innerHTML='<tr><th>Rol</th><th>Bando</th><th>Partidas</th><th>Victorias</th><th style="width:35%"></th></tr>'+(rows.length?rows.map(([k,o])=>{const t=IMP.has(k)?'Impostor':NEU.has(k)?'Neutral':'Tripulación';const c=IMP.has(k)?'var(--red)':NEU.has(k)?'#c58bff':'var(--cyan)';
+ const rows=Object.entries(roleStats(G,inc)).sort((a,b)=>b[1].n-a[1].n);
+ const tc=k=>TEAM(k)==='imp'?['Impostor','var(--red)']:TEAM(k)==='crew'?['Tripulación','var(--cyan)']:['Neutral','var(--purple)'];
+ $('#roles').innerHTML='<tr><th>Rol</th><th>Bando</th><th>Partidas</th><th>Victorias</th><th style="width:35%"></th></tr>'+(rows.length?rows.map(([k,o])=>{const[t,c]=tc(k);
   return `<tr><td><b>${esc(RN[k]||k)}</b></td><td style="color:${c}">${t}</td><td>${o.n}</td><td>${pct(o.w,o.n)} %</td><td><div class="bar"><i style="width:${pct(o.w,o.n)}%;background:${c}"></i></div></td></tr>`}).join(''):'<tr><td colspan="5" class="dim">Sin datos todavía.</td></tr>');
- const reps=d.reports||[];$('#repN').textContent=reps.length?`(${reps.length})`:'';
- $('#reps').innerHTML=reps.length?reps.map(r=>`<div class="rep" data-id="${r.id}"><div class="top"><span class="tag ${r.kind}">${r.kind==='bug'?'Fallo':'Jugador'}</span>${r.target?`<b>${esc(r.target)}</b>`:''}<span class="when">${new Date(r.created_at).toLocaleString('es-ES')} · de ${esc(r.reporter||'anónimo')}</span><span class="sp"></span><button data-del="${r.id}">Borrar</button></div>
-  <p>${esc(r.text)}</p>${r.ctx?`<details><summary>Datos técnicos</summary><pre>${esc(JSON.stringify(r.ctx,null,2))}</pre></details>`:''}</div>`).join(''):'<p class="dim">No hay reportes. ¡Buena señal!</p>';
- $('#games').innerHTML='<tr><th>Cuándo</th><th>Modo</th><th>Mapa</th><th>Ganó</th><th>Duración</th><th>Jugadores</th></tr>'+G.slice(0,40).map(g=>`<tr><td>${new Date(g.created_at).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${MODES[g.gm]||g.gm}</td><td>${MAPS[g.map]||g.map}</td><td>${g.winner==='crew'?'Tripulación':g.winner==='imp'?'Impostores':esc(g.winner)}</td><td>${Math.floor((g.dur_s||0)/60)} min</td><td>${g.humans}${g.bots?` + ${g.bots} bots`:''}${g.test?' · prueba':''}</td></tr>`).join('')}
-$('#reps').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(!confirm('¿Borrar este reporte? No se puede deshacer.'))return;
- try{await rpc('lun_admin_del_report',{p_token:TOK,p_id:+b.dataset.del});DATA.reports=DATA.reports.filter(r=>r.id!==+b.dataset.del);render(DATA)}catch(e){alert('No se ha podido borrar: '+e.message)}};
+ renderReps();
+ $('#games').innerHTML='<tr><th>Cuándo</th><th>Modo</th><th>Mapa</th><th>Ganó</th><th>Duración</th><th>Jugadores</th></tr>'+G.slice(0,40).map(g=>`<tr><td>${fdt(g.created_at)}</td><td>${MODES[g.gm]||g.gm}</td><td>${MAPS[g.map]||g.map}</td><td>${g.winner==='crew'?'Tripulación':g.winner==='imp'?'Impostores':esc(g.winner)}</td><td>${Math.floor((g.dur_s||0)/60)} min</td><td>${g.humans}${g.bots?` + ${g.bots} bots`:''}${g.test?' · prueba':''}</td></tr>`).join('');
+ if(!$('#t-cfg').classList.contains('hide'))rdefRender()}
+
+// ---------- minimapa de un reporte ----------
+function miniMap(cv,map,pos,pp){const rooms=D.ROOMS.filter(r=>(r.m||0)===(map|0));if(!rooms.length)return;
+ let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const r of rooms.filter(r=>!r.out)){x0=Math.min(x0,r.r[0]);z0=Math.min(z0,r.r[1]);x1=Math.max(x1,r.r[0]+r.r[2]);z1=Math.max(z1,r.r[1]+r.r[3])}
+ for(const p of pp||[]){x0=Math.min(x0,p[1]-2);z0=Math.min(z0,p[2]-2);x1=Math.max(x1,p[1]+2);z1=Math.max(z1,p[2]+2)}
+ const W=cv.width=340,H=cv.height=240,pad=14,sc=Math.min((W-pad*2)/(x1-x0),(H-pad*2)/(z1-z0)),ox=(W-(x1-x0)*sc)/2,oz=(H-(z1-z0)*sc)/2;
+ const X=x=>ox+(x-x0)*sc,Z=z=>oz+(z-z0)*sc;const c=cv.getContext('2d');c.clearRect(0,0,W,H);
+ for(const r of rooms){c.fillStyle=r.out?'rgba(255,255,255,.035)':'rgba(120,150,230,.18)';c.strokeStyle=r.out?'transparent':'rgba(160,185,255,.35)';
+  c.beginPath();c.roundRect(X(r.r[0]),Z(r.r[1]),r.r[2]*sc,r.r[3]*sc,3);c.fill();c.stroke();
+  if(!r.out&&r.r[2]*sc>44){c.fillStyle='rgba(230,236,255,.55)';c.font='9.5px system-ui';c.textAlign='center';c.fillText(r.n,X(r.r[0]+r.r[2]/2),Z(r.r[1]+r.r[3]/2)+3)}}
+ for(const p of pp||[]){const[n,x,z,col,me,alive]=p;const cc=(D.COLORS[col]||['','#ccc'])[1];c.globalAlpha=alive?1:.4;
+  c.beginPath();c.arc(X(x),Z(z),me?7:5,0,7);c.fillStyle=cc;c.fill();c.lineWidth=2;c.strokeStyle=me?'#ffd25e':'#0a1230';c.stroke();
+  c.fillStyle='#e6ecff';c.font=(me?'bold ':'')+'10px system-ui';c.textAlign='center';c.fillText(n+(alive?'':' †'),X(x),Z(z)-10);c.globalAlpha=1}
+ if(pos&&!(pp&&pp.length)){c.beginPath();c.arc(X(pos.x),Z(pos.z),7,0,7);c.fillStyle='#ffd25e';c.fill()}}
+
+// ---------- reportes ----------
+let REPF='all';
+$('#repF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;REPF=b.dataset.f;$$('#repF button').forEach(x=>x.classList.toggle('on',x===b));renderReps()};
+const userOf=t=>{const m=/\(@([^)]+)\)/.exec(t||'');return m?m[1]:null};
+function renderReps(){const all=(DATA&&DATA.reports)||[];const reps=all.filter(r=>REPF==='all'||r.kind===REPF);$('#repN').textContent=`${reps.length} reportes`;
+ $('#reps').innerHTML=reps.length?reps.map(r=>{const u=r.kind==='player'?userOf(r.target):null;const cx=r.ctx||{};const hasMap=cx.pos||(cx.pp&&cx.pp.length);
+  return `<div class="rep" data-id="${r.id}"><div class="top"><span class="tag ${r.kind}">${r.kind==='bug'?'Fallo':'Jugador'}</span>${r.target?`<b>${esc(r.target)}</b>`:''}<span class="when">${fdt(r.created_at)} · de ${esc(r.reporter||'anónimo')}</span><span class="sp"></span>
+  ${u?`<button data-user="${esc(u)}">Ver ficha</button><button class="danger" data-ban="${esc(u)}">Bloquear</button>`:''}<button data-del="${r.id}">Borrar</button></div>
+  <div class="repb"><div class="txt"><p>${esc(r.text)}</p>${cx.pos?`<p class="dim" style="font-size:13px">Estaba en <b>${esc(cx.pos.room||'un pasillo')}</b> · ${MAPS[cx.map|0]||''} · fase: ${esc(cx.phase||'')}</p>`:''}
+  ${r.ctx?`<details><summary>Datos técnicos</summary><pre>${esc(JSON.stringify(r.ctx,null,2))}</pre></details>`:''}</div>
+  ${hasMap?`<canvas class="mm" data-mm="${r.id}" width="340" height="240" title="Dónde estaba cada uno al reportar (el borde dorado es quien reporta)"></canvas>`:''}</div></div>`}).join(''):'<p class="dim">No hay reportes. ¡Buena señal!</p>';
+ for(const cv of $$('#reps canvas[data-mm]')){const r=all.find(x=>x.id===+cv.dataset.mm);if(r)miniMap(cv,r.ctx.map,r.ctx.pos,r.ctx.pp)}}
+$('#reps').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.user){goTab('ply');$('#qUser').value=b.dataset.user;userLoad();return}
+ if(b.dataset.ban){banDialog(b.dataset.ban);return}
+ if(b.dataset.del){if(!confirm('¿Borrar este reporte? No se puede deshacer.'))return;
+  try{await A('lun_admin_del_report',{p_id:+b.dataset.del});DATA.reports=DATA.reports.filter(r=>r.id!==+b.dataset.del);renderReps()}catch(e){alert('No se ha podido borrar: '+e.message)}}};
+async function banDialog(u){const why=prompt(`¿Por qué bloqueas a @${u}? (el jugador lo verá al intentar entrar)`,'Comportamiento inadecuado');if(why==null)return;
+ const days=prompt('¿Cuántos días? Escribe 0 para que sea para siempre.','7');if(days==null)return;const nd=Math.max(0,parseInt(days)||0);
+ if(!confirm(`Vas a bloquear a @${u} ${nd?nd+' días':'para siempre'}. Se le cerrará la sesión en todos sus dispositivos. ¿Seguro?`))return;
+ try{const ok=await A('lun_admin_ban',{p_user:u,p_reason:why,p_days:nd});toast(ok?`@${u} bloqueado.`:'No existe esa cuenta (o eres tú).');if(TAB==='ply')userLoad()}catch(e){alert('Error: '+e.message)}}
+
+// ---------- en directo ----------
+let liveT=0;
+async function liveLoad(){clearTimeout(liveT);try{const L=await A('lun_admin_live');renderLive(L)}catch(e){$('#liveAt').textContent='Error: '+e.message}
+ if(TAB==='live'&&$('#liveAuto').checked)liveT=setTimeout(liveLoad,15000)}
+$('#liveAuto').onchange=()=>liveLoad();
+function renderLive(L){$('#liveAt').textContent='Actualizado a las '+new Date().toLocaleTimeString('es-ES');const on=L.online||[],rooms=L.rooms||[];
+ const ph=p=>({menu:'En el menú',lobby:'En el lobby',play:'Jugando',meeting:'En una reunión',end:'Viendo el final'}[p]||p||'—');
+ const priv=new Set(on.filter(o=>o.room&&!o.pub).map(o=>o.room));
+ $('#liveK').innerHTML=[['Conectados',on.length],['Jugando ahora',on.filter(o=>o.phase==='play'||o.phase==='meeting').length],['Salas públicas',rooms.length],['Salas privadas (con cuentas)',priv.size]].map(([k,v])=>`<div class="kpi"><small>${k}</small><b>${v}</b></div>`).join('');
+ $('#liveRooms').innerHTML=rooms.length?rooms.map(r=>{const i=r.info||{};return `<div class="card"><div class="row" style="margin:0"><b style="font-size:17px;letter-spacing:2px">${esc(r.code)}</b><span class="sp"></span><span class="tag ${i.ph==='lobby'?'ok':'mid'}">${i.ph==='lobby'?'Esperando':'En partida'}</span></div>
+  <div>Anfitrión: <b>${esc(i.host||'?')}</b></div><div class="dim" style="font-size:13px">${i.n||0}/${i.max||'?'} jugadores${i.bots?` + ${i.bots} bots`:''} · ${MODES[i.gm|0]} · ${MAPS[i.map|0]}</div></div>`}).join(''):'<p class="dim">Ninguna sala pública ahora mismo.</p>';
+ $('#liveOn').innerHTML='<tr><th>Jugador</th><th>Dónde</th><th>Sala</th><th>Visto</th></tr>'+(on.length?on.map(o=>`<tr><td><a class="lnk" data-u="${esc(o.user)}">${esc(o.name)}</a> <span class="dim">@${esc(o.user)}</span></td><td>${ph(o.phase)}</td><td>${o.room?`${esc(o.room)} <span class="dim">${o.pub?'pública':'privada'}</span>`:'—'}</td><td class="dim">${ago(o.seen)}</td></tr>`).join(''):'<tr><td colspan="4" class="dim">Nadie con cuenta conectado ahora mismo.</td></tr>')}
+$('#liveOn').onclick=e=>{const a=e.target.closest('[data-u]');if(a){goTab('ply');$('#qUser').value=a.dataset.u;userLoad()}};
+
+// ---------- jugadores ----------
+$('#qGo').onclick=()=>userLoad();$('#qUser').onkeydown=e=>{if(e.key==='Enter')userLoad()};
+const STN={games:'Partidas',wins:'Victorias',tasks:'Tareas',kills:'Eliminaciones',goodVotes:'Votos certeros',infects:'Contagios'};
+async function userLoad(){const u=$('#qUser').value.trim().replace(/^@/,'');if(!u)return;$('#ficha').innerHTML='<p class="dim">Buscando…</p>';
+ let f;try{f=await A('lun_admin_user',{p_user:u})}catch(e){$('#ficha').innerHTML=`<p class="err">Error: ${esc(e.message)}</p>`;return}
+ if(!f){$('#ficha').innerHTML='<p class="dim">No hay ninguna cuenta con ese usuario.</p>';return}
+ const rk=f.rank,t=rk?tierOf(rk.pts):null,st=f.stats||{};
+ const stats=Object.entries(st).filter(([k])=>!k.startsWith('r_')).slice(0,12);
+ const fav=Object.entries(st).filter(([k])=>k.startsWith('r_')).sort((a,b)=>b[1]-a[1])[0];
+ const gi=(f.gifts||[]);
+ $('#ficha').innerHTML=`<div class="card" style="margin-top:12px">
+  <div class="row" style="margin:0"><div><h3 style="font-size:20px;margin:0">${esc(f.name)} <span class="dim" style="font-size:14px;font-weight:400">@${esc(f.user)}</span></h3>
+   ${f.ban?`<span class="tag no">Bloqueado ${f.ban.until?'hasta el '+fdt(f.ban.until):'para siempre'}</span> <span class="dim">· ${esc(f.ban.reason||'')}</span>`:'<span class="tag ok">Cuenta activa</span>'}</div><span class="sp"></span>
+   ${f.ban?`<button data-act="unban">Desbloquear</button>`:`<button class="danger" data-act="ban">Bloquear</button>`}</div>
+  <div class="stats">
+   <div><small>Creada</small>${fdt(f.created)}</div><div><small>Última vez conectado</small>${f.seen?ago(f.seen):'—'}</div><div><small>Último guardado</small>${fdt(f.updated)}</div>
+   <div><small>Lunas</small>${f.coins??0}</div><div><small>Amigos</small>${f.friends}</div><div><small>Rol favorito</small>${fav?esc(RN[fav[0].slice(2)]||fav[0].slice(2)):'—'}</div>
+   <div><small>Ranking</small>${rk?`<b style="color:${t[2]}">${t[1]}</b> · ${rk.pts} pts`:'Sin ranking'}</div><div><small>Partidas de ranking</small>${rk?`${rk.games} (${rk.wins} ganadas)`:'—'}</div>
+   ${stats.map(([k,v])=>`<div><small>${esc(STN[k]||k)}</small>${esc(v)}</div>`).join('')}</div>
+  <div class="row">${rk?`<button data-act="rank0">Poner sus puntos a 0</button><button class="danger" data-act="rankdel">Quitarle del ranking</button>`:''}</div>
+ </div>
+ <div class="split">
+  <div><h2>Regalar</h2><div class="card">
+   <div class="row"><label>Lunas</label><input type="number" id="gCoins" min="0" max="100000" value="0" style="width:120px"></div>
+   <div class="row"><label>Objeto</label><select id="gCat"><option value="">— ninguno —</option>${Object.entries(SHOPN).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><select id="gItem" disabled></select></div>
+   <div class="row"><input id="gNote" maxlength="200" placeholder="Mensaje (por ejemplo: ¡Gracias por avisar del fallo!)" style="flex:1"></div>
+   <div class="row" style="justify-content:flex-end"><button class="gold" data-act="gift">Enviar regalo</button></div>
+   <p class="dim" style="margin:0;font-size:12.5px">Le llega la próxima vez que abra el juego con su cuenta (o en unos 2 minutos si ya está dentro).</p>
+   ${gi.length?`<table style="margin-top:8px"><tr><th>Regalo</th><th>Enviado</th><th>Recogido</th></tr>${gi.slice(0,10).map(g=>`<tr><td>${g.coins?g.coins+' lunas':''}${(g.items||[]).map(it=>' · '+esc((D.SHOP[it.k]||[])[it.i]?.n||'?')).join('')}<br><span class="dim">${esc(g.note||'')}</span></td><td>${fdt(g.at)}</td><td>${g.claimed?fdt(g.claimed):'<span class="tag mid">Pendiente</span>'}</td></tr>`).join('')}</table>`:''}
+  </div></div>
+  <div><h2>Reportes</h2><div class="card">
+   <h3>Contra este jugador (${f.reports_against.length})</h3>${f.reports_against.length?`<table>${f.reports_against.slice(0,15).map(r=>`<tr><td class="dim" style="white-space:nowrap">${fdt(r.at)}</td><td>${esc(r.text)}<br><span class="dim">de ${esc(r.by||'anónimo')}</span></td></tr>`).join('')}</table>`:'<p class="dim">Ninguno.</p>'}
+   <h3 style="margin-top:12px">Hechos por él (${f.reports_made.length})</h3>${f.reports_made.length?`<table>${f.reports_made.slice(0,15).map(r=>`<tr><td class="dim" style="white-space:nowrap">${fdt(r.at)}</td><td><span class="tag ${r.kind}">${r.kind==='bug'?'Fallo':'Jugador'}</span> ${r.target?esc(r.target)+': ':''}${esc(r.text)}</td></tr>`).join('')}</table>`:'<p class="dim">Ninguno.</p>'}
+  </div></div>
+ </div>`;
+ $('#gCat').onchange=()=>{const k=$('#gCat').value,s=$('#gItem');s.disabled=!k;s.innerHTML=k?D.SHOP[k].filter(it=>it.i>0).map(it=>`<option value="${it.i}">${esc(it.n)}${it.p?` (${it.p} lunas)`:''}</option>`).join(''):''};
+ $('#ficha').onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  try{if(a==='ban')return banDialog(f.user);
+   if(a==='unban'){if(!confirm(`¿Desbloquear a @${f.user}?`))return;await A('lun_admin_unban',{p_user:f.user});toast('Desbloqueado.')}
+   if(a==='rank0'){if(!confirm(`¿Poner a 0 los puntos de ranking de @${f.user}? No se puede deshacer.`))return;await A('lun_admin_rank',{p_user:f.user,p_remove:false});toast('Puntos a 0.')}
+   if(a==='rankdel'){if(!confirm(`¿Quitar a @${f.user} del ranking? Se borran sus puntos y partidas de ranking. No se puede deshacer.`))return;await A('lun_admin_rank',{p_user:f.user,p_remove:true});toast('Quitado del ranking.')}
+   if(a==='gift'){const c=Math.max(0,Math.min(100000,parseInt($('#gCoins').value)||0)),k=$('#gCat').value,items=k?[{k,i:+$('#gItem').value}]:[];
+    if(!c&&!items.length){alert('Pon lunas o elige un objeto.');return}
+    const desc=[c?c+' lunas':'',items.length?D.SHOP[k][items[0].i].n:''].filter(Boolean).join(' y ');
+    if(!confirm(`¿Regalar ${desc} a @${f.user}?`))return;b.disabled=true;await A('lun_admin_gift',{p_user:f.user,p_coins:c,p_items:items,p_note:$('#gNote').value.trim()||'Regalo del creador'});toast('¡Regalo enviado!')}
+   userLoad()}catch(e){alert('Error: '+e.message)}}}
+
+// ---------- ajustes del juego ----------
+let CFG=null;
+async function cfgLoad(){try{CFG=await A('lun_admin_live');}catch(e){toast('Error: '+e.message);return}
+ const n=CFG.news;$('#nText').value=n?n.text:'';segSet('nKind',(n&&n.kind)||'info');
+ const def=new Date();def.setDate(def.getDate()+7);$('#nUntil').value=toLocalInput(n&&n.until?n.until:def);
+ $('#nNow').textContent=n&&n.text?(n.until&&new Date(n.until)<new Date()?'El anuncio publicado ya ha caducado.':'Ahora mismo se está mostrando un anuncio.'):'No hay ningún anuncio publicado.';
+ const f=CFG.flags||{};segSet('fXmas',f.xmas||'auto');segSet('fDbl',f.double||'off');$('#fMaint').checked=!!(f.maint&&f.maint.on);$('#fMaintT').value=(f.maint&&f.maint.text)||'';
+ RDEF=JSON.parse(JSON.stringify(CFG.roledef||{}));rdefRender()}
+async function setCfg(k,v,msg){try{await A('lun_admin_set_config',{p_key:k,p_value:v});toast(msg);cfgLoad()}catch(e){alert('Error: '+e.message)}}
+$('#nSave').onclick=()=>{const t=$('#nText').value.trim();if(!t){alert('Escribe el anuncio.');return}const u=$('#nUntil').value;
+ setCfg('news',{id:String(Date.now()),text:t,kind:segVal('nKind'),until:u?new Date(u).toISOString():null},'Anuncio publicado.')};
+$('#nDel').onclick=()=>{if(confirm('¿Quitar el anuncio?'))setCfg('news',null,'Anuncio quitado.')};
+$('#fSave').onclick=()=>{const m=$('#fMaint').checked;if(m&&!(CFG.flags&&CFG.flags.maint&&CFG.flags.maint.on)&&!confirm('Vas a activar el modo mantenimiento: nadie más podrá crear ni unirse a salas hasta que lo quites. ¿Seguro?'))return;
+ setCfg('flags',{xmas:segVal('fXmas'),double:segVal('fDbl'),maint:{on:m,text:$('#fMaintT').value.trim()}},'Interruptores guardados.')};
+let RDEF={};
+function rdefRender(){if(!CFG)return;const G=DATA?gamesF(DATA):[];const RS=roleStats(G,$('#incTest').checked);
+ $('#rdef').innerHTML=Object.entries(D.ROLECFG).map(([r,cs])=>{const s=RS[r];const tm=TEAM(r);const col=tm==='imp'?'var(--red)':tm==='crew'?'var(--cyan)':'var(--purple)';
+  return `<div class="rolec"><div class="row" style="margin:0 0 4px"><b style="color:${col}">${esc(RN[r]||r)}</b><span class="dim" style="font-size:13px">${s?`${s.n} partidas · gana el ${pct(s.w,s.n)} %`:'sin partidas aún'}</span><span class="sp"></span>${RDEF[r]?`<button data-rr="${r}">Original</button>`:''}</div>
+  ${cs.map(c=>{const v=RDEF[r]&&RDEF[r][c.k]!=null?RDEF[r][c.k]:c.def;const ch=v!==c.def;
+   return `<div class="rc"><span>${esc(c.n)}${ch?` <span class="dim" style="font-size:12px">(original: ${c.def}${c.suf||''})</span>`:''}</span><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}" data-r="${r}" data-k="${c.k}" data-def="${c.def}"><span class="${ch?'chg':''}">${v}${c.suf||''}</span></div>`}).join('')}</div>`}).join('')}
+$('#rdef').oninput=e=>{const i=e.target.closest('input[data-r]');if(!i)return;const v=+i.value;i.nextElementSibling.textContent=v+(D.ROLECFG[i.dataset.r].find(c=>c.k===i.dataset.k).suf||'');
+ const o=RDEF[i.dataset.r]||(RDEF[i.dataset.r]={});if(v===+i.dataset.def)delete o[i.dataset.k];else o[i.dataset.k]=v;if(!Object.keys(o).length)delete RDEF[i.dataset.r]};
+$('#rdef').onchange=()=>rdefRender();
+$('#rdef').onclick=e=>{const b=e.target.closest('[data-rr]');if(b){delete RDEF[b.dataset.rr];rdefRender()}};
+$('#rReset').onclick=()=>{if(confirm('¿Volver todos los roles a sus valores originales?')){RDEF={};rdefRender()}};
+$('#rSave').onclick=()=>setCfg('roledef',Object.keys(RDEF).length?RDEF:null,'Ajustes de roles guardados. Se aplican a las salas nuevas.');
+
+// ---------- torneos ----------
+let TORS=[],EDIT=null;
+async function torLoad(){try{TORS=await A('lun_admin_tourneys')||[];renderTors()}catch(e){$('#tList').innerHTML=`<p class="err">Error: ${esc(e.message)}</p>`}}
+function torForm(t){EDIT=t?t.id:null;$('#tName').value=t?t.name:'';const s=t?new Date(t.starts):new Date(),e=t?new Date(t.ends):new Date(Date.now()+7*864e5);
+ if(!t)s.setMinutes(0,0,0);$('#tStart').value=toLocalInput(s);$('#tEnd').value=toLocalInput(e);$('#tPlayers').value=t?(t.players||[]).join(', '):'';
+ $('#tSaveB').textContent=t?'Guardar cambios':'Crear torneo';$('#tCancel').classList.toggle('hide',!t);$('#tForm').previousElementSibling.textContent=t?'Editar torneo':'Nuevo torneo'}
+$('#tCancel').onclick=()=>torForm(null);
+$('#tSaveB').onclick=async()=>{const n=$('#tName').value.trim(),s=$('#tStart').value,e=$('#tEnd').value;if(!n||!s||!e){alert('Pon nombre y fechas.');return}
+ if(new Date(e)<=new Date(s)){alert('La fecha de fin tiene que ser después del inicio.');return}
+ const pl=$('#tPlayers').value.split(/[,\n]/).map(x=>x.trim().replace(/^@/,'')).filter(Boolean);
+ try{await A('lun_admin_tourney_save',{p_id:EDIT,p_name:n,p_starts:new Date(s).toISOString(),p_ends:new Date(e).toISOString(),p_players:pl});toast(EDIT?'Torneo guardado.':'Torneo creado.');torForm(null);torLoad()}catch(err){alert('Error: '+err.message)}};
+function renderTors(){const now=new Date();
+ $('#tList').innerHTML=TORS.length?TORS.map(t=>{const st=new Date(t.starts),en=new Date(t.ends);const state=now<st?['Próximamente','mid']:now>en?['Terminado','no']:['En marcha','ok'];
+  const tb=t.table||[];const missing=(t.players||[]).filter(u=>!tb.some(r=>r.user===u));
+  return `<div class="card" style="margin-bottom:12px"><div class="row" style="margin:0"><h3 style="margin:0;font-size:17px">${esc(t.name)}</h3><span class="tag ${state[1]}">${state[0]}</span>${t.prized?'<span class="tag ok">Premios dados</span>':''}<span class="sp"></span>
+   <button data-ted="${t.id}">Editar</button><button class="danger" data-tdel="${t.id}">Borrar</button></div>
+   <div class="dim" style="font-size:13px;margin:4px 0 8px">${fdt(t.starts)} → ${fdt(t.ends)} · ${(t.players||[]).length} inscritos</div>
+   <table><tr><th>#</th><th>Jugador</th><th>Victorias</th><th>Partidas</th></tr>${tb.map((r,i)=>`<tr><td>${i+1}</td><td>@${esc(r.user)}</td><td><b>${r.wins}</b></td><td>${r.games}</td></tr>`).join('')}
+   ${missing.map(u=>`<tr class="dim"><td>—</td><td>@${esc(u)}</td><td>0</td><td>0</td></tr>`).join('')}</table>
+   ${!t.prized&&tb.length?`<div class="row" style="margin-top:10px"><label>Premios en lunas:</label>${tb.slice(0,3).map((r,i)=>`<label>${i+1}º @${esc(r.user)}</label><input type="number" min="0" max="100000" value="${[500,250,100][i]}" style="width:90px" data-pz="${t.id}" data-u="${esc(r.user)}">`).join('')}<span class="sp"></span><button class="gold" data-tpz="${t.id}">Dar premios</button></div>`:''}
+  </div>`}).join(''):'<p class="dim">Todavía no has creado ningún torneo.</p>'}
+$('#tList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ted){torForm(TORS.find(t=>t.id===+b.dataset.ted));scrollTo(0,0);return}
+ try{if(b.dataset.tdel){if(!confirm('¿Borrar este torneo? No se puede deshacer.'))return;await A('lun_admin_tourney_del',{p_id:+b.dataset.tdel});toast('Torneo borrado.')}
+  if(b.dataset.tpz){const ins=$$(`input[data-pz="${b.dataset.tpz}"]`);const us=ins.map(i=>i.dataset.u),cs=ins.map(i=>Math.max(0,parseInt(i.value)||0));
+   if(!confirm('Vas a dar estos premios: '+us.map((u,i)=>`@${u} ${cs[i]} lunas`).join(', ')+'. Solo se puede hacer una vez por torneo. ¿Seguro?'))return;
+   const ok=await A('lun_admin_tourney_prize',{p_id:+b.dataset.tpz,p_users:us,p_coins:cs});toast(ok?'¡Premios enviados! Les llegarán como regalo.':'Ese torneo ya tenía los premios dados.')}
+  torLoad()}catch(err){alert('Error: '+err.message)}};
+torForm(null);
 load();
 </script>
 </body>
