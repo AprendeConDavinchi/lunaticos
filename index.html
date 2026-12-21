@@ -230,7 +230,7 @@ body.nolock[data-view=pov] #game canvas{cursor:none}
 img.thl{background:radial-gradient(circle,rgba(160,120,80,.18),transparent 70%);animation:thl 1s infinite alternate}@keyframes thl{to{opacity:.5}}
 .micBtn{position:relative;overflow:hidden}.micBtn .mlv{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--lv,0)*100%);background:#5dffa0;transition:width .08s}
 .micBtn.on{background:rgba(40,160,90,.55)!important;box-shadow:0 0 14px rgba(93,255,160,.45)}.micBtn.muted{background:rgba(160,40,50,.55)!important}
-.lbl.talk{box-shadow:0 0 0 2px #5dffa0,0 0 14px rgba(93,255,160,.8)!important}.lbl.talk::after{content:'';display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:#5dffa0;box-shadow:0 0 6px #5dffa0;vertical-align:middle;animation:pulse .5s infinite alternate}
+.lbl.talk span::before{content:'';display:inline-block;width:8px;height:8px;margin:0 6px 0 -2px;border-radius:50%;background:#5dffa0;box-shadow:0 0 6px #5dffa0;vertical-align:1px;animation:pulse .5s infinite alternate}
 #meet .mc.talk{box-shadow:0 0 0 3px #5dffa0,0 0 18px rgba(93,255,160,.6)!important}
 #netBox{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(3,5,14,.55);backdrop-filter:blur(3px)}
 #netBox .nb{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 28px;border-radius:20px;background:rgba(10,16,36,.94);border:1px solid rgba(69,224,255,.35);max-width:min(440px,90vw);text-align:center;color:#eef2ff}
@@ -382,7 +382,7 @@ body[data-ph=lobby] #lobbyHud{display:block}
 #lFeed{display:grid;gap:5px}#lFeed .fempty{font-size:12px;color:#7d89a8}
 #lFeed .fe{display:grid;grid-template-columns:8px minmax(0,1fr);column-gap:8px;font-size:12.5px;line-height:18px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.04);animation:fein .35s both}
 #lFeed .fb{min-width:0}#lFeed .fh{display:flex;align-items:baseline;gap:8px}#lFeed .fh span{flex:1;min-width:0;font-weight:600}
-#lFeed .fd{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#lFeed .fd em{font-style:normal;font-size:11px;line-height:16px;padding:1px 7px;border-radius:999px;background:rgba(255,210,94,.12);color:#ffe9a0}
+#lFeed .fd{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#lFeed .fd em{font-style:normal;font-size:11px;line-height:16px;padding:1px 7px;border-radius:8px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;background:rgba(255,210,94,.12);color:#ffe9a0}
 #lFeed .fe i{width:8px;height:8px;border-radius:50%;margin-top:5px;background:#9aa6c4}
 #lFeed .fe.join i{background:#4be08a}#lFeed .fe.leave i{background:#ff4d5e}#lFeed .fe.set i{background:#ffd25e}#lFeed .fe.set{background:rgba(255,210,94,.08)}
 #lFeed .fe small{flex:none;color:#7d89a8;font-size:11px;line-height:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -402,6 +402,9 @@ body[data-ph=lobby] #lobbyHud{display:block}
 #lCount{justify-content:flex-start;background:rgba(255,255,255,.06);box-shadow:none;padding:6px 10px;font-size:14px}
 #lPlayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:42vh;overflow:auto}
 .lp{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border-radius:10px;padding:2px 8px 2px 2px;font-size:13px;white-space:nowrap;overflow:hidden}
+.lp .kick{margin-left:auto;flex:none;display:flex;align-items:center;gap:3px;padding:3px 6px;border-radius:8px;background:rgba(255,90,90,.12);color:#ff8f8f;box-shadow:none;font-size:11px;min-height:0}
+.lp .kick:hover{background:rgba(255,90,90,.28)}.lp .kick.vote{background:rgba(255,255,255,.07);color:#c9d3f2}.lp .kick.vote.on{background:rgba(255,90,90,.3);color:#fff}
+.lp .kick em{font-style:normal;font-weight:700}.lp .kick.sure{background:#e24b4b;color:#fff}.lp .kick .ico{color:inherit!important}
 .lp span{display:flex;gap:3px;align-items:center;overflow:hidden;text-overflow:ellipsis}.lp b{color:var(--gold);font-weight:600}.lp .ico{color:var(--gold)}
 .ltr{position:absolute;right:12px;top:12px;display:flex;gap:8px}
 .pill{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-weight:700;color:var(--gold)}
@@ -606,7 +609,10 @@ i.dt{width:7px;height:7px;border-radius:50%;background:#2a1a0a;display:inline-bl
 .msg{display:flex;gap:6px;align-items:flex-end;max-width:92%}.msg.mine{flex-direction:row-reverse;align-self:flex-end}
 .msg .mb{background:#26306a;border-radius:14px 14px 14px 4px;padding:5px 10px;font-size:14px}.msg.mine .mb{background:#2f5aa8;border-radius:14px 14px 4px 14px}
 .msg .mb b{display:block;font-size:11px}.msg.ghost{opacity:.6}.msg.ghost .mb{background:#2a2f44;font-style:italic}
-.msys{align-self:center;font-size:12px;color:var(--gold);background:rgba(255,210,94,.1);padding:3px 10px;border-radius:999px;text-align:center}
+.msys{align-self:center;max-width:94%;box-sizing:border-box;font-size:12px;line-height:1.45;color:var(--gold);background:rgba(255,210,94,.1);border:1px solid rgba(255,210,94,.18);padding:5px 10px;border-radius:12px;text-align:center;overflow-wrap:anywhere}
+.msys b{display:block;font-weight:700;margin-bottom:3px}.msys .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.msys .chips em{font-style:normal;font-size:11px;line-height:15px;padding:2px 7px;border-radius:8px;background:rgba(255,210,94,.12);color:#ffe9a0}
+*{scrollbar-width:thin;scrollbar-color:rgba(111,140,220,.55) transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(111,140,220,.55);border-radius:8px}::-webkit-scrollbar-thumb:hover{background:rgba(140,170,255,.8)}
+input[type=range]{accent-color:#45e0ff}
 .qp{display:flex;flex-wrap:wrap;gap:4px}.qp button{padding:4px 9px;font-size:12px;border-radius:999px;font-weight:500;background:rgba(255,255,255,.08);box-shadow:none}
 .qe button{font-size:18px;padding:2px 6px}
 .mrow2{display:flex;gap:6px}.mrow2 input{flex:1}.mrow2 button{padding:8px 12px}
@@ -5909,12 +5915,13 @@ function fatal(t){$('#errTxt').textContent=t;show('#errBox')}
 function menuErr(t){$('#menuErr').textContent=t}
 
 function createRoom(tries=0){
+ if(!tries&&tabBlock())return;
  if(typeof Peer==='undefined'){menuErr('No se pudo cargar la librería de red. Revisa tu conexión.');return}
  mode='host';const code=genCode();menuErr('Creando sala…');
- let started=false;
+ let started=false;dropPrePeer();
  // la sala arranca cuando PeerJS responde; si tarda o falla, arranca igual solo con la red de reserva
  const start=id=>{if(started||S.phase!=='menu'||mode!=='host')return;started=true;ME.id=id;S.hostId=id;S.code=code;init3D();hostInit();S.settings.pub=!!store.get('pubPref',false);NET.roomSecret=newTok()+newTok();
-  hostAddPlayer(ME.id,ME.name,ME.look,false);S.players[ME.id].pp=id;H.order=[ME.id];H.tok={};H.tok[ME.id]=newTok();sessSave(code,ME.id,H.tok[ME.id]);rlHostStart(code);enterLobby();roomsPublish(true)};
+  hostAddPlayer(ME.id,ME.name,ME.look,false);S.players[ME.id].pp=id;S.players[ME.id].acct=(typeof ACC!=="undefined"&&ACC)?ACC.user.toLowerCase():null;H.order=[ME.id];H.tok={};H.tok[ME.id]=newTok();sessSave(code,ME.id,H.tok[ME.id]);rlHostStart(code);enterLobby();roomsPublish(true)};
  setTimeout(()=>start('h'+newTok().slice(0,10)),7000);
  iceCfg().then(()=>{
  peer=new Peer(PREFIX+code,peerOpts());vpeer=peer;
@@ -5927,25 +5934,29 @@ function createRoom(tries=0){
  hostListen(peer)});
 }
 function joinRoom(code,sess){
+ if(tabBlock())return;
  if(typeof Peer==='undefined'){menuErr('No se pudo cargar la librería de red. Revisa tu conexión.');return}
  mode='client';menuErr(sess?'Volviendo a la sala…':'Conectando…');S.code=code;NET.viaRelay=false;
- let opened=false,relayed=false,pc=null;const race={won:null};const hello=()=>sess?{t:'rejoin',pid:sess.pid,tok:sess.tok,name:ME.name,look:ME.look}:{t:'join',name:ME.name,look:ME.look};
+ let opened=false,relayed=false,pc=null;const race={won:null};const hello=()=>sess?{t:'rejoin',pid:sess.pid,tok:sess.tok,name:ME.name,look:ME.look}:{t:'join',name:ME.name,look:ME.look,acct:(typeof ACC!=='undefined'&&ACC)?ACC.user:null};
  // si la conexión directa no llega a tiempo (o la sala solo está en la red de reserva), se entra por la red de reserva
  const viaRelay=()=>{if(opened||relayed||S.phase!=='menu'||mode!=='client')return;relayed=true;NET.viaRelay=true;
   ME.id=sess?sess.pid:(ME.id&&!/^me$/.test(ME.id)?ME.id:'r'+newTok().slice(0,10));menuErr('Conectando por la red de reserva…');connectHost(code,hello(),()=>{opened=true},true,race)};
- setTimeout(viaRelay,6000);
+ setTimeout(viaRelay,4000);
  setTimeout(()=>{if(!opened&&S.phase==='menu'&&mode==='client')menuErr('La sala '+code+' no responde. Comprueba el código y que el anfitrión siga dentro.')},22000);
  iceCfg().then(()=>{
- peer=new Peer(peerOpts());vpeer=peer;
- peer.on('open',id=>{if(relayed)return;ME.id=sess?sess.pid:id;pc=connectHost(code,hello(),()=>{opened=true;NET.viaRelay=false},false,race)});
+ // si ya había una conexión preparada con el servidor (se abre sola en el menú), se usa: unirse es más rápido
+ const pre=takePrePeer();peer=pre||new Peer(peerOpts());vpeer=peer;
+ const onPeer=id=>{if(relayed)return;ME.id=sess?sess.pid:id;pc=connectHost(code,hello(),()=>{opened=true;NET.viaRelay=false},false,race)};
+ if(pre)onPeer(pre.id);else peer.on('open',onPeer);
  peer.on('error',e=>{if(S.phase==='menu'&&!opened)viaRelay()});
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(peer.disconnected&&!peer.destroyed)peer.reconnect()}catch(e){}},800)});
  });
 }
 function connectHost(code,hello,onOpen,relay,race){
+ hello=Object.assign({dev:DEVID,acct:(typeof ACC!=='undefined'&&ACC)?ACC.user:null},hello);
  const c=relay?rlClientConn(code,ME.id):(peer&&!peer.destroyed?peer.connect(PREFIX+code,{reliable:true}):null);if(!c)return null;
  c.on('open',()=>{if(race){if(race.won&&race.won!==c){try{c.close()}catch(e){}return}race.won=c}if(onOpen)onOpen();menuErr('');if(!relay)NET.viaRelay=false;if(hostConn&&hostConn!==c){try{hostConn.close()}catch(e){}}hostConn=c;NET.lastRx=now();c.send(hello)});
- c.on('data',m=>{if(c!==hostConn)return;NET.lastRx=now();if(m&&m.t==='rejoinme'){const s=store.get('sess',null);c.send({t:'rejoin',pid:ME.id,tok:s&&s.tok,name:ME.name,look:ME.look});return}if(m&&typeof m==='object')applyEv(m)});
+ c.on('data',m=>{if(c!==hostConn)return;NET.lastRx=now();if(m&&m.t==='rejoinme'){if(NET.leaving)return;const s=store.get('sess',null);c.send({t:'rejoin',pid:ME.id,tok:s&&s.tok,name:ME.name,look:ME.look,dev:DEVID,acct:hello.acct});return}if(m&&typeof m==='object')applyEv(m)});
  c.on('close',()=>{if(c===hostConn)onHostLost()});
  c.on('error',()=>{});
  return c}
@@ -5975,18 +5986,19 @@ function hostSetBots(n){
  while(bots.length<n){const id='bot'+(++H.botSeq);const nm=BOTNAMES.find(x=>!usedN.has(x))||('Bot '+H.botSeq);usedN.add(nm);hostAddPlayer(id,nm,{hat:Math.floor(Math.random()*HATS.length),outfit:Math.floor(Math.random()*OUTFITS.length),visor:Math.floor(Math.random()*VISORS.length),pet:Math.random()<.3?1+Math.floor(Math.random()*(PETS.length-1)):0},true);bots.push(S.players[id])}
  S.settings.bots=n;pushLobby();
 }
-function pushLobby(){bcast({t:'lobby',succ:H.succ,players:Object.values(S.players).map(p=>({id:p.id,name:p.name,look:p.look,bot:p.bot,x:p.x,z:p.z,off:!!p.off,pp:p.pp})),settings:S.settings,hostId:S.hostId,code:S.code,test:mode==='test'})}
+function pushLobby(){bcast({t:'lobby',succ:H.succ,players:Object.values(S.players).map(p=>({id:p.id,name:p.name,look:p.look,bot:p.bot,x:p.x,z:p.z,off:!!p.off,pp:p.pp})),settings:S.settings,hostId:S.hostId,code:S.code,kv:kvPublic(),test:mode==='test'})}
 function hostSys(text){bcast({t:'chat',from:null,text,sys:true})}
-function hostDrop(id){
- const p=S.players[id];if(!p)return;const nm=p.name;
- if(S.phase==='lobby'){delete S.players[id];delete H.p[id];pushLobby();hostSys(nm+' ha abandonado la sala.');if(Object.keys(S.players).length<3)hostCancelCount();return}
- const vol=H.leaving&&H.leaving[id];if(p.alive)die(id,false);p.gone=true;bcast({t:'gone',id});hostSys(nm+(vol?' ha abandonado la partida.':' se ha desconectado.'));
+function hostDrop(id,why){
+ const p=S.players[id];if(!p)return;const nm=p.name;if(H.kv){delete H.kv[id];for(const k in H.kv)H.kv[k]=H.kv[k].filter(v=>v!==id)}
+ if(S.phase==='lobby'){delete S.players[id];delete H.p[id];pushLobby();hostSys(nm+(why||' ha abandonado la sala.'));if(Object.keys(S.players).length<3)hostCancelCount();return}
+ const vol=H.leaving&&H.leaving[id];if(p.alive)die(id,false);p.gone=true;bcast({t:'gone',id});hostSys(nm+(why||(vol?' ha abandonado la partida.':' se ha desconectado.')));
  if(H.meeting)delete H.meeting.votes[id];
  checkWin();
 }
 function hostRecv(pid,m){
  const p=S.players[pid];if(!p||!H)return;
  switch(m.t){
+  case 'kickvote':hostKickVote(pid,String(m.id||''));break;
   case 'pos':if(S.phase==='play'||S.phase==='lobby'){if([m.x,m.z,m.r].every(Number.isFinite)){p.x=m.x;p.z=m.z;p.r=m.r;p.mv=m.mv?1:0;posBuf(p)}}break;
   case 'hb':break;
   case 'cust':if(S.phase==='lobby'){if(typeof m.name==='string'&&m.name.trim())p.name=m.name.trim().slice(0,14);
@@ -6353,7 +6365,7 @@ function applyEv(m){
  switch(m.t){
  case 'lobby':{
   const wasEnd=S.phase!=='lobby';if(m.succ!==undefined)S.succ=m.succ;
-  S.settings=m.settings;S.hostId=m.hostId;S.code=m.code;
+  S.settings=m.settings;S.hostId=m.hostId;if(mode==='client'&&S.code&&m.code&&m.code!==S.code)codeChanged(m.code);S.code=m.code;S.kv=m.kv||{};
   if(mode==='client'){
    const keep={};for(const q of m.players){const old=S.players[q.id];keep[q.id]=Object.assign(old||{x:q.x,z:q.z,r:0,mv:0},{id:q.id,name:q.name,look:q.look,color:q.look.color,bot:q.bot,alive:true,off:!!q.off,pp:q.pp});if(wasEnd||!old){keep[q.id].x=q.x;keep[q.id].z=q.z}}
    S.players=keep;
@@ -6361,12 +6373,14 @@ function applyEv(m){
   if(wasEnd){S.phase='lobby';S.bodies={};S.sab=null;S.shape={};S.scan={};S.taskDone=0;S.taskTotal=0;resetPriv();enterLobbyUI()}
   const me=meP();if(me){ME.look=Object.assign({},me.look);ME.name=me.name}
   renderLobby();break}
- case 'error':loadBox(false);NET.rc=null;netBox(false);NET.leaving=true;sessClear();menuErr(m.text);fatal(m.text);break;
+ case 'error':loadBox(false);NET.rc=null;netBox(false);NET.leaving=true;sessClear();menuErr(m.text);fatal(m.text);
+  // no se sigue hablando con una sala que te ha echado
+  if(mode==='client')setTimeout(()=>{const c=hostConn;hostConn=null;try{c&&c.close()}catch(e){}try{rlStop()}catch(e){}},300);break;
  case 'P':for(const a of m.a){if(a[0]===ME.id)continue;const p=S.players[a[0]];if(p){p.x=a[1];p.z=a[2];p.r=a[3];p.mv=a[4];if(!p.bot||mode==='client')posBuf(p)}}break;
  case 'tok':sessSave(S.code,m.pid,m.tok);break;
  case 'succ':S.succ=m.id;break;
  case 'bk':NET.bk={ts:m.ts,rt:now(),h:m.h};break;
- case 'off':if(S.players[m.id])S.players[m.id].off=!!m.off;break;
+ case 'off':if(S.players[m.id]){S.players[m.id].off=!!m.off;if(m.pp)S.players[m.id].pp=m.pp}break;
  case 'sync':resync(m);break;
  case 'hostleave':NET.hostLeft=true;setTimeout(()=>{if(mode==='client'&&hostConn){const c=hostConn;hostConn=null;try{c.close()}catch(e){}onHostLost()}},400);break;
  case 'flash':onFlash(m);break;
@@ -6919,9 +6933,28 @@ PROPS.shuttle=()=>{
  const nose=new THREE.Mesh(new THREE.ConeGeometry(2.8,4,24,1,true),material('L|#eef2f7'));nose.rotation.z=-Math.PI/2;nose.position.set(92,1.2,17.5);nose.scale.set(1,1,.9);nose.castShadow=true;scene.add(nose);
  const wind=new THREE.Mesh(new THREE.BoxGeometry(.2,1.4,5.2),material('G|#7fd6ff|.35'));wind.position.set(90.1,1.4,17.5);scene.add(wind);
  // portátil de ajustes
- SB(LAPTOP.x,nz+.55,2.2,1,.78,0x3a4562);B(LAPTOP.x,nz+.55,2.3,1.05,.05,0x9aa3b3,{y:.78});
- B(LAPTOP.x,nz+.7,.9,.6,.04,0x1b2236,{y:.83});const scr=wallScreen(LAPTOP.x,nz+.4,.86,.55,1.15,'code',0);scr.rotation.x=-.25;
- for(let k=0;k<3;k++)blink(LAPTOP.x-.9+k*.12,.82,nz+.95,0x2fe0a0);
+ {const X=LAPTOP.x,Z=nz+.55;
+  // escritorio: tablero claro con canto azul, patas y cajonera
+  B(X,Z,2.4,1.1,.06,0xe6ebf3,{y:.74});B(X,Z+.53,2.4,.04,.07,0x2462ff,{y:.735,t:'E'});
+  for(const sx of[-1.1,1.1])for(const sz of[-.45,.45])B(X+sx,Z+sz,.07,.07,.74,0x4b5262);
+  B(X+.78,Z,.62,.9,.55,0xc9d1de,{y:.15});for(let k=0;k<2;k++)B(X+.78,Z+.46,.5,.02,.04,0x6b7280,{y:.3+k*.25});solid(X-1.2,Z-.55,X+1.2,Z+.55);
+  // portátil: base con teclado y tapa con la pantalla de LunaOS (luz propia)
+  const kb=canvasTex('lapkb',256,160,(g,w,h)=>{g.fillStyle='#222a3f';g.fillRect(0,0,w,h);g.fillStyle='#39425e';for(let r=0;r<5;r++)for(let c=0;c<13;c++)g.fillRect(8+c*18.5,10+r*20,15,15);g.fillRect(60,112,136,15);g.fillStyle='#2d3550';g.fillRect(88,132,80,22)});
+  const base=new THREE.Mesh(new THREE.BoxGeometry(.96,.035,.64),[material('L|#2b3352'),material('L|#2b3352'),new THREE.MeshLambertMaterial({map:kb}),material('L|#2b3352'),material('L|#2b3352'),material('L|#2b3352')]);base.position.set(X-.15,.795,Z+.05);base.castShadow=true;scene.add(base);
+  const lid=new THREE.Group();lid.position.set(X-.15,.81,Z-.27);lid.rotation.x=-.32;scene.add(lid);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(.96,.62,.025),material('L|#2b3352'));back.position.y=.31;back.castShadow=true;lid.add(back);
+  const logo=new THREE.Mesh(new THREE.CircleGeometry(.06,20),new THREE.MeshBasicMaterial({color:0x45e0ff}));logo.position.set(0,.33,-.014);logo.rotation.y=Math.PI;lid.add(logo);
+  const st=canvasTex('lunaos',512,320,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#13204a');gr.addColorStop(1,'#0a1230');g.fillStyle=gr;g.fillRect(0,0,w,h);
+   g.fillStyle='#1b2a5e';g.fillRect(0,0,w,34);g.fillStyle='#ffd25e';g.font='bold 20px Arial';g.fillText('LunaOS',14,24);g.fillStyle='#9fb4ff';g.font='14px Arial';g.fillText('Ajustes de la partida',110,23);
+   g.fillStyle='#16224e';g.fillRect(10,46,120,262);['Modo','General','Impostores','Tareas','Reuniones','Roles'].forEach((t,i)=>{g.fillStyle=i===0?'#2462ff':'rgba(255,255,255,.05)';g.fillRect(16,54+i*40,108,32);g.fillStyle='#fff';g.font='14px Arial';g.fillText(t,26,75+i*40)});
+   for(let i=0;i<5;i++){const y=56+i*48;g.fillStyle='rgba(255,255,255,.05)';g.fillRect(142,y,358,38);g.fillStyle='#cfe0ff';g.font='14px Arial';g.fillText(['Modo de juego','Mapa','Impostores','Velocidad','Recarga'][i],152,y+24);
+    g.fillStyle='#2f3b74';g.fillRect(380,y+8,22,22);g.fillRect(470,y+8,22,22);g.fillStyle='#ffd25e';g.font='bold 14px Arial';g.fillText(['Clásico','Luna','1','1×','25 s'][i],410,y+24)}
+   g.fillStyle='#ffc928';g.fillRect(386,282,114,28);g.fillStyle='#3a2a00';g.font='bold 13px Arial';g.fillText('Guardar',418,301)});
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.9,.56),new THREE.MeshBasicMaterial({map:st}));scr.position.set(0,.31,.014);lid.add(scr);
+  // ratón, taza y una planta
+  B(X+.55,Z+.2,.1,.16,.04,0xe6ebf3,{y:.77});Cy(X+.5,Z-.25,.07,.14,0xff8a3d,{y:.77,seg:14});Cy(X+.5,Z-.25,.055,.01,0x3a2414,{y:.905,seg:14});
+  plant(X+1.02,Z-.3,.42);
+  for(let k=0;k<3;k++)blink(X-1.05+k*.1,.78,Z+.5,0x2fe0a0)}
  chair(LAPTOP.x,nz+1.6,Math.PI,0x2462ff);
  flat(LAPTOP.x,nz+2.3,2.2,.5,labelTex('lap','AJUSTES',{col:'rgba(36,98,255,.8)',size:60}),{tr:true});
  // vestuario con espejo
@@ -8028,12 +8061,14 @@ function meetTimer(){
  if($('#mPhase').textContent!==txt){$('#mPhase').textContent=txt;updateCards()}
  const me=meP();const st=MT.ended?'':!me||!me.alive?'Los fantasmas no votan.':MT.myVote?'Has votado. Esperando al resto…':t<MT.discEnd?'Primero se debate…':'Pulsa a alguien para votar.';if($('#mStatus').textContent!==st)$('#mStatus').textContent=st;
 }
+// mensaje del sistema con buen formato (los cambios de ajustes salen como etiquetas)
+function sysHtml(t){const ci=t.indexOf(': ');if(/^Ajustes/i.test(t)&&ci>0){const it=t.slice(ci+2).split(' · ');return `<div class="msys"><b>${esc(t.slice(0,ci))}</b><div class="chips">${it.map(x=>`<em>${esc(x)}</em>`).join('')}</div></div>`}return `<div class="msys">${esc(t)}</div>`}
 function addChat(m){
  const me=meP();
  if(S.phase==='lobby'||S.phase==='end'){lobbyChatAdd(m);return}
  if(m.ghost&&me&&me.alive)return;
  const log=$('#mLog');
- if(m.sys)log.insertAdjacentHTML('beforeend',`<div class="msys">${esc(m.text)}</div>`);
+ if(m.sys)log.insertAdjacentHTML('beforeend',sysHtml(m.text));
  else{const p=S.players[m.from];const nm=p?p.name:'?';const mine=m.from===ME.id;
   log.insertAdjacentHTML('beforeend',`<div class="msg ${mine?'mine':''} ${m.ghost?'ghost':''}"><div class="ma">${avSvg(p?p.color:0,30,m.ghost)}</div><div class="mb"><b style="color:${p?COLORS[p.color][1]:'#fff'}">${m.ghost?'(fantasma) ':''}${esc(nm)}</b>${m.post?postHtml(m.post)+(m.dec?`<div class="dec">${ico('lock',12)} ${esc(m.dec)}</div>`:''):`<span>${esc(m.text)}</span>`}</div></div>`)}
  log.scrollTop=1e6;if(!m.sys)SFX.chat();
@@ -8126,7 +8161,7 @@ function renderLobbyHud(){
  const set=(sel,v)=>{const e=$(sel);if(e.dataset.v!==v){e.innerHTML=v;e.dataset.v=v}};
  set('#lCode',test?'PRUEBA':esc(S.code));$('#lCodeLbl').textContent=test?'Modo prueba · sin internet':'Código de sala';show('#copyCode',!test);
  set('#lCount',`${ico('users',18)} ${ps.length}/${MAXP}`);
- set('#lPlayers',ps.map(p=>`<div class="lp">${avSvg(p.color,30,false,p.look&&p.look.visor)}<span>${p.id===S.hostId?ico('crown',14):''}${p.id===ME.id?`<b>${esc(p.name)}</b>`:esc(p.name)}${p.bot?ico('bot',14):''}</span></div>`).join(''));
+ {const sig=JSON.stringify([ps.map(p=>[p.id,p.name,p.color,p.look&&p.look.visor,p.bot]),S.hostId,amHost(),S.kv||{},typeof KSURE!=='undefined'?Object.keys(KSURE):0]);const e=$('#lPlayers');if(e.dataset.sig!==sig){e.dataset.sig=sig;e.innerHTML=ps.map(p=>`<div class="lp">${avSvg(p.color,30,false,p.look&&p.look.visor)}<span>${p.id===S.hostId?ico('crown',14):''}${p.id===ME.id?`<b>${esc(p.name)}</b>`:esc(p.name)}${p.bot?ico('bot',14):''}</span>${kickBtnHtml(p)}</div>`).join('')}}
  const host=amHost();const cd=S.countdown?Math.max(0,Math.ceil((S.countdown-now())/1000)):0;if(cd&&cd!==lastCd)SFX.count(cd===1);lastCd=cd;
  const enough=ps.length>=3;
  let st;
@@ -8144,7 +8179,7 @@ $('#gearBtn').onclick=$('#gearBtn2').onclick=()=>{renderGear();show('#gear')};
 function lobbyChatAdd(m){const log=$('#lChatLog');const p=m.from&&S.players[m.from];
  if(!m.sys)SFX.chat();
  if(m.sys)lobbyFeed(m.text);else if(m.from!==ME.id&&!isShown('#lchat'))lobbyBanner(p,m.text);
- log.insertAdjacentHTML('beforeend',m.sys?`<div class="msys">${esc(m.text)}</div>`:`<div class="msg ${m.from===ME.id?'mine':''}"><div class="ma">${avSvg(p?p.color:0,26)}</div><div class="mb"><b style="color:${p?COLORS[p.color][1]:'#fff'}">${esc(p?p.name:'?')}</b><span>${esc(m.text)}</span></div></div>`);log.scrollTop=1e6;
+ log.insertAdjacentHTML('beforeend',m.sys?sysHtml(m.text):`<div class="msg ${m.from===ME.id?'mine':''}"><div class="ma">${avSvg(p?p.color:0,26)}</div><div class="mb"><b style="color:${p?COLORS[p.color][1]:'#fff'}">${esc(p?p.name:'?')}</b><span>${esc(m.text)}</span></div></div>`);log.scrollTop=1e6;
  if(!isShown('#lchat')&&!m.sys){lobbyUnread++;renderLobbyHud()}}
 $('#lChatIn').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){sendToHost({t:'chat',text:e.target.value});e.target.value=''}if(e.key==='Escape')e.target.blur();e.stopPropagation()};
 
@@ -9242,7 +9277,7 @@ const PERF={low:!QUALITY.hi,fr:0,acc:0,n:0,sum:0,scale:1,lastAdj:0,lowAcc:0,seen
 // que cambian colores (luces rojas, puertas, sabotajes) siguen funcionando igual.
 const FWD=['opacity','transparent','emissiveIntensity','visible','map','emissiveMap','alphaMap','side','depthWrite','depthTest','alphaTest','blending','wireframe','toneMapped','vertexColors','fog'];
 function lightMat(m){
- if(!m||!(m.isMeshStandardMaterial||m.isMeshPhysicalMaterial||m.isMeshPhongMaterial))return m;
+ if(!m||m._dark||!(m.isMeshStandardMaterial||m.isMeshPhysicalMaterial||m.isMeshPhongMaterial))return m;
  let l=PERF.seen.get(m);if(l)return l;
  l=new THREE.MeshLambertMaterial();l.name=m.name;l.color=m.color;l.emissive=m.emissive||l.emissive;l.userData=m.userData;l.lowOf=m;
  for(const k of FWD){if(!(k in m))continue;Object.defineProperty(l,k,{get(){return m[k]},set(v){m[k]=v},configurable:true})}
@@ -9783,7 +9818,7 @@ function marsOutdoor(s){const x=s.x,z=s.z;
 //  - Cada uno decide cuánto oye a los demás según la distancia y las paredes.
 //  - En el lobby y en las reuniones se oye a todos. Los fantasmas solo se oyen entre ellos.
 // =========================================================
-const VOICE={on:false,mute:false,stream:null,out:{},inc:{},lvl:0,an:null,last:0,err:''};
+const VOICE={on:false,mute:false,stream:null,out:{},inc:{},lvl:0,an:null,last:0,err:'',fails:{},retryAt:{},warned:{}};
 function voiceMode(){return S.settings&&S.settings.voice!=null?S.settings.voice|0:1} // 0 desactivado, 1 proximidad, 2 toda la sala
 function voiceVol(){return store.get('vvol',1)}
 async function voiceToggle(){
@@ -9799,25 +9834,34 @@ async function voiceToggle(){
   toast(mode==='test'?'Micrófono activado. En el modo prueba no hay nadie que te oiga: pruébalo en una sala online.':'Micrófono activado: los que estén cerca te oyen.',3200,'mic');
  }catch(e){VOICE.err=e.name;toast(e.name==='NotAllowedError'?'Has bloqueado el micrófono. Permítelo en el candado de la barra de direcciones.':'No se ha podido usar el micrófono.',3800,'micoff')}
  voiceUI()}
-function voiceStop(){VOICE.on=false;for(const id in VOICE.out){try{VOICE.out[id].close()}catch(e){}}VOICE.out={};if(VOICE.stream)VOICE.stream.getTracks().forEach(t=>t.stop());VOICE.stream=null;VOICE.an=null;sendToHost({t:'voice',on:false});voiceUI()}
+function voiceStop(){VOICE.on=false;VOICE.fails={};VOICE.retryAt={};for(const id in VOICE.out){try{VOICE.out[id].close()}catch(e){}}VOICE.out={};if(VOICE.stream)VOICE.stream.getTracks().forEach(t=>t.stop());VOICE.stream=null;VOICE.an=null;sendToHost({t:'voice',on:false});voiceUI()}
 function voiceMute(){if(!VOICE.on)return;VOICE.mute=!VOICE.mute;VOICE.stream.getAudioTracks().forEach(t=>t.enabled=!VOICE.mute);sendToHost({t:'voice',on:true,mute:VOICE.mute});voiceUI()}
 // llama a quien falte (cada 2 s y cuando cambia la lista de jugadores)
-function voiceSync(force){const vp=vpeer||peer;if(!VOICE.on||!vp||mode==='test')return;const t=performance.now();if(!force&&t-VOICE.last<2000)return;VOICE.last=t;
- for(const id in S.players){if(id===ME.id||S.players[id].bot)continue;const c=VOICE.out[id];if(c&&c.open!==false&&!c._dead)continue;
-  if(S.players[id].off)continue;try{const call=vp.call(S.players[id].pp||id,VOICE.stream,{metadata:{lun:'voz'}});if(!call)continue;call._dead=false;call.on('close',()=>{call._dead=true});call.on('error',()=>{call._dead=true});VOICE.out[id]=call}catch(e){}}
+// estado real de una llamada (PeerJS no la marca como abierta si el otro solo escucha, así que se mira la conexión)
+function callState(c){if(!c||c._dead)return'dead';const pc=c.peerConnection;const st=pc?(pc.connectionState||pc.iceConnectionState):'new';const age=performance.now()-c._t;
+ if(st==='connected'||st==='completed')return'ok';if(st==='failed'||st==='closed')return'dead';if(st==='disconnected')return age>20000?'dead':'ok';return age<12000?'wait':'dead'}
+function voiceSync(force){const vp=vpeer||peer;if(!VOICE.on||!vp||vp.destroyed||mode==='test')return;const t=performance.now();if(!force&&t-VOICE.last<2000)return;VOICE.last=t;
+ for(const id in S.players){const sp=S.players[id];if(id===ME.id||sp.bot||sp.gone)continue;const c=VOICE.out[id],st=callState(c);if(st==='ok'||st==='wait')continue;
+  if(c){try{c.close()}catch(e){}delete VOICE.out[id];if(!c._ok){VOICE.fails[id]=(VOICE.fails[id]||0)+1;VOICE.retryAt[id]=t+Math.min(30000,4000*VOICE.fails[id]);
+   if(VOICE.fails[id]===2&&!VOICE.warned[id]){VOICE.warned[id]=1;toast(`Tu voz no consigue llegar a ${sp.name}: vuestras redes no dejan conectar directamente. Seguiré intentándolo.`,4200,'micoff')}}}
+  if(sp.off||(VOICE.retryAt[id]&&t<VOICE.retryAt[id]))continue;
+  try{const call=vp.call(sp.pp||id,VOICE.stream,{metadata:{lun:'voz'}});if(!call)continue;call._t=t;call._dead=false;call.on('close',()=>{call._dead=true});call.on('error',()=>{call._dead=true});
+   const pc=call.peerConnection;if(pc)pc.addEventListener('connectionstatechange',()=>{if(pc.connectionState==='connected'){call._ok=true;VOICE.fails[id]=0;VOICE.retryAt[id]=0}});VOICE.out[id]=call}catch(e){}}
  for(const id in VOICE.out)if(!S.players[id]){try{VOICE.out[id].close()}catch(e){}delete VOICE.out[id]}}
 // llamadas que llegan: se contestan sin micro (solo se escucha)
-function voiceHook(){const vp=vpeer||peer;if(!vp||voiceHook.done)return;voiceHook.done=true;
- vp.on('call',call=>{const pid=(Object.values(S.players).find(q=>q.pp===call.peer)||{id:call.peer}).id;if(!call.metadata||call.metadata.lun!=='voz'){try{call.close()}catch(e){}return}
+function voiceHook(){const vp=vpeer||peer;if(!vp||vp.destroyed||vp._voiceHooked)return;vp._voiceHooked=true;
+ vp.on('call',call=>onVoiceCall(call))}
+function onVoiceCall(call){const pid=(Object.values(S.players).find(q=>q.pp===call.peer)||Object.values(S.players).find(q=>q.id===call.peer)||{id:call.peer}).id;if(!call.metadata||call.metadata.lun!=='voz'){try{call.close()}catch(e){}return}
   try{call.answer()}catch(e){return}
-  call.on('stream',st=>voiceAttach(pid,st,call));call.on('close',()=>voiceDetach(pid,call));call.on('error',()=>voiceDetach(pid,call))})}
-function voiceAttach(id,st,call){voiceDetach(id);const ctx=SND.ctx;if(!ctx)return;
- // Chrome necesita un <audio> con el stream para que WebAudio reciba sonido
- const el=new Audio();el.muted=true;el.srcObject=st;el.play().catch(()=>{});
+  call.on('stream',st=>voiceAttach(pid,st,call));call.on('close',()=>voiceDetach(pid,call));call.on('error',()=>voiceDetach(pid,call))}
+function voiceAttach(id,st,call){voiceDetach(id);if(!SND.ctx)try{audioInit()}catch(e){}const ctx=SND.ctx;
+ // Chrome necesita un <audio> con el stream para que WebAudio reciba sonido; si el audio del juego está parado, suena por el <audio>
+ const el=new Audio();el.autoplay=true;el.playsInline=true;el.muted=true;el.srcObject=st;el.play().catch(()=>{});
+ if(!ctx){VOICE.inc[id]={el,call,lvl:0,raw:true};return}
  const src=ctx.createMediaStreamSource(st);const g=ctx.createGain();g.gain.value=0;const pan=ctx.createStereoPanner?ctx.createStereoPanner():null;const an=ctx.createAnalyser();an.fftSize=512;
  src.connect(an);src.connect(g);if(pan){g.connect(pan);pan.connect(ctx.destination)}else g.connect(ctx.destination);
  VOICE.inc[id]={el,src,g,pan,an,call,lvl:0,buf:new Uint8Array(an.fftSize)}}
-function voiceDetach(id,call){const v=VOICE.inc[id];if(!v||(call&&v.call!==call))return;try{v.src.disconnect();v.g.disconnect();v.pan&&v.pan.disconnect()}catch(e){}v.el.srcObject=null;delete VOICE.inc[id]}
+function voiceDetach(id,call){const v=VOICE.inc[id];if(!v||(call&&v.call!==call))return;try{v.src&&v.src.disconnect();v.g&&v.g.disconnect();v.pan&&v.pan.disconnect()}catch(e){}try{v.el.pause()}catch(e){}v.el.srcObject=null;delete VOICE.inc[id]}
 function level(an,buf){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i+=4){const v=(buf[i]-128)/128;s+=v*v}return Math.sqrt(s/(buf.length/4))}
 // cuánto oyes a cada uno
 function voiceGain(id){const sp=S.players[id],me=meP();if(!sp||!me)return 0;const vm=voiceMode();if(vm===0)return 0;
@@ -9831,7 +9875,9 @@ function voiceGain(id){const sp=S.players[id],me=meP();if(!sp||!me)return 0;cons
 function voiceTick(){
  if(!VOICE.on&&!Object.keys(VOICE.inc).length)return;
  voiceSync(false);const ctx=SND.ctx;const vol=voiceVol();const me=meP();
- for(const id in VOICE.inc){const v=VOICE.inc[id];const g=voiceGain(id)*vol;v.g.gain.setTargetAtTime(g,ctx.currentTime,.08);
+ const live=ctx&&ctx.state==='running';if(ctx&&ctx.state==='suspended'&&Object.keys(VOICE.inc).length)try{ctx.resume()}catch(e){}
+ for(const id in VOICE.inc){const v=VOICE.inc[id];const g=voiceGain(id)*vol;
+  if(v.raw||!live){if(v.g)v.g.gain.value=0;v.el.muted=false;try{v.el.volume=Math.max(0,Math.min(1,g))}catch(e){}if(v.el.paused)v.el.play().catch(()=>{});if(v.raw){v.lvl=0;continue}}else{v.el.muted=true;v.g.gain.setTargetAtTime(g,ctx.currentTime,.08)}
   if(v.pan&&me&&VIEW==='pov'&&S.phase==='play'){const sp=S.players[id];const ang=Math.atan2((sp?sp.x:me.x)-me.x,(sp?sp.z:me.z)-me.z)-yaw;v.pan.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,-Math.sin(ang)*.8)),ctx.currentTime,.1)}else if(v.pan)v.pan.pan.setTargetAtTime(0,ctx.currentTime,.1);
   v.lvl=g>.05?level(v.an,v.buf):0}
  if(VOICE.an){if(!VOICE.buf)VOICE.buf=new Uint8Array(VOICE.an.fftSize);VOICE.lvl=VOICE.mute?0:level(VOICE.an,VOICE.buf)}
@@ -9844,7 +9890,7 @@ function voiceShow(){const talk=id=>id===ME.id?VOICE.lvl>.035:(VOICE.inc[id]&&VO
 function voiceUI(){document.querySelectorAll('.micBtn').forEach(b=>{b.classList.toggle('on',VOICE.on&&!VOICE.mute);b.classList.toggle('muted',VOICE.on&&VOICE.mute);
  b.innerHTML=ico(VOICE.on&&!VOICE.mute?'mic':'micoff',20)+'<i class="mlv"></i>';b.title=VOICE.on?(VOICE.mute?'Micro silenciado (N para activar)':'Micro activado (N para silenciar, clic para apagar)'):'Activar el chat de voz'})}
 setInterval(()=>{try{voiceTick()}catch(e){}},100);
-setInterval(()=>{if((vpeer||peer)&&!voiceHook.done)voiceHook()},500);
+setInterval(()=>{voiceHook();if(peer&&peer!==vpeer&&!peer.destroyed&&mode==='client'){const p=peer;if(!p._voiceHooked){p._voiceHooked=true;p.on('call',c=>onVoiceCall(c))}}},500);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.micBtn');if(!b)return;e.stopPropagation();try{SND.ctx&&SND.ctx.resume()}catch(x){}voiceToggle()},true);
 voiceUI();
 
@@ -9913,16 +9959,21 @@ function hostListen(pr){pr.on('connection',conn=>{conn.on('data',m=>hostConnData
 function netBusy(ms){try{if(mode==='host')sendOthers({t:'busy',ms});else if(mode==='client')sendToHost({t:'busy',ms});if(typeof rlFlush==='function')rlFlush()}catch(e){}}
 function hostConnData(conn,m){if(!m||typeof m!=='object')return;conn._rx=now();if(m.t==='busy'){conn._busy=now()+(m.ms|0);return}
  if(m.t==='join'){
+  if(conn.provider&&conn.provider._retired){conn.send({t:'error',text:'Ese código de sala ya no sirve: el anfitrión lo ha cambiado. Pídele el nuevo.'});setTimeout(()=>conn.close(),500);return}
   if(S.phase!=='lobby'){conn.send({t:'error',text:'La partida ya ha empezado. Espera a que vuelvan al lobby.'});setTimeout(()=>conn.close(),500);return}
   if(Object.keys(S.players).length>=MAXP){conn.send({t:'error',text:'La sala está llena (máximo 20).'});setTimeout(()=>conn.close(),500);return}
-  const pid=conn.peer;conn._pid=pid;conns[pid]=conn;hostAddPlayer(pid,String(m.name||''),m.look,false);S.players[pid].pp=conn.peer;
+  // la misma cuenta no puede estar dos veces en la sala
+  const acct=m.acct?String(m.acct).toLowerCase():null;
+  if(acct&&Object.values(S.players).some(q=>q.acct===acct&&!q.gone&&!q.bot&&(q.id===ME.id||(conns[q.id]&&conns[q.id].open)))){conn.send({t:'error',text:'Ya estás dentro de esta sala con tu cuenta (en otra pestaña o en otro dispositivo).'});setTimeout(()=>conn.close(),500);return}
+  if(isBanned(acct,m.dev)){conn.send({t:'error',text:'Te han expulsado de esta sala.'});setTimeout(()=>conn.close(),500);return}
+  const pid=conn.peer;conn._pid=pid;conns[pid]=conn;hostAddPlayer(pid,String(m.name||''),m.look,false);S.players[pid].pp=conn.peer;S.players[pid].acct=acct;S.players[pid].dev=m.dev?String(m.dev).slice(0,40):null;
   H.order.push(pid);H.tok[pid]=newTok();sendTo(pid,{t:'tok',pid,tok:H.tok[pid]});succUpdate();pushLobby();
   hostSys(`${S.players[pid].name} se ha unido a la sala.`);return}
  if(m.t==='rejoin'){const pid=String(m.pid||''),p=S.players[pid];
   if(p&&!p.bot&&!p.gone&&H.tok[pid]&&H.tok[pid]===m.tok){
    if(conns[pid]&&conns[pid]!==conn){const old=conns[pid];old._pid=null;try{old.close()}catch(e){}}
    conn._pid=pid;conns[pid]=conn;const was=p.off;p.off=false;p.pp=conn.peer;delete H.grace[pid];if(!H.order.includes(pid))H.order.push(pid);
-   sendTo(pid,syncFor(pid));bcast({t:'off',id:pid,off:false});if(was)hostSys(`${p.name} ha vuelto.`);succUpdate();if(S.phase==='lobby')pushLobby();return}
+   sendTo(pid,syncFor(pid));bcast({t:'off',id:pid,off:false,pp:p.pp});if(was)hostSys(`${p.name} ha vuelto.`);succUpdate();if(S.phase==='lobby')pushLobby();return}
   if(S.phase==='lobby'){m.t='join';return hostConnData(conn,m)}
   conn.send({t:'error',text:'Ya no estás en esta partida. Espera a que vuelvan al lobby y vuelve a entrar.'});setTimeout(()=>conn.close(),500);return}
  const pid=conn._pid;if(pid&&conns[pid]===conn)hostRecv(pid,m);
@@ -10025,7 +10076,7 @@ function posAt(p){const b=p._b;const t=now();if(!b||b.length<2||t-b[b.length-1][
  const a=b[b.length-2],c=b[b.length-1];const dtm=Math.min(150,rt-c[0]),v=Math.max(1,c[0]-a[0]);return[c[1]+(c[1]-a[1])*dtm/v,c[2]+(c[2]-a[2])*dtm/v]}
 function clearBufs(){for(const id in S.players)delete S.players[id]._b}
 // ---- volver a la sala desde el menú (por ejemplo, después de recargar la página) ----
-function rejoinUI(){const s=sessLoad();const b=$('#btnRejoin');if(!b)return;b.classList.toggle('hide',!s);if(s)b.innerHTML=ico('play',18)+` Volver a la sala ${esc(s.code)}`}
+function rejoinUI(){const s=sessLoad();const b=$('#btnRejoin');if(!b)return;b.classList.toggle('hide',!s||!!(typeof tabBusy==='function'&&tabBusy()));if(s)b.innerHTML=ico('play',18)+` Volver a la sala ${esc(s.code)}`}
 setTimeout(()=>{const f=$('#menu .mform');if(!f)return;const b=document.createElement('button');b.id='btnRejoin';b.className='gold hide';f.prepend(b);b.onclick=()=>{const s=sessLoad();if(!s)return;ME.name=s.name||$('#nameIn').value.trim()||'Jugador';$('#nameIn').value=ME.name;joinRoom(s.code,s)};rejoinUI()},50);
 // si el anfitrión cierra la pestaña, avisa para que los demás no esperen
 addEventListener('pagehide',()=>{if(mode==='host'&&!NET.leaving){try{sendOthers({t:'hostleave'});rlFlush()}catch(e){}}if(mode==='host')roomsUnpublish(true)});
@@ -10620,7 +10671,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&isShown('#roomsBox')){show('
 //  ESCONDITE · MODO LINTERNA
 //  Todo está a oscuras. Cada uno lleva una linterna que enciende y apaga con Espacio.
 //  Todos ven lo que alumbran todos: a una persona solo se la ve si alguna linterna la ilumina
-//  (o si está pegada a ti). Hecho con efectos ligeros (sin luces reales) para que vaya bien en Chromebook.
+//  (o si está pegada a ti). Cada linterna es una luz de verdad (como en «No mires atrás»).
 // =========================================================
 ICON.flash='<path d="M8 3h8l-1.5 5h-5z"/><path d="M9.5 8h5v12a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1z"/><path d="M12 12v3"/><path d="M4 4.5 6 6M20 4.5 18 6M12 .8v1.2"/>';
 ICON.tag='<path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5l8 8-9 9z"/><circle cx="8" cy="8" r="1.4"/>';
@@ -10644,54 +10695,142 @@ function litBy(id,x,z){const a=AV[id];if(!a)return false;const dx=x-a.rx,dz=z-a.
  const r=flashDir(id);const fx=Math.sin(r),fz=Math.cos(r);const c=(dx*fx+dz*fz)/d;return c>Math.cos(BEAM.ang+.08)&&los(a.rx,a.rz,x,z)}
 function litAt(x,z){for(const id in (S.flash||{})){const p=S.players[id];if(p&&p.alive&&litBy(id,x,z))return true}return false}
 function darkSee(x,z){const me=meP();const R=AV[ME.id];const mx=R?R.rx:me.x,mz=R?R.rz:me.z;const d=Math.hypot(x-mx,z-mz);return (d<1.5&&los(mx,mz,x,z))||litAt(x,z)}
-// ---- efectos ----
-let FLTEX=null;
-function flTex(){if(FLTEX)return FLTEX;
- const cone=canvasTex('flcone',64,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,244,200,0)');gr.addColorStop(.75,'rgba(255,244,200,.55)');gr.addColorStop(1,'rgba(255,248,220,.9)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
- const pool=canvasTex('flpool',128,128,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(255,246,210,.95)');gr.addColorStop(.45,'rgba(255,236,180,.55)');gr.addColorStop(1,'rgba(255,230,170,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
- return FLTEX={cone,pool}}
-function flMake(id){const T=flTex();const g=new THREE.Group();scene.add(g);
- const add=(mesh)=>{mesh.material.depthWrite=false;mesh.renderOrder=5;g.add(mesh);return mesh};
- const am=(map,o)=>new THREE.MeshBasicMaterial({map,transparent:true,opacity:o,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false,fog:false});
- const coneG=new THREE.ConeGeometry(1,1,20,1,true);coneG.translate(0,-.5,0);coneG.rotateX(-Math.PI/2);// punta en el origen, mirando a +z
- const cone=add(new THREE.Mesh(coneG,am(T.cone,.16)));
- const pool=add(new THREE.Mesh(new THREE.PlaneGeometry(1,1),am(T.pool,.75)));pool.rotation.x=-Math.PI/2;
- const splash=add(new THREE.Mesh(new THREE.PlaneGeometry(1,1),am(T.pool,.6)));
- const bulb=add(new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xfff2c0,fog:false})));
- return FL.v[id]={g,cone,pool,splash,bulb,L:BEAM.len}}
-// avatar más brillante cuando le da la luz (sus materiales son propios de cada avatar)
-function avGlow(a,k){if(!a||!a.g)return;if(!a._mats){a._mats=[];a.g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&!o.material._shared)a._mats.push(o.material)})}
- if(a._glow===k)return;a._glow=k;for(const m of a._mats){if(m._e0==null)m._e0=m.emissive.getHex();if(k>0)m.emissive.copy(m.color).multiplyScalar(k);else m.emissive.setHex(m._e0)}}
-let FL_BASE=null;
+// ---- efectos: luces de verdad, como en «No mires atrás» ----
+// Cada linterna es un foco (SpotLight). Para que el foco dibuje un círculo de luz bonito en el suelo y las paredes,
+// mientras dura el modo linterna los materiales del mapa pasan a calcular la luz por píxel (Phong) y al salir vuelven a ser los de siempre.
+const DARKM=new WeakMap();const FLN=4; // focos para los demás (los más cercanos)
+function darkMat(m){if(!m||m._dark||!m.isMeshLambertMaterial)return m;let d=DARKM.get(m);if(d)return d;
+ d=new THREE.MeshPhongMaterial({shininess:6,specular:0x161412});d.name=m.name;d.color=m.color;d.emissive=m.emissive;d.userData=m.userData;d._dark=true;d._src=m;
+ for(const k of FWD){if(!(k in m))continue;Object.defineProperty(d,k,{get(){return m[k]},set(v){m[k]=v},configurable:true})}
+ DARKM.set(m,d);return d}
+function darkify(root,on){if(!root)return;root.traverse(o=>{if(!o.isMesh||!o.material||o._flx)return;const m=o.material;
+ if(on){if(Array.isArray(m)){let ch=false;const a=m.map(x=>{const y=darkMat(x);if(y!==x)ch=true;return y});if(ch){o._lamb=m;o.material=a}}else{const y=darkMat(m);if(y!==m){o._lamb=m;o.material=y}}}
+ else if(o._lamb){o.material=o._lamb;delete o._lamb}})}
+function mkSpot(shadow){const L=new THREE.SpotLight(0xffe2b0,0,14,.5,.55,1.5);L.castShadow=!!shadow;if(shadow){L.shadow.mapSize.set(512,512);L.shadow.camera.near=.3;L.shadow.camera.far=16;L.shadow.bias=-.002}
+ scene.add(L);scene.add(L.target);return L}
+function flInit(){if(FL.own)return;
+ FL.own=mkSpot(QUALITY.hi&&!matchMedia('(pointer:coarse)').matches);
+ FL.aura=new THREE.PointLight(0x8a96c0,0,3.6,2);scene.add(FL.aura); // un poco de luz alrededor para no perderte
+ FL.pool=[];for(let i=0;i<FLN;i++)FL.pool.push(mkSpot(false));
+ const coneG=new THREE.ConeGeometry(1,1,24,1,true);coneG.translate(0,-.5,0);coneG.rotateX(-Math.PI/2);
+ const cone=canvasTex('flcone',64,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,240,200,0)');gr.addColorStop(.8,'rgba(255,240,200,.5)');gr.addColorStop(1,'rgba(255,248,225,.85)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+ FL.coneG=coneG;FL.coneM=new THREE.MeshBasicMaterial({map:cone,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false,fog:false});
+ FL.bulbG=new THREE.SphereGeometry(.07,10,8);FL.bulbM=new THREE.MeshBasicMaterial({color:0xfff2c8,fog:false})}
+function flMake(id){const g=new THREE.Group();g._flx=1;scene.add(g);
+ const cone=new THREE.Mesh(FL.coneG,FL.coneM);cone._flx=1;cone.renderOrder=5;g.add(cone);
+ const bulb=new THREE.Mesh(FL.bulbG,FL.bulbM);bulb._flx=1;g.add(bulb);
+ return FL.v[id]={g,cone,bulb,L:BEAM.len}}
+function flOff(){for(const id in FL.v){scene.remove(FL.v[id].g);delete FL.v[id]}if(FL.own){FL.own.intensity=0;FL.aura.intensity=0;for(const L of FL.pool)L.intensity=0}}
+// apunta un foco desde (x,y,z) en la dirección r (y con la inclinación de la cámara en primera persona)
+function aimSpot(L,x,y,z,r,len,pitch,k){L.position.set(x,y,z);const c=Math.cos(pitch||0);L.target.position.set(x+Math.sin(r)*c*6,y+Math.sin(pitch||0)*6-(pitch==null?.9:0),z+Math.cos(r)*c*6);L.target.updateMatrixWorld();
+ L.distance=len+2.2;L.intensity=k}
 function flashTick(){if(!scene)return;const on=darkOn();
- // ambiente: a oscuras
  if(on!==FL.on){FL.on=on;document.body.classList.toggle('darkmode',on);
   if(CEIL)for(const c of CEIL.children)if(c.geometry&&c.geometry.parameters&&c.geometry.parameters.height===.05)c.visible=!on;
-  if(!on){for(const id in FL.v){scene.remove(FL.v[id].g);delete FL.v[id]}for(const id in AV)avGlow(AV[id],0);if(sunLight)sunLight.intensity=QUALITY.hi?.55:.6}}
+  if(on){flInit();darkify(scene,true);FL.dk=now()}else{darkify(scene,false);flOff();if(sunLight)sunLight.intensity=QUALITY.hi?.55:.6}}
  if(!on)return;
- hemiLight.intensity*=.17;if(sunLight)sunLight.intensity=.05;for(const l of ROOMLIGHTS)l.L.intensity=0;
+ const t=now();if(t-FL.dk>700){FL.dk=t;darkify(scene,true)} // jugadores y objetos nuevos
+ hemiLight.intensity*=.08;if(sunLight)sunLight.intensity=.04;for(const l of ROOMLIGHTS)l.L.intensity=0;
  scene.background.setHex(0x000000);scene.fog.color.setHex(0x000000);
- const t=now();
+ const me=meP(),R=AV[ME.id];const mx=R?R.rx:me?me.x:0,mz=R?R.rz:me?me.z:0;
+ FL.aura.position.set(mx,1.6,mz);FL.aura.intensity=me&&me.alive?.45:.8;
+ const fl=.94+Math.sin(t/70)*.03+(Math.random()<.01?-.25:0);
+ // quién tiene la linterna encendida (los demás, del más cercano al más lejano)
+ const others=[];let mine=false;
  for(const id in S.players){const p=S.players[id],a=AV[id];const lit=!!(S.flash&&S.flash[id])&&p.alive&&a;
   let v=FL.v[id];if(!lit){if(v)v.g.visible=false;continue}if(!v)v=flMake(id);
   const r=flashDir(id),fx=Math.sin(r),fz=Math.cos(r);const pov=id===ME.id&&VIEW==='pov';
   const ox=a.rx+fx*.35,oz=a.rz+fz*.35;
-  // hasta dónde llega el haz (se corta en la primera pared)
   let L=BEAM.len;for(let s=.4;s<=BEAM.len;s+=.3){if(!walk(ox+fx*s,oz+fz*s)){L=s;break}}v.L=L;
-  const vis=a.vis!==false||pov||canSeeRaw(a.rx,a.rz);
-  v.g.visible=true;v.g.position.set(0,0,0);
-  const R=Math.tan(BEAM.ang)*L;
-  v.cone.visible=!pov&&vis;v.cone.position.set(ox,1.15,oz);v.cone.rotation.set(0,r,0);v.cone.scale.set(R,R*.75,L);
-  // mancha en el suelo y en la pared donde acaba
-  const pk=Math.min(L,4.5);v.pool.position.set(ox+fx*pk*.75,.03,oz+fz*pk*.75);v.pool.rotation.z=-r;v.pool.scale.set(1.2+pk*.5,1.6+pk*.9,1);v.pool.rotation.x=-Math.PI/2;
-  v.splash.visible=L<BEAM.len-.2;if(v.splash.visible){v.splash.position.set(ox+fx*(L-.12),1.1,oz+fz*(L-.12));v.splash.rotation.set(0,r,0);const sz=.8+R*1.1;v.splash.scale.set(sz,sz*.8,1)}
+  const vis=a.vis!==false||pov||canSeeRaw(a.rx,a.rz);const rad=Math.tan(BEAM.ang)*L;
+  v.g.visible=true;v.cone.visible=!pov&&vis;v.cone.position.set(ox,1.15,oz);v.cone.rotation.set(0,r,0);v.cone.scale.set(rad,rad*.75,L);
   v.bulb.visible=!pov&&vis;v.bulb.position.set(ox,1.15,oz);
-  const fl=.92+Math.sin(t/60+id.length)*.04;v.pool.material.opacity=(pov?.95:.72)*fl;v.cone.material.opacity=.15*fl}
- // brillo de los que están iluminados
- for(const id in AV){if(id===ME.id)continue;const a=AV[id],p=S.players[id];if(!p||!p.alive){avGlow(a,0);continue}avGlow(a,litAt(a.rx,a.rz)?.32:0)}
+  if(id===ME.id){mine=true;if(pov)aimSpot(FL.own,camera.position.x,camera.position.y-.15,camera.position.z,yaw,L,pitch,5.5*fl);else aimSpot(FL.own,ox,1.3,oz,r,L,null,5.5*fl)}
+  else others.push({id,ox,oz,r,L,d:Math.hypot(a.rx-mx,a.rz-mz)})}
+ if(!mine)FL.own.intensity=0;
+ others.sort((a,b)=>a.d-b.d);
+ for(let i=0;i<FLN;i++){const L=FL.pool[i],o=others[i];if(!o||o.d>BEAM.len+12){L.intensity=0;continue}aimSpot(L,o.ox,1.3,o.oz,o.r,o.L,null,5.5)}
 }
 // el "ver" normal (sin oscuridad), para decidir si se dibuja el haz de otro
 function canSeeRaw(x,z){const me=meP();if(!me)return true;return Math.hypot(x-me.x,z-me.z)<14&&los(me.x,me.z,x,z)}
+
+// =========================================================
+//  UNA SOLA VEZ: no puedes estar dos veces en una sala (otra pestaña con la misma sesión o la misma cuenta)
+// =========================================================
+const TAB={id:Math.random().toString(36).slice(2),bc:null,others:{}};
+try{TAB.bc=new BroadcastChannel('lun_tabs')}catch(e){}
+function tabState(){return(S.phase!=='menu'&&(mode==='host'||mode==='client'))?{code:S.code}:null}
+if(TAB.bc){TAB.bc.onmessage=e=>{const m=e.data||{};if(m.from===TAB.id)return;
+  if(m.t==='ask'){const st=tabState();if(st)TAB.bc.postMessage({t:'busy',from:TAB.id,code:st.code})}
+  if(m.t==='busy'){TAB.others[m.from]={code:m.code,t:Date.now()};if(typeof rejoinUI==='function')rejoinUI()}
+  if(m.t==='free'){delete TAB.others[m.from];if(typeof rejoinUI==='function')rejoinUI()}};
+ setInterval(()=>{const st=tabState();if(st)TAB.bc.postMessage({t:'busy',from:TAB.id,code:st.code})},2000);
+ TAB.bc.postMessage({t:'ask',from:TAB.id});
+ addEventListener('pagehide',()=>{try{TAB.bc.postMessage({t:'free',from:TAB.id})}catch(e){}})}
+function tabBusy(){const t=Date.now();for(const k in TAB.others)if(t-TAB.others[k].t>5000)delete TAB.others[k];const k=Object.keys(TAB.others)[0];return k?TAB.others[k]:null}
+function tabBlock(){const b=tabBusy();if(!b)return false;menuErr(`Ya estás dentro de la sala ${b.code||''} en otra pestaña. Ciérrala (o sal de la sala allí) para entrar desde aquí.`);try{loadBox(false)}catch(e){}return true}
+// ---- entrar más rápido: en el menú se prepara todo con calma ----
+// 1) una conexión con el servidor de PeerJS lista para cuando pulses «Unirse»
+// 2) el mundo 3D construido de antemano (no se dibuja hasta que entras)
+let PREPEER=null;
+function takePrePeer(){const p=PREPEER;PREPEER=null;if(p&&p.open&&!p.destroyed&&!p.disconnected)return p;if(p)try{p.destroy()}catch(e){}return null}
+function dropPrePeer(){if(PREPEER){try{PREPEER.destroy()}catch(e){}PREPEER=null}}
+function menuWarm(){if(S.phase!=='menu'||mode)return;
+ if(!PREPEER&&typeof Peer!=='undefined'&&!(typeof tabBusy==='function'&&tabBusy()))iceCfg().then(()=>{if(PREPEER||mode||S.phase!=='menu')return;try{PREPEER=new Peer(peerOpts());PREPEER.on('error',()=>{});PREPEER.on('disconnected',()=>{const p=PREPEER;PREPEER=null;try{p.destroy()}catch(e){}})}catch(e){PREPEER=null}});
+ if(!renderer){const go=()=>{if(!renderer&&S.phase==='menu'&&!mode)try{init3D()}catch(e){console.warn(e)}};(window.requestIdleCallback||setTimeout)(go,{timeout:2500})}}
+setTimeout(menuWarm,1500);setInterval(()=>{if(S.phase==='menu'&&!mode&&(!PREPEER||PREPEER.destroyed))menuWarm()},20000);
+
+// =========================================================
+//  EXPULSAR: el anfitrión echa a alguien; los demás pueden votar para echarlo (como en el Among Us de verdad)
+//  Si la sala es privada, al expulsar a alguien el código cambia al momento para que no pueda volver a entrar.
+// =========================================================
+const DEVID=(()=>{let d=store.get('devId',null);if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('devId',d)}return d})();
+function isBanned(acct,dev){const B=H&&H.banned;if(!B)return false;return!!((acct&&B['a:'+acct])||(dev&&B['d:'+dev]))}
+function kvNeed(target){// votos necesarios: la mitad de los demás jugadores de verdad (sin contar al votado), mínimo 2
+ const n=Object.values(S.players).filter(p=>!p.bot&&!p.gone&&!p.off&&p.id!==target).length;return Math.max(2,Math.min(n,Math.ceil(n/2)))}
+function kvPublic(){const o={};if(H&&H.kv)for(const k in H.kv)if(H.kv[k].length)o[k]=[H.kv[k].length,kvNeed(k),H.kv[k]];return o}
+function hostKick(id,how){if(!amHost()||id===ME.id)return;const p=S.players[id];if(!p)return;
+ if(p.bot){hostDrop(id,' ha sido expulsado.');return}
+ H.banned=H.banned||{};if(p.acct)H.banned['a:'+p.acct]=1;if(p.dev)H.banned['d:'+p.dev]=1;
+ delete H.tok[id];H.leaving=H.leaving||{};H.leaving[id]=1;
+ const c=conns[id];if(c){try{c.send({t:'error',text:how==='vote'?'Los demás jugadores han votado para expulsarte de la sala.':'El anfitrión te ha expulsado de la sala.'})}catch(e){}if(c._relay)rlFlush();setTimeout(()=>{try{c.close()}catch(e){}},600)}
+ delete conns[id];hostDrop(id,how==='vote'?' ha sido expulsado por votación.':' ha sido expulsado.');succUpdate();
+ if(!S.settings.pub)recodeRoom()}
+function hostKickVote(voter,target){if(S.phase!=='lobby'||!S.players[target]||target===S.hostId||target===voter||S.players[target].bot)return;
+ H.kv=H.kv||{};const L=H.kv[target]||(H.kv[target]=[]);const i=L.indexOf(voter);if(i>=0)L.splice(i,1);else{L.push(voter);hostSys(`${S.players[voter].name} ha votado para expulsar a ${S.players[target].name} (${L.length}/${kvNeed(target)}).`)}
+ if(L.length>=kvNeed(target)){delete H.kv[target];hostKick(target,'vote');return}pushLobby()}
+// ---- código nuevo para la sala ----
+function recodeRoom(tries=0){if(mode!=='host')return;const code=genCode();let done=false;
+ const apply=()=>{if(done||mode!=='host')return;done=true;const old=S.code;S.code=code;NET.oldCodes=(NET.oldCodes||[]).concat(old);
+  sessSave(code,ME.id,H.tok[ME.id]);pushLobby();hostSys(`La sala tiene un código nuevo: ${code}. El anterior ya no sirve.`);
+  if(typeof rlFlush==='function')rlFlush();setTimeout(()=>{if(mode==='host'&&RL.want)rlSwitch(code)},1500)};
+ if(typeof Peer==='undefined'){apply();return}
+ // la sala sigue funcionando por el código viejo para quien ya está dentro; los nuevos solo pueden entrar con el nuevo
+ let np;try{np=new Peer(PREFIX+code,peerOpts())}catch(e){apply();return}
+ const t=setTimeout(apply,6000);
+ np.on('open',()=>{clearTimeout(t);NET.extraPeers=(NET.extraPeers||[]).concat(np);if(peer)peer._retired=true;apply()});
+ np.on('error',e=>{if(e.type==='unavailable-id'&&!done){clearTimeout(t);done=true;try{np.destroy()}catch(x){}if(tries<4)recodeRoom(tries+1);else{done=false;apply()}}});
+ hostListen(np)}
+// los jugadores que ya están dentro se enteran del código nuevo
+function codeChanged(code){const s=store.get('sess',null);if(s){s.code=code;store.set('sess',s)}
+ toast('La sala tiene un código nuevo: '+code,3500,'lock');
+ if(NET.viaRelay||(hostConn&&hostConn._relay))setTimeout(()=>{if(mode==='client')rlSwitch(code)},1500)}
+// cambia de canal en la red de reserva sin cortar las conexiones
+function rlSwitch(code){if(!RL.ws||RL.ws.readyState!==1){RL.code=code;RL.topic='realtime:lun-'+code;return}
+ try{RL.ws.send(JSON.stringify({topic:RL.topic,event:'phx_leave',payload:{},ref:rlRef(),join_ref:RL.jref}))}catch(e){}
+ RL.code=code;RL.topic='realtime:lun-'+code;RL.ready=false;RL.jref=rlRef();
+ RL.ws.send(JSON.stringify({topic:RL.topic,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{enabled:false},private:false}},ref:RL.jref,join_ref:RL.jref}))}
+// ---- botones en la lista de jugadores del lobby ----
+const KSURE={};
+function kickBtnHtml(p){if(mode==='test'&&!p.bot)return'';if(p.id===ME.id||p.id===S.hostId)return'';
+ if(amHost()){const sure=KSURE[p.id]&&now()<KSURE[p.id];return`<button class="kick${sure?' sure':''}" data-kick="${p.id}" title="Expulsar a ${esc(p.name)}">${ico('exit',14)}${sure?'<em>¿Seguro?</em>':''}</button>`}
+ if(p.bot)return'';const v=(S.kv||{})[p.id];const mine=v&&v[2]&&v[2].includes(ME.id);
+ return`<button class="kick vote${mine?' on':''}" data-kv="${p.id}" title="${mine?'Quitar tu voto':'Votar para expulsar a '+esc(p.name)}">${ico('exit',14)}${v?`<em>${v[0]}/${v[1]}</em>`:''}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#lPlayers [data-kick],#lPlayers [data-kv]');if(!b)return;e.stopPropagation();
+ if(b.dataset.kick){const id=b.dataset.kick,p=S.players[id];if(!p)return;
+  if(KSURE[id]&&now()<KSURE[id]){delete KSURE[id];hostKick(id,'host');return}
+  KSURE[id]=now()+4000;renderLobbyHud();setTimeout(()=>{if(KSURE[id]&&now()>=KSURE[id]){delete KSURE[id];renderLobbyHud()}},4100);return}
+ if(b.dataset.kv)sendToHost({t:'kickvote',id:b.dataset.kv})},true);
 
 // =========================================================
 //  MENÚ, TECLADO Y ARRANQUE
@@ -10764,7 +10903,7 @@ if('ontouchstart' in window||navigator.maxTouchPoints>0){document.body.classList
 setInterval(()=>{if(document.body.dataset.ph!==S.phase)setPhaseClass()},200);
 
 // para pruebas automáticas
-window.__L={EGG,RConn,RL,NET,get hostConn(){return hostConn},get conns(){return conns},addCoins:n=>addCoins(n),STATIONS_ALL:()=>[...STATIONS,...FIXES],get AV(){return AV},get cam(){return camera},applyView:v=>applyView(v),hostSab:(a,b)=>hostSab(a,b),ROLES,RC:(a,b)=>RC(a,b),SPEC,endGame:(w,r)=>endGame(w,r),applyEv:m=>applyEv(m),hostSetBots:n=>hostSetBots(n),get CUR_MAP(){return CUR_MAP},vt:()=>{try{voiceTick();return "ok"}catch(e){return String(e)}},vg:id=>voiceGain(id),get SNDctx(){return SND.ctx&&SND.ctx.state},get VOICE(){return VOICE},finishStation:s=>finishStation(s),castVote:id=>castVote(id),get TUT(){return TUT},get MT(){return MT},openWardrobe:()=>openWardrobe(),statAdd:(k,n)=>statAdd(k,n),thumb:(k,i,c)=>thumb(k,i,c),get yawv(){return +yaw.toFixed(3)},get PERF(){return typeof PERF!=="undefined"?PERF:null},get renderer(){return renderer},get scene(){return scene},get camera(){return camera},VENTS,PINGS,DOORBLOCK,CAMV,openAch,statAdd,get PRIVX(){return PRIV},chatTest:(f,t)=>lobbyChatAdd({from:f,text:t}),sysTest:t=>hostSys(t),DOORS,OBST,FX,CINE,CN,hostKill:(a,b)=>hostKill(a,b),setYaw:(y,p)=>{yaw=y;pitch=p},WALLITEMS,walk,thumb,makeAvatar,openTask,closeTask,S,get PRIV(){return PRIV},get H(){return H},get INTER(){return INTER},ME,hostStart,doAct,startMeeting,STMAP,FIXES,canStand,findPath,OBSTR,STATIONS,VENTS,openLaptop,openWardrobe,CH,PUZ};
+window.__L={VOICE,voiceToggle:()=>voiceToggle(),hostKick:(i,h)=>hostKick(i,h),get H(){return H},setACC:v=>{ACC=v},get PREPEER(){return PREPEER},get renderer(){return renderer},EGG,RConn,RL,NET,get hostConn(){return hostConn},get conns(){return conns},addCoins:n=>addCoins(n),STATIONS_ALL:()=>[...STATIONS,...FIXES],get AV(){return AV},get cam(){return camera},applyView:v=>applyView(v),hostSab:(a,b)=>hostSab(a,b),ROLES,RC:(a,b)=>RC(a,b),SPEC,endGame:(w,r)=>endGame(w,r),applyEv:m=>applyEv(m),hostSetBots:n=>hostSetBots(n),get CUR_MAP(){return CUR_MAP},vt:()=>{try{voiceTick();return "ok"}catch(e){return String(e)}},vg:id=>voiceGain(id),get SNDctx(){return SND.ctx&&SND.ctx.state},get VOICE(){return VOICE},finishStation:s=>finishStation(s),castVote:id=>castVote(id),get TUT(){return TUT},get MT(){return MT},openWardrobe:()=>openWardrobe(),statAdd:(k,n)=>statAdd(k,n),thumb:(k,i,c)=>thumb(k,i,c),get yawv(){return +yaw.toFixed(3)},get PERF(){return typeof PERF!=="undefined"?PERF:null},get renderer(){return renderer},get scene(){return scene},get camera(){return camera},VENTS,PINGS,DOORBLOCK,CAMV,openAch,statAdd,get PRIVX(){return PRIV},chatTest:(f,t)=>lobbyChatAdd({from:f,text:t}),sysTest:t=>hostSys(t),DOORS,OBST,FX,CINE,CN,hostKill:(a,b)=>hostKill(a,b),setYaw:(y,p)=>{yaw=y;pitch=p},WALLITEMS,walk,thumb,makeAvatar,openTask,closeTask,S,get PRIV(){return PRIV},get H(){return H},get INTER(){return INTER},ME,hostStart,doAct,startMeeting,STMAP,FIXES,canStand,findPath,OBSTR,STATIONS,VENTS,openLaptop,openWardrobe,CH,PUZ};
 requestAnimationFrame(loop);
 
 }
