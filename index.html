@@ -31,7 +31,7 @@ SOFTWARE.
 
 <html lang="es">
 <head>
-<script>window.LUN_BUILD='20261222211149';</script>
+<script>window.LUN_BUILD='20261226125227';window.LUN_VER='18e';</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='30%25' cy='20%25' r='90%25'%3E%3Cstop offset='0' stop-color='%233550c8'/%3E%3Cstop offset='.5' stop-color='%2316205e'/%3E%3Cstop offset='1' stop-color='%23080e2c'/%3E%3C/radialGradient%3E%3ClinearGradient id='moon' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4c2'/%3E%3Cstop offset='.5' stop-color='%23ffd25e'/%3E%3Cstop offset='1' stop-color='%23f29b26'/%3E%3C/linearGradient%3E%3CradialGradient id='shell' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.7' stop-color='%23dfe6f5'/%3E%3Cstop offset='1' stop-color='%23a9b5d3'/%3E%3C/radialGradient%3E%3ClinearGradient id='visor' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d2a6e'/%3E%3Cstop offset='.6' stop-color='%230b1238'/%3E%3Cstop offset='1' stop-color='%2305081c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='92' cy='104' r='5'/%3E%3Ccircle cx='420' cy='86' r='4' opacity='.85'/%3E%3Ccircle cx='440' cy='330' r='3.5' opacity='.7'/%3E%3Ccircle cx='62' cy='356' r='3' opacity='.6'/%3E%3Ccircle cx='170' cy='58' r='3' opacity='.7'/%3E%3Ccircle cx='466' cy='210' r='2.5' opacity='.6'/%3E%3Cpath d='M396 132l7 16 16 7-16 7-7 16-7-16-16-7 16-7z'/%3E%3C/g%3E%3C%21-- luna creciente --%3E%3Cpath d='M226 70a186 186 0 1 0 176 262a150 150 0 1 1-176-262z' fill='url(%23moon)'/%3E%3Ccircle cx='128' cy='214' r='18' fill='%23e09a33' opacity='.5'/%3E%3Ccircle cx='112' cy='312' r='12' fill='%23e09a33' opacity='.45'/%3E%3Ccircle cx='182' cy='384' r='14' fill='%23e09a33' opacity='.4'/%3E%3C%21-- casco de astronauta redondo dentro de la luna --%3E%3Cg transform='translate(300 262) rotate(14)'%3E%3Cellipse cx='6' cy='10' rx='104' ry='100' fill='%23050a24' opacity='.35'/%3E%3Ccircle cx='0' cy='0' r='98' fill='url(%23shell)' stroke='%230b1538' stroke-width='8'/%3E%3Crect x='-70' y='-46' width='140' height='96' rx='48' fill='url(%23visor)' stroke='%230b1538' stroke-width='7'/%3E%3Cellipse cx='-26' cy='0' rx='11' ry='15' fill='%2345e0ff'/%3E%3Cellipse cx='26' cy='0' rx='11' ry='15' fill='%2345e0ff'/%3E%3Cpath d='M-48 -26q18-14 44-10' stroke='%239fefff' stroke-width='9' stroke-linecap='round' fill='none' opacity='.75'/%3E%3Crect x='-7' y='-128' width='14' height='34' rx='6' fill='%23ffd25e'/%3E%3Ccircle cx='0' cy='-132' r='13' fill='%23ff5d6c' stroke='%230b1538' stroke-width='5'/%3E%3Ccircle cx='-98' cy='6' r='14' fill='%23c7d1ea' stroke='%230b1538' stroke-width='6'/%3E%3Ccircle cx='98' cy='6' r='14' fill='%23c7d1ea' stroke='%230b1538' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E ">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -344,6 +344,7 @@ body.invent::before{content:'';position:fixed;inset:0;z-index:29;pointer-events:
 #maintBox .ghostb{margin-top:14px;font-size:13px;padding:7px 14px}
 #betaTag{display:inline-block;vertical-align:super;margin-left:6px;padding:2px 7px;border-radius:7px;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:1.5px;color:#04202a;background:#45e0ff;-webkit-text-fill-color:#04202a;filter:none;box-shadow:0 0 12px rgba(69,224,255,.5);transform:translateY(-4px)}
 #devChip{position:absolute;top:16px;right:16px;z-index:3;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(255,210,94,.16);border:1px solid rgba(255,210,94,.5);color:#ffd25e;display:flex;gap:5px;align-items:center}
+.slowWait{opacity:.6}
 #maintAdm{margin:0 0 10px;padding:6px 10px;border-radius:10px;background:rgba(255,107,122,.16);color:#ffd0d6;font-size:12.5px;font-weight:700}
 </style>
 <div id="game"></div>
@@ -5705,7 +5706,8 @@ const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:
 
 // ---------- estado ----------
 const SET_KEYS=['imp','killCd','killDist','speed','impSpeed','vision','impVision','tasks','disc','vote','emerg','emergCd','confirm','anon','bots','testRole','roles'];
-const DEFSET={chatMode:0,dark:false,names:true,visTasks:true,ventTime:8,sabCd:30,voice:1,map:0,gm:0,gmTime:240,gmFinal:60,taskSec:4,ventUses:3,imp:1,killCd:25,killDist:1,speed:1,impSpeed:1,vision:1,impVision:1.4,tasks:4,longTasks:2,disc:15,vote:45,emerg:1,emergCd:15,confirm:true,anon:false,bots:7,testRole:'random',roles:Object.fromEntries([...CREW_SP,...IMP_SP,'bufon'].map(r=>[r,true]))};
+const SLOWS=[0,3,5,10,20];
+const DEFSET={chatMode:0,chatSlow:0,dark:false,names:true,visTasks:true,ventTime:8,sabCd:30,voice:1,map:0,gm:0,gmTime:240,gmFinal:60,taskSec:4,ventUses:3,imp:1,killCd:25,killDist:1,speed:1,impSpeed:1,vision:1,impVision:1.4,tasks:4,longTasks:2,disc:15,vote:45,emerg:1,emergCd:15,confirm:true,anon:false,bots:7,testRole:'random',roles:Object.fromEntries([...CREW_SP,...IMP_SP,'bufon'].map(r=>[r,true]))};
 const ME={id:null,name:'',look:{color:0,hat:0,outfit:0,visor:0,pet:0}};
 let mode=null; // 'host' | 'client' | 'test'
 const S={doorsClosed:{},doorCd:{},sabReadyAt:0,gm:0,gmEnd:0,reveal:[],infected:{},camUsers:{},phase:'menu',players:{},bodies:{},settings:JSON.parse(JSON.stringify(DEFSET)),hostId:null,code:'',taskDone:0,taskTotal:0,sab:null,shape:{},scan:{},countdown:0};
@@ -6025,9 +6027,9 @@ const NOTE={full:['users','Sala llena','#ffb547'],started:['play','La partida ya
 function fatal(t,k){const n=NOTE[k]||NOTE.err;const inMenu=S.phase==='menu';
  $('#errBox .glass').innerHTML=`<div class="nIco" style="--c:${n[2]}">${ico(n[0]==='wifi'?'antenna':n[0],30)}</div><h3>${n[1]}</h3><p id="errTxt">${esc(t)}</p>
   <div class="nBtns">${k==='ver'?`<button id="nReload" class="gold">${ico('refresh',16)} Recargar</button>`:''}${(k==='started'||k==='out'||k==='nores'||k==='full')&&LASTJOIN?`<button id="nRetry">${ico('refresh',16)} Reintentar</button>`:''}<button id="nOk" class="gold">${inMenu?'Vale':'Volver al menú'}</button></div>`;
- $('#nOk').onclick=()=>{if(inMenu&&S.phase==='menu'){hide('#errBox');menuErr('')}else location.reload()};
+ $('#nOk').onclick=()=>{if(inMenu&&S.phase==='menu'){show('#errBox',false);menuErr('')}else location.reload()};
  const rl=$('#nReload');if(rl)rl.onclick=()=>location.reload();
- const r=$('#nRetry');if(r)r.onclick=()=>{hide('#errBox');menuErr('');if(S.phase!=='menu'){location.reload();return}joinRoom(LASTJOIN)};
+ const r=$('#nRetry');if(r)r.onclick=()=>{show('#errBox',false);menuErr('');if(S.phase!=='menu'){location.reload();return}joinRoom(LASTJOIN)};
  show('#errBox');try{SFX.error&&SFX.error()}catch(e){}}
 let LASTJOIN=null;
 function menuErr(t){$('#menuErr').textContent=t}
@@ -6112,6 +6114,8 @@ function hostDrop(id,why){
  if(S.phase==='lobby'){delete S.players[id];delete H.p[id];pushLobby();hostSys(nm+(why||' ha abandonado la sala.'));if(Object.keys(S.players).length<3)hostCancelCount();return}
  const vol=H.leaving&&H.leaving[id];if(p.alive)die(id,false);p.gone=true;bcast({t:'gone',id});hostSys(nm+(why||(vol?' ha abandonado la partida.':' se ha desconectado.')));
  if(H.meeting)delete H.meeting.votes[id];
+ // sus tareas ya no las puede hacer nadie: se quitan del total para que la tripulación pueda seguir ganando por tareas
+ const ht=H.p[id];if(ht&&!ht.fake&&ht.tasks){let rem=0;for(const tk of ht.tasks)if(!tk.done)rem+=tk.steps.length-tk.step;ht.fake=true;if(rem){S.taskTotal=Math.max(0,S.taskTotal-rem);bcast({t:'tasks',done:S.taskDone,total:S.taskTotal})}}
  checkWin();
 }
 function hostRecv(pid,m){
@@ -6261,9 +6265,10 @@ function startMeeting(callerId,body){
  if(S.sab&&SABS[S.sab.kind].ms)endSab();
  if(checkWin())return;
  const st=S.settings;const alive=Object.values(S.players).filter(p=>p.alive);
+ const near={};if(body)for(const p of alive)if(p.id!==callerId&&dist(p,body)<9)near[p.id]=1;
  const seats={};alive.forEach((p,i)=>{const a=i/alive.length*Math.PI*2;seats[p.id]=[+(TABLE.x+Math.cos(a)*seatR(alive.length)).toFixed(2),+(TABLE.z+Math.sin(a)*seatR(alive.length)).toFixed(2)];p.x=seats[p.id][0];p.z=seats[p.id][1]});
  const silenced=Object.keys(H.p).filter(id=>H.p[id].silenced&&S.players[id].alive);
- const t=now();H.meeting={votes:{},voteStart:t+st.disc*1000,end:t+(st.disc+st.vote)*1000,silenced};
+ const t=now();H.meeting={votes:{},voteStart:t+st.disc*1000,end:t+(st.disc+st.vote)*1000,silenced,near,sus:{}};
  const bp=body?S.players[body.pid]:null;
  for(const id in H.p){const h=H.p[id];h.mt={chatAt:t+rnd(1500,st.disc*1000+4000),voteAt:t+st.disc*1000+rnd(1500,Math.min(st.vote*1000-1000,12000)),chatted:false}}
  // pista: cuánto hace que murió (redondeado a 5 s, para que sea una pista y no un dato exacto)
@@ -6315,7 +6320,9 @@ function hostChat(pid,text){
  // el anfitrión puede limitar el chat: solo emojis, o nada
  const cm=S.settings.chatMode|0;if(cm===2){sendTo(pid,{t:'msg',text:'El anfitrión ha desactivado el chat de texto.',i:'chat'});return}
  if(cm===1&&/[\p{L}\p{N}]/u.test(text)){sendTo(pid,{t:'msg',text:'En esta sala solo se pueden mandar emojis.',i:'chat'});return}
- if(S.phase==='meeting'){if(H.meeting&&H.meeting.silenced.includes(pid)){sendTo(pid,{t:'msg',text:'Estás silenciado en esta reunión.',i:'mute'});return}bcast({t:'chat',from:pid,text,ghost:!p.alive})}
+ // modo lento: cada jugador espera unos segundos entre mensaje y mensaje (el anfitrión no)
+ const slow=SLOWS[S.settings.chatSlow|0]||0;if(slow&&pid!==ME.id){H.lastMsg=H.lastMsg||{};const w=(H.lastMsg[pid]||0)+slow*1000-now();if(w>300){sendTo(pid,{t:'msg',text:`Modo lento: podrás escribir otra vez en ${Math.ceil(w/1000)} s.`,i:'chat'});return}H.lastMsg[pid]=now()}
+ if(S.phase==='meeting'){if(H.meeting&&H.meeting.silenced.includes(pid)){sendTo(pid,{t:'msg',text:'Estás silenciado en esta reunión.',i:'mute'});return}susFromChat(pid,text);bcast({t:'chat',from:pid,text,ghost:!p.alive})}
  else if(S.phase==='lobby'||S.phase==='end')bcast({t:'chat',from:pid,text});
 }
 function hostSab(pid,kind){
@@ -6431,9 +6438,26 @@ function botWitness(killerId,victim){
  for(const id in S.players){const b=S.players[id];if(!b.bot||!b.alive||id===killerId||id===victim.id)continue;const h=H.p[id];if(ROLES[h.role].team==='imp')continue;
   if(dist(b,k)<8&&los(b.x,b.z,k.x,k.z))h.suspect=killerId}
 }
+// sospechas de los bots en una reunión: nombres que se acusan en el chat, votos ya echados y quién estaba cerca del cadáver
+function susFromChat(pid,text){const m=H.meeting;if(!m)return;m.sus=m.sus||{};const lt=String(text).toLowerCase();const pro=/\b(no|fio|fío|con|inocente|safe|limpio)\b/.test(lt);
+ for(const q of Object.values(S.players))if(q.alive&&q.id!==pid&&q.name&&q.name.length>=3&&lt.includes(q.name.toLowerCase()))m.sus[q.id]=(m.sus[q.id]||0)+(pro?-.5:1.5)}
+function botPickVote(id,h){const m=H.meeting,others=Object.values(S.players).filter(q=>q.alive&&q.id!==id);if(!others.length)return 'skip';
+ const imp=ROLES[h.role].team==='imp',sc={};
+ for(const q of others){let s=(m.sus&&m.sus[q.id])||0;if(m.near&&m.near[q.id])s+=1;for(const v in m.votes)if(m.votes[v]===q.id)s+=.7;
+  if(imp&&ROLES[H.p[q.id].role].team==='imp')s=-99;s+=Math.random()*1.2;sc[q.id]=s}
+ const best=others.map(q=>q.id).sort((a,b)=>sc[b]-sc[a])[0];const skips=Object.values(m.votes).filter(v=>v==='skip').length;
+ if(sc[best]>=2.2)return best;
+ if(imp)return Math.random()<.75&&sc[best]>-50?best:'skip';
+ // sin pistas claras: a veces se arriesgan, a veces siguen a los que saltan
+ return Math.random()<(skips>=2?.3:.5)?best:'skip'}
 const BOT_LINES=['¿Dónde estabais todos?','Yo estaba haciendo tareas.','No he visto nada…','¿Quién ha llamado?','Saltad si no hay pruebas.','Yo voy con {x}.','{x} está muy callado…','Me fío de {x}.','No he sido yo, de verdad.','Estaba en {r}.'];
+// los bots no se meten unos dentro de otros: si están muy juntos, se apartan un poco
+function botSeparate(){if(S.phase!=='play'&&S.phase!=='lobby')return;const L=Object.values(S.players).filter(p=>!p.gone&&p.vent==null&&(p.alive||S.phase==='lobby'));const R=.75;
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(!a.bot&&!b.bot)continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d>=R)continue;
+  const ux=d>1e-3?dx/d:Math.cos(i+j),uz=d>1e-3?dz/d:Math.sin(i+j),push=(R-d)*.35;
+  for(const[p,s]of[[a,-1],[b,1]]){if(!p.bot)continue;const k=(a.bot&&b.bot)?1:2,nx=p.x+ux*s*push*k,nz=p.z+uz*s*push*k;if(canStand(nx,nz)){p.x=nx;p.z=nz}}}}
 function botTick(dt){
- const t=now();
+ const t=now();botSeparate();
  for(const id in S.players){
   const b=S.players[id];if(!b.bot)continue;const h=H.p[id];
   if(S.phase==='lobby'){
@@ -6445,15 +6469,15 @@ function botTick(dt){
    if(!b.alive)continue;const m=H.meeting,mt=h.mt||{};
    if(!mt.chatted&&t>=mt.chatAt){mt.chatted=true;let line;
     const others=Object.values(S.players).filter(q=>q.alive&&q.id!==id);const rp=pick(others)||b;
-    if(h.suspect&&S.players[h.suspect]&&S.players[h.suspect].alive)line=pick(['¡He visto a {s} matar!','Fue {s}, lo vi con mis ojos.','{s} es impostor, votadle.']).replace('{s}',S.players[h.suspect].name);
+    if(h.suspect&&S.players[h.suspect]&&S.players[h.suspect].alive){line=pick(['¡He visto a {s} matar!','Fue {s}, lo vi con mis ojos.','{s} es impostor, votadle.']).replace('{s}',S.players[h.suspect].name);m.sus=m.sus||{};m.sus[h.suspect]=(m.sus[h.suspect]||0)+3}
+    else if(ROLES[h.role].team!=='imp'&&m.near&&Object.keys(m.near).some(k=>k!==id&&S.players[k]&&S.players[k].alive)&&Math.random()<.55){const nid=pick(Object.keys(m.near).filter(k=>k!==id&&S.players[k]&&S.players[k].alive));line=pick(['{s} estaba cerca del cuerpo…','Vi a {s} por allí hace nada.','¿Qué hacía {s} tan cerca?']).replace('{s}',S.players[nid].name);m.sus=m.sus||{};m.sus[nid]=(m.sus[nid]||0)+1}
     else line=pick(BOT_LINES).replace('{x}',rp.name).replace('{r}',(roomAt(b.x,b.z)||{n:'Comedor'}).n);
     if(!m.silenced.includes(id))bcast({t:'chat',from:id,text:line,ghost:false})}
    if(!(id in m.votes)&&t>=mt.voteAt){
     let tg='skip';const others=Object.values(S.players).filter(q=>q.alive&&q.id!==id);
     if(S.tut)tg=ROLES[h.role].team==='imp'?'skip':(TUT.imp||'skip');
     else if(h.suspect&&S.players[h.suspect]&&S.players[h.suspect].alive)tg=h.suspect;
-    else if(ROLES[h.role].team==='imp'){const c=others.filter(q=>ROLES[H.p[q.id].role].team!=='imp');if(c.length&&Math.random()<.6)tg=pick(c).id}
-    else if(Math.random()<.35&&others.length)tg=pick(others).id;
+    else tg=botPickVote(id,h);
     hostVote(id,tg);if(S.phase!=='meeting')return;
    }
    continue;
@@ -6491,7 +6515,7 @@ function botTick(dt){
   }
   if(botMove(b,h,dt,3.4*(CUR_MAP===1?1.3:1)*((team==='imp'?S.settings.impSpeed:S.settings.speed)||1))){
    const g=h.goal;h.goal=null;
-   if(g&&g.st){h.wait=rnd(2,4.5);h.doing={st:g.st}}
+   if(g&&g.st){const tk=h.tasks.find(x=>!x.done&&x.steps[x.step]===g.st),def=tk&&TDEF[tk.id];h.wait=(def&&def.long?rnd(5,9):rnd(3.5,7))+(tk&&tk.waitUntil?Math.max(0,(tk.waitUntil-now())/1000):0);h.doing={st:g.st}}
    else if(g&&g.fix&&S.sab&&S.sab.kind===g.fix){h.wait=rnd(1.5,3);h.doing={fix:g.fix}}
    else h.wait=team==='imp'?rnd(.3,2.5):rnd(.5,2);
   }
@@ -8236,7 +8260,7 @@ function addChat(m){if(m&&m.from&&!m.sys&&SIL.has(m.from))return;if(m&&m.text&&!
   log.insertAdjacentHTML('beforeend',`<div class="msg ${mine?'mine':''} ${m.ghost?'ghost':''}"><div class="ma">${avSvg(p?p.color:0,30,m.ghost)}</div><div class="mb"><b style="color:${p?nameCol(p.color):'#fff'}">${m.ghost?'(fantasma) ':''}${esc(nm)}</b>${p?cbTag(p.color):''}${m.post?postHtml(m.post)+(m.dec?`<div class="dec">${ico('lock',12)} ${esc(m.dec)}</div>`:''):`<span>${esc(m.text)}</span>`}</div></div>`)}
  if(!m.sys)mentionMark(m,log);log.scrollTop=1e6;if(!m.sys)SFX.chat();
 }
-const sendMeet=()=>{const i=$('#mIn');if(i.value.trim()){sendToHost({t:'chat',text:i.value});i.value=''}};
+const sendMeet=()=>{const i=$('#mIn');if(i.value.trim()&&!slowNag()){sendToHost({t:'chat',text:i.value});i.value='';chatSent()}};
 $('#mIn').onkeydown=e=>{if(e.key==='Enter')sendMeet();e.stopPropagation()};$('#mSend').onclick=sendMeet;$('#mSend').innerHTML=ico('send',20);
 $('#mPost').onclick=()=>openPost();
 function meetEnd(m){
@@ -8346,7 +8370,7 @@ function lobbyChatAdd(m){if(m&&m.from&&!m.sys&&SIL.has(m.from))return;if(m&&m.te
  if(m.sys)lobbyFeed(m.text);else if(m.from!==ME.id&&!isShown('#lchat'))lobbyBanner(p,m.text);
  log.insertAdjacentHTML('beforeend',m.sys?sysHtml(m.text):`<div class="msg ${m.from===ME.id?'mine':''}"><div class="ma">${avSvg(p?p.color:0,26)}</div><div class="mb"><b style="color:${p?nameCol(p.color):'#fff'}">${esc(p?p.name:'?')}</b>${p?cbTag(p.color):''}<span>${esc(m.text)}</span></div></div>`);if(!m.sys)mentionMark(m,log);log.scrollTop=1e6;
  if(!isShown('#lchat')&&!m.sys){lobbyUnread++;renderLobbyHud()}}
-$('#lChatIn').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){sendToHost({t:'chat',text:e.target.value});e.target.value=''}if(e.key==='Escape')e.target.blur();e.stopPropagation()};
+$('#lChatIn').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()&&!slowNag()){sendToHost({t:'chat',text:e.target.value});e.target.value='';chatSent()}if(e.key==='Escape')e.target.blur();e.stopPropagation()};
 
 // ---------- ajustes personales ----------
 function renderGear(){const q=qualPref();$('#gearBody').innerHTML=`<div class="grow"><span>Calidad gráfica</span><div class="seg"><button data-q="alta" class="${q==='alta'?'on':''}">Alta</button><button data-q="baja" class="${q==='baja'?'on':''}">Baja</button></div></div><p class="gnote">La calidad baja quita sombras, usa materiales más ligeros y ajusta la resolución sola si el ordenador va justo, para que vaya fluido en portátiles y Chromebooks. Se aplica al volver a entrar.</p><div class="grow"><span>Pantalla completa</span><div class="seg"><button data-fs="1" class="${document.fullscreenElement?'on':''}">Sí</button><button data-fs="0" class="${document.fullscreenElement?'':'on'}">No</button></div></div><div class="grow"><span>Modo daltónicos <small class="gnote" style="display:inline">(nombre del color junto a cada jugador)</small></span><div class="seg"><button data-cb="1" class="${store.get('cb',false)?'on':''}">Sí</button><button data-cb="0" class="${store.get('cb',false)?'':'on'}">No</button></div></div><div class="grow"><span>Fotogramas por segundo</span><div class="seg"><button data-fps="1" class="${store.get('fps',false)?'on':''}">Mostrar</button><button data-fps="0" class="${store.get('fps',false)?'':'on'}">Ocultar</button></div></div><div class="grow"><span>Volumen</span><input type="range" id="gVol" min="0" max="100" value="${Math.round(store.get('vol',.8)*100)}" style="width:170px"></div><div class="grow"><span>Volumen de las voces</span><input type="range" id="gVVol" min="0" max="150" value="${Math.round(store.get('vvol',1)*100)}" style="width:170px"></div><p class="gnote" style="margin-top:-4px">Servidor de paso para la voz: ${NET.turn?'<b style="color:#4be08a">activo</b> (la voz llega aunque vuestras redes no conecten directo)':'no activo (solo voz directa)'}</p>${silGearHtml()}<div class="grow"><span>Sensibilidad del ratón</span><input type="range" id="gSens" min="20" max="250" value="${Math.round(store.get('sens',1)*100)}" style="width:170px"></div><button class="wide repBtn" id="repBug">${ico('wrench',17)} Reportar un fallo</button>${(S.phase==='play'||S.phase==='meeting')?`<button class="red wide" id="leaveBtn">${ico('exit',18)} Abandonar la partida</button><p class="gnote">Los demás verán que has abandonado. Si eres el anfitrión, la partida se acabará para todos.</p>`:`<button class="red wide" id="leaveBtn">${ico('exit',18)} Salir al menú</button>`}`}
@@ -8361,23 +8385,23 @@ const LAPCATS=[
  {id:'modo',n:'Modo de juego',i:'timer'},{id:'general',n:'General',i:'gear'},{id:'imp',n:'Impostores',i:'knife'},{id:'tasks',n:'Tareas',i:'check'},{id:'meet',n:'Reuniones',i:'megaphone'},{id:'roles',n:'Roles',i:'mask'},{id:'rcfg',n:'Ajustes de roles',i:'wrench'},{id:'test',n:'Bots',i:'bot',test:true}
 ];
 const STEPS={
- gm:{n:'Modo de juego',min:0,max:2,step:1,lbl:['Clásico','Escondite','Infección']},voice:{n:'Chat de voz',min:0,max:2,step:1,lbl:['Desactivado','Por cercanía','Toda la sala']},chatMode:{n:'Chat de texto',min:0,max:2,step:1,lbl:['Libre','Solo emojis','Desactivado']},map:{n:'Mapa',min:0,max:2,step:1,lbl:['Base Selene','Colonia de Marte','Estación Órbita']},ventUses:{n:'Usos de alcantarilla por jugador',min:1,max:5,step:1},ventTime:{n:'Segundos que puedes estar dentro de la alcantarilla',min:3,max:30,step:1,suf:' s'},gmFinal:{n:'Tiempo final (el buscador ve dónde estáis cada 5 s)',min:0,max:120,step:15,suf:' s'},taskSec:{n:'Segundos que quita cada tarea',min:0,max:15,step:1,suf:' s'},gmTime:{n:'Duración (Escondite e Infección)',min:60,max:600,step:30,suf:' s'},
+ gm:{n:'Modo de juego',min:0,max:2,step:1,lbl:['Clásico','Escondite','Infección']},voice:{n:'Chat de voz',min:0,max:2,step:1,lbl:['Desactivado','Por cercanía','Toda la sala']},chatMode:{n:'Chat de texto',min:0,max:2,step:1,lbl:['Libre','Solo emojis','Desactivado']},chatSlow:{n:'Modo lento del chat',min:0,max:4,step:1,lbl:['Desactivado','3 s','5 s','10 s','20 s']},map:{n:'Mapa',min:0,max:2,step:1,lbl:['Base Selene','Colonia de Marte','Estación Órbita']},ventUses:{n:'Usos de alcantarilla por jugador',min:1,max:5,step:1},ventTime:{n:'Segundos que puedes estar dentro de la alcantarilla',min:3,max:30,step:1,suf:' s'},gmFinal:{n:'Tiempo final (el buscador ve dónde estáis cada 5 s)',min:0,max:120,step:15,suf:' s'},taskSec:{n:'Segundos que quita cada tarea',min:0,max:15,step:1,suf:' s'},gmTime:{n:'Duración (Escondite e Infección)',min:60,max:600,step:30,suf:' s'},
  imp:{n:'Número de impostores',min:1,max:4,step:1},speed:{n:'Velocidad de la tripulación',min:.5,max:2,step:.25,suf:'×'},impSpeed:{n:'Velocidad de los impostores',min:.5,max:2,step:.25,suf:'×'},vision:{n:'Visión de la tripulación',min:.5,max:2,step:.25,suf:'×'},impVision:{n:'Visión de los impostores',min:.5,max:2.5,step:.25,suf:'×'},
  sabCd:{n:'Espera entre sabotajes',min:10,max:90,step:5,suf:' s'},killCd:{n:'Recarga de matar',min:10,max:60,step:2.5,suf:' s'},killDist:{n:'Distancia para matar',min:0,max:2,step:1,lbl:['Corta','Normal','Larga']},
  tasks:{n:'Tareas cortas por jugador',min:1,max:10,step:1},longTasks:{n:'Tareas largas por jugador',min:0,max:4,step:1},
  emerg:{n:'Reuniones de emergencia',min:0,max:5,step:1},emergCd:{n:'Espera del botón',min:0,max:60,step:5,suf:' s'},disc:{n:'Tiempo de debate',min:0,max:120,step:5,suf:' s'},vote:{n:'Tiempo de votación',min:15,max:300,step:15,suf:' s'},
  bots:{n:'Bots',min:2,max:19,step:1}
 };
-const CATKEYS={modo:['gm','gmTime','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice','chatMode'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],test:['bots','testRole']};
+const CATKEYS={modo:['gm','gmTime','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],test:['bots','testRole']};
 function openLaptop(){if(amHost()){LAPSNAP=JSON.stringify(S.settings);LAPMODE=false}$('#lapSave').classList.toggle('hide',!amHost());renderLaptop();show('#laptop');$('#laptop .lap').classList.remove('on');void $('#laptop .lap').offsetWidth;$('#laptop .lap').classList.add('on');beep(700,.06)}
 // ---------- cada modo tiene su configuración ----------
 const MODEKEYS=['ventUses','gmFinal','taskSec','imp','speed','impSpeed','vision','impVision','killCd','killDist','tasks','longTasks','gmTime','emerg','emergCd','disc','vote'];
 const MODEPRESET={0:{imp:1,speed:1,impSpeed:1,vision:1,impVision:1.4,killCd:25,killDist:1,tasks:4,longTasks:2,gmTime:240,emerg:1,emergCd:15,disc:15,vote:45},
  1:{ventUses:3,gmFinal:60,taskSec:4,imp:1,speed:1,impSpeed:1.25,vision:1,impVision:1.5,killCd:25,killDist:1,tasks:5,longTasks:1,gmTime:300,emerg:1,emergCd:15,disc:15,vote:45},
  2:{gmFinal:60,taskSec:4,imp:1,speed:1,impSpeed:1.1,vision:1,impVision:1.2,killCd:10,killDist:1,tasks:4,longTasks:1,gmTime:240,emerg:1,emergCd:15,disc:15,vote:45}};
-const MODECATS={0:{modo:['gm','map','pub','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice','chatMode'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks','visTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],roles:1,rcfg:1,test:['bots','testRole']},
- 1:{modo:['gm','map','pub','gmTime','gmFinal','dark','names','modeinfo'],general:['speed','impSpeed','vision','impVision','ventUses','ventTime','voice','chatMode'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']},
- 2:{modo:['gm','map','pub','gmTime','modeinfo'],general:['speed','impSpeed','vision','impVision','voice','chatMode'],imp:['killCd','killDist'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']}};
+const MODECATS={0:{modo:['gm','map','pub','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks','visTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],roles:1,rcfg:1,test:['bots','testRole']},
+ 1:{modo:['gm','map','pub','gmTime','gmFinal','dark','names','modeinfo'],general:['speed','impSpeed','vision','impVision','ventUses','ventTime','voice','chatMode','chatSlow'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']},
+ 2:{modo:['gm','map','pub','gmTime','modeinfo'],general:['speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']}};
 function stepName(k){const gm=S.settings.gm|0;if(gm===1)return{impSpeed:'Velocidad del buscador',impVision:'Visión del buscador'}[k]||STEPS[k].n;if(gm===2)return{impSpeed:'Velocidad de los infectados',impVision:'Visión de los infectados',killCd:'Recarga de contagio',killDist:'Distancia para contagiar'}[k]||STEPS[k].n;return STEPS[k].n}
 function switchMode(nv){const s=S.settings,ov=s.gm|0;if(nv===ov)return;s.prof=s.prof||{};
  s.prof[ov]=Object.fromEntries(MODEKEYS.map(k=>[k,s[k]]));Object.assign(s,MODEPRESET[nv],s.prof[nv]||{});s.gm=nv;
@@ -9444,6 +9468,7 @@ function silDead(){return `<svg class="sil" viewBox="0 -2 40 50"><defs><linearGr
  <path d="M14.5 29.6c0-.9.8-1.6 1.8-1.6h1.2v-2.3c0-1.2 1-2.1 2.3-2.1s2.4.9 2.4 2.1V28h1.1c1 0 1.8.7 1.8 1.6s-.8 1.6-1.8 1.6h-6.9c-1 0-1.9-.7-1.9-1.6z" fill="#f4ecdc" stroke="#b8ab92" stroke-width=".6"/>
  <g fill="url(#gd)" stroke="#ff5d6c" stroke-width="1.1" stroke-linejoin="round"><path d="M10 31.4l2.4-1.8 2.3 1.6 2.5-1.8 2.4 1.7 2.4-1.7 2.5 1.8 2.3-1.6L31 31.4V39.5Q31 44.5 26.8 44.5H24.6Q22 44.5 22 41.8V38.6H19V41.8Q19 44.5 16.4 44.5H14.2Q10 44.5 10 39.5Z"/></g>
  <path d="M12 33.6h17" stroke="rgba(255,255,255,.12)" stroke-width="1"/></svg>`}
+let rosterKey='';
 function updateRoster(){
  const on=S.phase==='play'&&S.gm===1;show('#hsRoster',on);if(!on){rosterKey='';return}
  const ids=Object.keys(S.players).sort();const hunters=ids.filter(id=>S.reveal.includes(id)),crew=ids.filter(id=>!S.reveal.includes(id));
@@ -11146,7 +11171,7 @@ function cbRefresh(){for(const id in AV)if(AV[id])AV[id].lblHtml='';if(S.phase==
 // =========================================================
 //  PRUEBAS CON GENTE: reportar fallos y jugadores, filtro de palabrotas, estadísticas e indicador de conexión
 // =========================================================
-const LUN_VERSION='15j';
+const LUN_VERSION=window.LUN_VER||'?';
 // ---- filtro de palabrotas (chat y nombres) ----
 const BAD_ROOT=['put','hijoput','gilipoll','cabron','coño','mierd','maric','subnormal','retrasad','mongolo','zorr','follar','folla','cojon','capull','imbecil','joder','jodet','jodan','jodas','jodid','malparid','pendej','verga','chingad','cagon','ostia','fuck','shit','bitch','asshole','nigg','fagg','retard','motherf','bastard','whore','slut','nazi','hitler'];
 const BAD_OK=['pollo','pollito','polli','pollera','zorro','zorrito','puton','putin','puthon','mongolia','polla de agua'];
@@ -11327,8 +11352,16 @@ function verBanner(){if($('#verBan'))return;const b=document.createElement('div'
  document.body.appendChild(b);$('#verGo').onclick=()=>location.reload();$('#verX').onclick=()=>b.remove()}
 setTimeout(verCheck,20000);setInterval(verCheck,4*60000);
 // el cuadro del chat dice cómo está el chat de la sala
-setInterval(()=>{const cm=(S.settings&&S.settings.chatMode)|0;for(const id of['#lChatIn','#mIn']){const i=$(id);if(!i)continue;
- const ph=cm===2?'El chat de texto está desactivado':cm===1?'Solo emojis 😀👍':'Escribe un mensaje…';if(i.placeholder!==ph)i.placeholder=ph;i.disabled=cm===2}},1000);
+// modo lento del chat: cuenta atrás en la caja de texto (el anfitrión no espera)
+let CHAT_LAST=0;
+const chatSlowSec=()=>(mode==='host'||mode==='test')?0:(SLOWS[(S.settings&&S.settings.chatSlow)|0]||0);
+const chatSlowLeft=()=>{const s=chatSlowSec();return s?CHAT_LAST+s*1000-Date.now():0};
+function slowNag(){const l=chatSlowLeft();if(l>0){toast(`Modo lento: podrás mandarlo en ${Math.ceil(l/1000)} s`,1600,'chat');return true}return false}
+function chatSent(){CHAT_LAST=Date.now();chatBoxes()}
+function chatBoxes(){const cm=(S.settings&&S.settings.chatMode)|0,left=chatSlowLeft();for(const id of['#lChatIn','#mIn']){const i=$(id);if(!i)continue;
+ const ph=cm===2?'El chat de texto está desactivado':left>0?`Modo lento: espera ${Math.ceil(left/1000)} s…`:cm===1?'Solo emojis 😀👍':chatSlowSec()?`Escribe un mensaje… (modo lento: ${chatSlowSec()} s)`:'Escribe un mensaje…';
+ if(i.placeholder!==ph)i.placeholder=ph;const dis=cm===2;if(i.disabled!==dis)i.disabled=dis;i.classList.toggle('slowWait',left>0)}}
+setInterval(chatBoxes,500);
 
 // =========================================================
 //  INSTALAR COMO APP (en el Chromebook, el ordenador o el móvil). Solo funciona en la web de verdad (GitHub Pages).
@@ -11544,7 +11577,7 @@ if('ontouchstart' in window||navigator.maxTouchPoints>0){document.body.classList
 setInterval(()=>{if(document.body.dataset.ph!==S.phase)setPhaseClass()},200);
 
 // para pruebas automáticas
-window.__L={openLaptop:()=>openLaptop(),R:{DEV,devCheck,xmasOn,dblOn,giftClaim,remoteRender,remoteLoad,accMsg,coins,addCoins,owned,ROLECFG,REMOTE},openAch:()=>openAch(),profileOpen:i=>profileOpen(i),hostReport:(a,b)=>hostReport(a,b),hostSab:(a,b)=>hostSab(a,b),hostKill:(a,b)=>hostKill(a,b),hostAbility:(a,b)=>hostAbility(a,b),startMeeting:(a,b)=>startMeeting(a,b),SIL,voiceGain:i=>voiceGain(i),VOICE,voiceToggle:()=>voiceToggle(),hostKick:(i,h)=>hostKick(i,h),get H(){return H},setACC:v=>{ACC=v},get PREPEER(){return PREPEER},get renderer(){return renderer},EGG,RConn,RL,NET,get hostConn(){return hostConn},get conns(){return conns},addCoins:n=>addCoins(n),STATIONS_ALL:()=>[...STATIONS,...FIXES],get AV(){return AV},get cam(){return camera},applyView:v=>applyView(v),hostSab:(a,b)=>hostSab(a,b),ROLES,RC:(a,b)=>RC(a,b),SPEC,endGame:(w,r)=>endGame(w,r),applyEv:m=>applyEv(m),hostSetBots:n=>hostSetBots(n),get CUR_MAP(){return CUR_MAP},vt:()=>{try{voiceTick();return "ok"}catch(e){return String(e)}},vg:id=>voiceGain(id),get SNDctx(){return SND.ctx&&SND.ctx.state},get VOICE(){return VOICE},finishStation:s=>finishStation(s),castVote:id=>castVote(id),get TUT(){return TUT},get MT(){return MT},openWardrobe:()=>openWardrobe(),statAdd:(k,n)=>statAdd(k,n),thumb:(k,i,c)=>thumb(k,i,c),get yawv(){return +yaw.toFixed(3)},get PERF(){return typeof PERF!=="undefined"?PERF:null},get renderer(){return renderer},get scene(){return scene},get camera(){return camera},VENTS,PINGS,DOORBLOCK,CAMV,openAch,statAdd,get PRIVX(){return PRIV},chatTest:(f,t)=>lobbyChatAdd({from:f,text:t}),sysTest:t=>hostSys(t),DOORS,OBST,FX,CINE,CN,hostKill:(a,b)=>hostKill(a,b),setYaw:(y,p)=>{yaw=y;pitch=p},WALLITEMS,walk,thumb,makeAvatar,openTask,closeTask,S,get PRIV(){return PRIV},get H(){return H},get INTER(){return INTER},ME,hostStart,doAct,startMeeting,STMAP,FIXES,canStand,findPath,OBSTR,STATIONS,VENTS,openLaptop,openWardrobe,CH,PUZ};
+window.__L={hostDrop:(i,w)=>hostDrop(i,w),openLaptop:()=>openLaptop(),R:{DEV,devCheck,xmasOn,dblOn,giftClaim,remoteRender,remoteLoad,accMsg,coins,addCoins,owned,ROLECFG,REMOTE},openAch:()=>openAch(),profileOpen:i=>profileOpen(i),hostReport:(a,b)=>hostReport(a,b),hostSab:(a,b)=>hostSab(a,b),hostKill:(a,b)=>hostKill(a,b),hostAbility:(a,b)=>hostAbility(a,b),startMeeting:(a,b)=>startMeeting(a,b),SIL,voiceGain:i=>voiceGain(i),VOICE,voiceToggle:()=>voiceToggle(),hostKick:(i,h)=>hostKick(i,h),get H(){return H},setACC:v=>{ACC=v},get PREPEER(){return PREPEER},get renderer(){return renderer},EGG,RConn,RL,NET,get hostConn(){return hostConn},get conns(){return conns},addCoins:n=>addCoins(n),STATIONS_ALL:()=>[...STATIONS,...FIXES],get AV(){return AV},get cam(){return camera},applyView:v=>applyView(v),hostSab:(a,b)=>hostSab(a,b),ROLES,RC:(a,b)=>RC(a,b),SPEC,endGame:(w,r)=>endGame(w,r),applyEv:m=>applyEv(m),hostSetBots:n=>hostSetBots(n),get CUR_MAP(){return CUR_MAP},vt:()=>{try{voiceTick();return "ok"}catch(e){return String(e)}},vg:id=>voiceGain(id),get SNDctx(){return SND.ctx&&SND.ctx.state},get VOICE(){return VOICE},finishStation:s=>finishStation(s),castVote:id=>castVote(id),get TUT(){return TUT},get MT(){return MT},openWardrobe:()=>openWardrobe(),statAdd:(k,n)=>statAdd(k,n),thumb:(k,i,c)=>thumb(k,i,c),get yawv(){return +yaw.toFixed(3)},get PERF(){return typeof PERF!=="undefined"?PERF:null},get renderer(){return renderer},get scene(){return scene},get camera(){return camera},VENTS,PINGS,DOORBLOCK,CAMV,openAch,statAdd,get PRIVX(){return PRIV},chatTest:(f,t)=>lobbyChatAdd({from:f,text:t}),sysTest:t=>hostSys(t),DOORS,OBST,FX,CINE,CN,hostKill:(a,b)=>hostKill(a,b),setYaw:(y,p)=>{yaw=y;pitch=p},WALLITEMS,walk,thumb,makeAvatar,openTask,closeTask,S,get PRIV(){return PRIV},get H(){return H},get INTER(){return INTER},ME,hostStart,doAct,startMeeting,STMAP,FIXES,canStand,findPath,OBSTR,STATIONS,VENTS,openLaptop,openWardrobe,CH,PUZ};
 requestAnimationFrame(loop);
 
 }

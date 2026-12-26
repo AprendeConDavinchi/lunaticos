@@ -41,6 +41,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .rc{display:grid;grid-template-columns:1fr 160px 70px;gap:8px;align-items:center;padding:4px 0}.rc input[type=range]{width:100%;padding:0}.rc .chg{color:var(--gold);font-weight:700}
 .rolec{border-bottom:1px solid var(--line);padding:10px 0}.rolec:last-child{border:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.stats div{background:var(--card2);border-radius:10px;padding:8px 10px}.stats small{display:block;color:var(--dim);font-size:12px}
+#delBox{position:fixed;inset:0;z-index:30;background:rgba(3,6,18,.78);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+#delBox .card{max-width:460px;border-color:rgba(255,107,122,.5)}#delBox h3{color:var(--red);font-size:18px;margin:0 0 8px}#delBox ul{margin:8px 0 12px;padding-left:20px;color:var(--dim);font-size:13.5px}#delBox input{width:100%}
+button.kill{background:#e0384c;border:0;color:#fff;font-weight:800}
 a.lnk{color:var(--cyan);cursor:pointer;text-decoration:underline}
 </style>
 </head>
@@ -84,8 +87,9 @@ a.lnk{color:var(--cyan);cursor:pointer;text-decoration:underline}
    </section>
 
    <section id="t-ply" class="hide">
-    <div class="row"><input id="qUser" placeholder="Usuario (por ejemplo: perlaneo)" style="flex:1;min-width:220px"><button class="gold" id="qGo">Buscar</button></div>
+    <div class="row"><input id="qUser" placeholder="Escribe para filtrar por usuario o nombre…" style="flex:1;min-width:220px" autocomplete="off"><button class="gold" id="qGo">Ver ficha</button></div>
     <div id="ficha"></div>
+    <h2 id="plTitle">Todos los jugadores</h2><div class="card"><table id="plist"></table></div>
    </section>
 
    <section id="t-rep" class="hide">
@@ -156,11 +160,11 @@ $('#go').onclick=async()=>{$('#lerr').textContent='Entrando…';try{const j=awai
  catch(e){$('#lerr').textContent=/datos_incorrectos/.test(e.message)?'Usuario o contraseña incorrectos.':/^bloqueada/.test(e.message)?'Demasiados intentos: espera 5 minutos.':'No se ha podido entrar: '+e.message}};
 $('#p').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
 $('#out').onclick=()=>{sessionStorage.removeItem('lunAdmTok');TOK=null;showLogin()};
-$('#reload').onclick=()=>{load();if(TAB==='live')liveLoad();if(TAB==='tor')torLoad()};$('#days').onchange=()=>load();$('#incTest').onchange=()=>render(DATA);
+$('#reload').onclick=()=>{load();if(TAB==='live')liveLoad();if(TAB==='tor')torLoad();if(TAB==='ply')plLoad()};$('#days').onchange=()=>load();$('#incTest').onchange=()=>render(DATA);
 // pestañas
 let TAB='res';
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;TAB=b.dataset.t;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
- $$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+TAB));if(TAB==='live')liveLoad();if(TAB==='tor')torLoad();if(TAB==='cfg')cfgLoad()};
+ $$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+TAB));if(TAB==='live')liveLoad();if(TAB==='tor')torLoad();if(TAB==='cfg')cfgLoad();if(TAB==='ply')plLoad()};
 function goTab(t){$(`#tabs [data-t="${t}"]`).click();scrollTo(0,0)}
 function segVal(id){const b=$(`#${id} .on`);return b?b.dataset.v:null}
 function segSet(id,v){$$(`#${id} button`).forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
@@ -239,7 +243,7 @@ const userOf=t=>{const m=/\(@([^)]+)\)/.exec(t||'');return m?m[1]:null};
 function renderReps(){const all=(DATA&&DATA.reports)||[];const reps=all.filter(r=>REPF==='all'||r.kind===REPF);$('#repN').textContent=`${reps.length} reportes`;
  $('#reps').innerHTML=reps.length?reps.map(r=>{const u=r.kind==='player'?userOf(r.target):null;const cx=r.ctx||{};const hasMap=cx.pos||(cx.pp&&cx.pp.length);
   return `<div class="rep" data-id="${r.id}"><div class="top"><span class="tag ${r.kind}">${r.kind==='bug'?'Fallo':'Jugador'}</span>${r.target?`<b>${esc(r.target)}</b>`:''}<span class="when">${fdt(r.created_at)} · de ${esc(r.reporter||'anónimo')}</span><span class="sp"></span>
-  ${u?`<button data-user="${esc(u)}">Ver ficha</button><button class="danger" data-ban="${esc(u)}">Bloquear</button>`:''}<button data-del="${r.id}">Borrar</button></div>
+  ${u?`<button data-user="${esc(u)}">Ver ficha</button><button class="danger" data-ban="${esc(u)}">Bloquear</button><button class="kill" data-kill="${esc(u)}">Cerrar cuenta</button>`:''}<button data-del="${r.id}">Borrar</button></div>
   <div class="repb"><div class="txt"><p>${esc(r.text)}</p>${cx.pos?`<p class="dim" style="font-size:13px">Estaba en <b>${esc(cx.pos.room||'un pasillo')}</b> · ${MAPS[cx.map|0]||''} · fase: ${esc(cx.phase||'')}</p>`:''}
   ${r.ctx?`<details><summary>Datos técnicos</summary><pre>${esc(JSON.stringify(r.ctx,null,2))}</pre></details>`:''}</div>
   ${hasMap?`<canvas class="mm" data-mm="${r.id}" width="340" height="240" title="Dónde estaba cada uno al reportar (el borde dorado es quien reporta)"></canvas>`:''}</div></div>`}).join(''):'<p class="dim">No hay reportes. ¡Buena señal!</p>';
@@ -247,12 +251,30 @@ function renderReps(){const all=(DATA&&DATA.reports)||[];const reps=all.filter(r
 $('#reps').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.user){goTab('ply');$('#qUser').value=b.dataset.user;userLoad();return}
  if(b.dataset.ban){banDialog(b.dataset.ban);return}
+ if(b.dataset.kill){killDialog(b.dataset.kill);return}
  if(b.dataset.del){if(!confirm('¿Borrar este reporte? No se puede deshacer.'))return;
   try{await A('lun_admin_del_report',{p_id:+b.dataset.del});DATA.reports=DATA.reports.filter(r=>r.id!==+b.dataset.del);renderReps()}catch(e){alert('No se ha podido borrar: '+e.message)}}};
 async function banDialog(u){const why=prompt(`¿Por qué bloqueas a @${u}? (el jugador lo verá al intentar entrar)`,'Comportamiento inadecuado');if(why==null)return;
  const days=prompt('¿Cuántos días? Escribe 0 para que sea para siempre.','7');if(days==null)return;const nd=Math.max(0,parseInt(days)||0);
  if(!confirm(`Vas a bloquear a @${u} ${nd?nd+' días':'para siempre'}. Se le cerrará la sesión en todos sus dispositivos. ¿Seguro?`))return;
- try{const ok=await A('lun_admin_ban',{p_user:u,p_reason:why,p_days:nd});toast(ok?`@${u} bloqueado.`:'No existe esa cuenta (o eres tú).');if(TAB==='ply')userLoad()}catch(e){alert('Error: '+e.message)}}
+ try{const ok=await A('lun_admin_ban',{p_user:u,p_reason:why,p_days:nd});toast(ok?`@${u} bloqueado.`:'No existe esa cuenta (o eres tú).');if(TAB==='ply'){userLoad();plLoad()}}catch(e){alert('Error: '+e.message)}}
+
+// ---------- cerrar cuenta (para siempre) ----------
+function killDialog(u){const d=document.createElement('div');d.id='delBox';
+ d.innerHTML=`<div class="card"><h3>Cerrar la cuenta de @${esc(u)} para siempre</h3>
+  <p style="margin:0">Esto <b>no se puede deshacer</b>. Se borra:</p>
+  <ul><li>La cuenta, su contraseña y todo su progreso (lunas, objetos, logros, estadísticas)</li><li>Su ranking, sus amigos, regalos e invitaciones</li><li>Su nombre en las partidas guardadas y en los torneos</li></ul>
+  <p class="dim" style="font-size:13px;margin:0 0 10px">Se le cierra la sesión al momento y deja de salir en la lista. Los reportes que hay sobre él se quedan, para que sepas por qué se cerró.</p>
+  <label class="dim" style="font-size:13px">Para confirmar, escribe su usuario: <b>${esc(u)}</b></label>
+  <input id="delIn" autocomplete="off" style="margin:6px 0 12px"><div class="row" style="justify-content:flex-end;margin:0"><button id="delNo">Cancelar</button><button class="kill" id="delGo" disabled>Cerrar cuenta para siempre</button></div></div>`;
+ document.body.appendChild(d);const inp=d.querySelector('#delIn'),go=d.querySelector('#delGo');inp.focus();
+ inp.oninput=()=>{go.disabled=inp.value.trim().toLowerCase()!==u.toLowerCase()};
+ d.querySelector('#delNo').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
+ go.onclick=async()=>{go.disabled=true;go.textContent='Cerrando…';
+  try{const ok=await A('lun_admin_delete',{p_user:u,p_confirm:inp.value.trim()});d.remove();
+   if(!ok){toast('No se ha podido: no existe esa cuenta (o es la tuya).');return}
+   toast(`La cuenta @${u} se ha cerrado para siempre.`);if($('#qUser').value.trim().toLowerCase()===u.toLowerCase()){$('#qUser').value='';$('#ficha').innerHTML=''}plLoad();
+  }catch(e){go.disabled=false;go.textContent='Cerrar cuenta para siempre';alert(/confirmacion/.test(e.message)?'El usuario escrito no coincide.':'Error: '+e.message)}}}
 
 // ---------- en directo ----------
 let liveT=0;
@@ -269,7 +291,17 @@ function renderLive(L){$('#liveAt').textContent='Actualizado a las '+new Date().
 $('#liveOn').onclick=e=>{const a=e.target.closest('[data-u]');if(a){goTab('ply');$('#qUser').value=a.dataset.u;userLoad()}};
 
 // ---------- jugadores ----------
-$('#qGo').onclick=()=>userLoad();$('#qUser').onkeydown=e=>{if(e.key==='Enter')userLoad()};
+// lista de todas las cuentas (A-Z) que se filtra mientras escribes; al pulsar una se abre su ficha
+let PL=null;
+async function plLoad(){try{PL=await A('lun_admin_users')||[];plRender()}catch(e){$('#plist').innerHTML=`<tr><td class="err">Error: ${esc(e.message)}</td></tr>`}}
+function plMatch(){const q=$('#qUser').value.trim().replace(/^@/,'').toLowerCase();return(PL||[]).filter(u=>!q||u.user.toLowerCase().includes(q)||String(u.name||'').toLowerCase().includes(q))}
+function plRender(){if(!PL)return;const L=plMatch();$('#plTitle').textContent=$('#qUser').value.trim()?`Jugadores que coinciden (${L.length} de ${PL.length})`:`Todos los jugadores (${PL.length})`;
+ $('#plist').innerHTML='<tr><th>Usuario</th><th>Nombre</th><th>Partidas</th><th>Ranking</th><th>Creada</th><th>Última vez</th></tr>'+(L.length?L.map(u=>{const t=u.pts!=null?tierOf(u.pts):null;
+  return `<tr class="plr" data-u="${esc(u.user)}" style="cursor:pointer"><td><span class="dot" style="background:${u.on?'var(--green)':'rgba(255,255,255,.18)'}" title="${u.on?'Conectado ahora':'Desconectado'}"></span> <a class="lnk">@${esc(u.user)}</a>${u.ban?' <span class="tag no">Bloqueado</span>':''}</td><td>${esc(u.name)}</td><td>${u.games}</td><td>${t?`<span style="color:${t[2]}">${t[1]}</span> · ${u.pts}`:'<span class="dim">—</span>'}</td><td class="dim">${fdt(u.created)}</td><td class="dim">${u.on?'Ahora':ago(u.seen)}</td></tr>`}).join(''):'<tr><td colspan="6" class="dim">Nadie coincide con eso.</td></tr>')}
+$('#plist').onclick=e=>{const r=e.target.closest('[data-u]');if(!r)return;$('#qUser').value=r.dataset.u;userLoad();plRender();scrollTo({top:0,behavior:'smooth'})};
+$('#qUser').oninput=()=>plRender();
+$('#qGo').onclick=()=>{const L=plMatch();if(L.length===1)$('#qUser').value=L[0].user;userLoad()};
+$('#qUser').onkeydown=e=>{if(e.key==='Enter')$('#qGo').click()};
 const STN={games:'Partidas',wins:'Victorias',tasks:'Tareas',kills:'Eliminaciones',goodVotes:'Votos certeros',infects:'Contagios'};
 async function userLoad(){const u=$('#qUser').value.trim().replace(/^@/,'');if(!u)return;$('#ficha').innerHTML='<p class="dim">Buscando…</p>';
  let f;try{f=await A('lun_admin_user',{p_user:u})}catch(e){$('#ficha').innerHTML=`<p class="err">Error: ${esc(e.message)}</p>`;return}
@@ -281,7 +313,7 @@ async function userLoad(){const u=$('#qUser').value.trim().replace(/^@/,'');if(!
  $('#ficha').innerHTML=`<div class="card" style="margin-top:12px">
   <div class="row" style="margin:0"><div><h3 style="font-size:20px;margin:0">${esc(f.name)} <span class="dim" style="font-size:14px;font-weight:400">@${esc(f.user)}</span></h3>
    ${f.ban?`<span class="tag no">Bloqueado ${f.ban.until?'hasta el '+fdt(f.ban.until):'para siempre'}</span> <span class="dim">· ${esc(f.ban.reason||'')}</span>`:'<span class="tag ok">Cuenta activa</span>'}</div><span class="sp"></span>
-   ${f.ban?`<button data-act="unban">Desbloquear</button>`:`<button class="danger" data-act="ban">Bloquear</button>`}</div>
+   ${f.ban?`<button data-act="unban">Desbloquear</button>`:`<button class="danger" data-act="ban">Bloquear</button>`}<button class="kill" data-act="kill">Cerrar cuenta</button></div>
   <div class="stats">
    <div><small>Creada</small>${fdt(f.created)}</div><div><small>Última vez conectado</small>${f.seen?ago(f.seen):'—'}</div><div><small>Último guardado</small>${fdt(f.updated)}</div>
    <div><small>Lunas</small>${f.coins??0}</div><div><small>Amigos</small>${f.friends}</div><div><small>Rol favorito</small>${fav?esc(RN[fav[0].slice(2)]||fav[0].slice(2)):'—'}</div>
@@ -305,7 +337,7 @@ async function userLoad(){const u=$('#qUser').value.trim().replace(/^@/,'');if(!
  </div>`;
  $('#gCat').onchange=()=>{const k=$('#gCat').value,s=$('#gItem');s.disabled=!k;s.innerHTML=k?D.SHOP[k].filter(it=>it.i>0).map(it=>`<option value="${it.i}">${esc(it.n)}${it.p?` (${it.p} lunas)`:''}</option>`).join(''):''};
  $('#ficha').onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  try{if(a==='ban')return banDialog(f.user);
+  try{if(a==='ban')return banDialog(f.user);if(a==='kill')return killDialog(f.user);
    if(a==='unban'){if(!confirm(`¿Desbloquear a @${f.user}?`))return;await A('lun_admin_unban',{p_user:f.user});toast('Desbloqueado.')}
    if(a==='rank0'){if(!confirm(`¿Poner a 0 los puntos de ranking de @${f.user}? No se puede deshacer.`))return;await A('lun_admin_rank',{p_user:f.user,p_remove:false});toast('Puntos a 0.')}
    if(a==='rankdel'){if(!confirm(`¿Quitar a @${f.user} del ranking? Se borran sus puntos y partidas de ranking. No se puede deshacer.`))return;await A('lun_admin_rank',{p_user:f.user,p_remove:true});toast('Quitado del ranking.')}
@@ -313,7 +345,7 @@ async function userLoad(){const u=$('#qUser').value.trim().replace(/^@/,'');if(!
     if(!c&&!items.length){alert('Pon lunas o elige un objeto.');return}
     const desc=[c?c+' lunas':'',items.length?D.SHOP[k][items[0].i].n:''].filter(Boolean).join(' y ');
     if(!confirm(`¿Regalar ${desc} a @${f.user}?`))return;b.disabled=true;await A('lun_admin_gift',{p_user:f.user,p_coins:c,p_items:items,p_note:$('#gNote').value.trim()||'Regalo del creador'});toast('¡Regalo enviado!')}
-   userLoad()}catch(e){alert('Error: '+e.message)}}}
+   userLoad();plLoad()}catch(e){alert('Error: '+e.message)}}}
 
 // ---------- ajustes del juego ----------
 let CFG=null;
