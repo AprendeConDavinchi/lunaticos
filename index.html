@@ -31,7 +31,7 @@ SOFTWARE.
 
 <html lang="es">
 <head>
-<script>window.LUN_BUILD='20261226125227';window.LUN_VER='18e';</script>
+<script>window.LUN_BUILD='20261228134416';window.LUN_VER='18f';</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='30%25' cy='20%25' r='90%25'%3E%3Cstop offset='0' stop-color='%233550c8'/%3E%3Cstop offset='.5' stop-color='%2316205e'/%3E%3Cstop offset='1' stop-color='%23080e2c'/%3E%3C/radialGradient%3E%3ClinearGradient id='moon' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4c2'/%3E%3Cstop offset='.5' stop-color='%23ffd25e'/%3E%3Cstop offset='1' stop-color='%23f29b26'/%3E%3C/linearGradient%3E%3CradialGradient id='shell' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.7' stop-color='%23dfe6f5'/%3E%3Cstop offset='1' stop-color='%23a9b5d3'/%3E%3C/radialGradient%3E%3ClinearGradient id='visor' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d2a6e'/%3E%3Cstop offset='.6' stop-color='%230b1238'/%3E%3Cstop offset='1' stop-color='%2305081c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='92' cy='104' r='5'/%3E%3Ccircle cx='420' cy='86' r='4' opacity='.85'/%3E%3Ccircle cx='440' cy='330' r='3.5' opacity='.7'/%3E%3Ccircle cx='62' cy='356' r='3' opacity='.6'/%3E%3Ccircle cx='170' cy='58' r='3' opacity='.7'/%3E%3Ccircle cx='466' cy='210' r='2.5' opacity='.6'/%3E%3Cpath d='M396 132l7 16 16 7-16 7-7 16-7-16-16-7 16-7z'/%3E%3C/g%3E%3C%21-- luna creciente --%3E%3Cpath d='M226 70a186 186 0 1 0 176 262a150 150 0 1 1-176-262z' fill='url(%23moon)'/%3E%3Ccircle cx='128' cy='214' r='18' fill='%23e09a33' opacity='.5'/%3E%3Ccircle cx='112' cy='312' r='12' fill='%23e09a33' opacity='.45'/%3E%3Ccircle cx='182' cy='384' r='14' fill='%23e09a33' opacity='.4'/%3E%3C%21-- casco de astronauta redondo dentro de la luna --%3E%3Cg transform='translate(300 262) rotate(14)'%3E%3Cellipse cx='6' cy='10' rx='104' ry='100' fill='%23050a24' opacity='.35'/%3E%3Ccircle cx='0' cy='0' r='98' fill='url(%23shell)' stroke='%230b1538' stroke-width='8'/%3E%3Crect x='-70' y='-46' width='140' height='96' rx='48' fill='url(%23visor)' stroke='%230b1538' stroke-width='7'/%3E%3Cellipse cx='-26' cy='0' rx='11' ry='15' fill='%2345e0ff'/%3E%3Cellipse cx='26' cy='0' rx='11' ry='15' fill='%2345e0ff'/%3E%3Cpath d='M-48 -26q18-14 44-10' stroke='%239fefff' stroke-width='9' stroke-linecap='round' fill='none' opacity='.75'/%3E%3Crect x='-7' y='-128' width='14' height='34' rx='6' fill='%23ffd25e'/%3E%3Ccircle cx='0' cy='-132' r='13' fill='%23ff5d6c' stroke='%230b1538' stroke-width='5'/%3E%3Ccircle cx='-98' cy='6' r='14' fill='%23c7d1ea' stroke='%230b1538' stroke-width='6'/%3E%3Ccircle cx='98' cy='6' r='14' fill='%23c7d1ea' stroke='%230b1538' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E ">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -39,7 +39,11 @@ SOFTWARE.
 <meta name="theme-color" content="#070d22">
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lunáticos">
 <title>Lunáticos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -817,6 +821,80 @@ input[type=range]{accent-color:#45e0ff}
 <!-- =================== OPCIONES PERSONALES =================== -->
 <style>
 #gear{z-index:60}.grow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}.seg{display:flex;background:#0b1130;border-radius:12px;padding:3px}.seg button{background:transparent;box-shadow:none;padding:7px 14px}.seg button.on{background:#2462ff}.gnote{font-size:12px;color:var(--mut);margin:0 0 12px}
+
+/* =================== MÓVIL =================== */
+body.touch{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+body.touch input,body.touch textarea{-webkit-user-select:text;user-select:text}
+body.touch canvas{touch-action:none}
+body.touch button{touch-action:manipulation}
+body.touch .act .k{display:none}
+#rotBox{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(4,8,22,.94);padding:24px;text-align:center}
+#rotBox .rotIn{max-width:320px}#rotBox h2{margin:18px 0 6px;color:#ffd25e;font-family:var(--title);font-weight:400;font-size:26px}#rotBox p{color:#c9d3f0;margin:0 0 18px;line-height:1.4}
+.rotPh{width:54px;height:92px;margin:0 auto;border:4px solid #45e0ff;border-radius:12px;position:relative;animation:rotPh 2.2s ease-in-out infinite}
+.rotPh i{position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:3px;background:#45e0ff}
+@keyframes rotPh{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.emoBtn{display:none;width:48px;height:48px;border-radius:999px;font-size:22px;padding:0;place-items:center}
+body.touch .emoBtn{display:grid}
+#emoPop{position:fixed;z-index:120;display:grid;grid-template-columns:repeat(3,64px);gap:6px;padding:8px;border-radius:16px}
+#emoPop button{display:grid;place-items:center;gap:2px;height:60px;padding:4px;border-radius:12px;font-size:22px}#emoPop small{font-size:10px;color:var(--mut)}
+#lsideTg{display:none}
+#iosHelp{position:fixed;inset:0;z-index:310;display:grid;place-items:center;background:rgba(4,8,22,.8);padding:18px}
+#iosHelp .glass{max-width:360px;padding:20px;border-radius:18px}#iosHelp h3{margin:0 0 10px;color:#ffd25e}#iosHelp ol{margin:0 0 10px;padding-left:20px;line-height:1.6}#iosHelp p{color:var(--mut);font-size:13.5px}
+#joy.float{transition:none}
+body.mob{--safeL:env(safe-area-inset-left,0px);--safeR:env(safe-area-inset-right,0px)}
+body.mob #joy{width:120px;height:120px;left:calc(14px + var(--safeL));bottom:14px;opacity:.85}
+body.mob #joy.float{opacity:1}
+body.mob #joyK{transform-origin:center}
+body.mob #actions{right:calc(10px + var(--safeR));bottom:10px;gap:6px;max-width:min(300px,52vw)}
+body.mob .act{width:64px;height:64px;font-size:9.5px;border-width:2px}
+body.mob .act .ico{width:22px!important;height:22px!important}
+body.mob .act .cdn{font-size:18px}
+body.mob #taskBox{left:calc(8px + var(--safeL));top:8px;width:min(230px,40vw);padding:7px 10px;font-size:12.5px;cursor:pointer}
+body.mob #taskList{display:none}
+body.mob #taskBox.open #taskList{display:block;max-height:calc(var(--vh,100vh) * .55);overflow:auto;margin-top:6px}
+body.mob #taskBox{padding-right:28px}body.mob #taskBox::after{content:'▾';position:absolute;right:10px;top:7px;font-size:14px;color:var(--mut);transition:transform .2s}body.mob #taskBox.open::after{transform:rotate(180deg)}
+body.mob #rightCol{right:calc(8px + var(--safeR));top:8px;width:min(260px,40vw);gap:6px}
+body.mob .rb{padding:6px 10px;gap:8px;cursor:pointer}body.mob .rb b{font-size:14px}
+body.mob #roleBox:not(.open) .rb small{display:none}
+body.mob #bottomL{left:auto;right:auto;bottom:auto;top:8px;left:calc(min(230px,40vw) + 18px + var(--safeL));gap:6px}
+body.mob #bottomL>button{width:44px;height:44px;padding:0!important;display:grid;place-items:center}
+body.mob .emoBtn{width:44px;height:44px;font-size:20px}
+body.mob #toasts{top:54px;max-width:70vw}
+body.mob #aqBox{right:50%;transform:translateX(50%);bottom:auto;top:56px;max-width:min(420px,80vw);padding:8px 10px;font-size:12.5px}
+body.mob #feed{font-size:12px}
+/* lobby */
+body.mob #lsideTg{display:flex;gap:6px;align-items:center;font-size:12.5px}
+body.mob #lSide{display:none}
+body.mob.lsideOpen #lSide{display:grid;max-height:calc(var(--vh,100vh) - 150px)}
+body.mob .lcard{min-width:0;padding:8px 12px}
+body.mob #lCode{font-size:26px}
+body.mob .lleft{left:calc(8px + var(--safeL));top:8px;max-width:44vw}
+body.mob .ltr{right:calc(8px + var(--safeR));top:8px;gap:6px}
+body.mob .ltr>button,body.mob .ltr>.pill{min-height:40px}
+body.mob #lStart .gold,body.mob #lStart button{font-size:18px;padding:10px 22px}
+body.mob #lchat{max-height:calc(var(--vh,100vh) * .5);bottom:70px}
+/* reuniones */
+body.mob .tipPill{display:none}
+body.mob #meet .mTitle,body.mob #mTitle{font-size:20px}
+/* menú en pantallas bajitas (móvil en horizontal) */
+@media (max-height:520px){
+ #menu{overflow:auto;align-items:flex-start;padding:10px 0}
+ #menu .mcard{margin:auto;max-height:none}
+ #menuCrew{display:none}
+ #menu h1{font-size:40px!important}
+}
+body.mob #menuCrew{display:none}
+body.mob.portrait .mtop{flex-wrap:wrap;gap:8px;padding:10px 12px}
+body.mob.portrait .mtop>div[style*="flex:1"]{order:9;flex:1 1 100%!important;min-width:0}
+body.mob.portrait .mtop .mtimer{margin-left:auto}
+body.mob.portrait #mIcon,body.mob.portrait #mCaller{transform:scale(.8);transform-origin:left center}
+body.mob.portrait #mTitle{font-size:19px}body.mob.portrait #mSub{font-size:12px}
+body.mob.portrait .mbody{grid-template-columns:1fr;overflow:auto;padding:10px;gap:10px}
+body.mob.portrait #mCards{grid-template-columns:repeat(2,minmax(0,1fr));max-height:calc(var(--vh,100vh) * .38)}
+body.mob.portrait .mchat{min-height:220px}
+body.mob #meet{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left))}
+body.mob #meet .tablet{padding:8px;border-radius:20px}
+body.mob #menu .mcard{padding-top:44px}
 </style>
 <div id="gear" class="overlay dim hide"><div class="pnl glass" style="width:min(400px,94vw)"><button class="mx" data-close="gear" data-ico="close"></button><h3 data-ico="gear" data-s="24">Opciones</h3><div id="gearBody"></div></div></div>
 
@@ -5387,7 +5465,9 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const show=(sel,on=true)=>$(sel).classList.toggle('hide',!on);
 const isShown=sel=>!$(sel).classList.contains('hide');
 const IS_CROS=/CrOS/.test(navigator.userAgent);
-const qualPref=()=>store.get('quality',IS_CROS?'baja':'alta');
+// en móviles se empieza en calidad baja (se puede subir en Opciones)
+const IS_MOB=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;
+const qualPref=()=>store.get('quality',IS_CROS||IS_MOB?'baja':'alta');
 // configuración remota del panel (anuncio, interruptores, roles); se guarda para la próxima vez
 const store={get(k,d){try{const v=localStorage.getItem('lun_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('lun_'+k,JSON.stringify(v))}catch(e){}}};
 // herramientas de desarrollador (elegir tu rol en la práctica, abrir la sala de prueba): solo para la cuenta del creador, comprobada en el servidor
@@ -10396,7 +10476,7 @@ const TIPS=['Si ves a alguien salir de una alcantarilla, ¡es un impostor (o un 
  'Pulsa M para ver el plano: las estrellas amarillas son tus tareas.','Los fantasmas pueden seguir a alguien con G para ver lo que hace.','En el Escondite, las alcantarillas te salvan… pero solo un rato.',
  'Usa "Mi repetición" en la reunión para recordar lo que viste antes.','Pulsa N para activar o silenciar el micro del chat de voz.','Si el anfitrión se va, otro jugador pasa a ser el anfitrión y la partida sigue.',
  'Las teclas 1 a 6 hacen emotes: saltar, girar, saludar, bailar, pensar y aplaudir.','En Marte, las tareas de fuera están lejos: no vayas solo.','El Guardián puede proteger una sala: nadie podrá matar dentro.'];
-function tipText(){return TIPS[Math.floor(Math.random()*TIPS.length)]}
+function tipText(){return touchTip(TIPS[Math.floor(Math.random()*TIPS.length)])}
 function loadBox(on,txt){let b=$('#loadBox');if(!b){b=document.createElement('div');b.id='loadBox';b.innerHTML='<div class="lb"><div class="spin"></div><b>Preparando la base…</b><p id="loadTip"></p></div>';document.body.appendChild(b)}
  if(on){$('#loadTip').innerHTML=ico('info',16)+' '+esc(txt||tipText());b.style.display='grid'}else b.style.display='none'}
 function withLoading(fn){loadBox(true);setTimeout(()=>{try{fn()}finally{setTimeout(()=>{if(S.phase!=='menu'||mode!=='client')loadBox(false)},400)}},80)}
@@ -11505,6 +11585,74 @@ async function devCheck(){const tok=ACC&&ACC.token;if(tok===devTok)return;devTok
  if(DEV.on!==ok){DEV.on=ok;if(S.phase==='lobby'){if(typeof renderLobbyHud==='function')renderLobbyHud();if(typeof renderLaptop==='function'&&isShown('#laptop'))renderLaptop()}}
  let c=$('#devChip');if(ok){if(!c){c=document.createElement('div');c.id='devChip';$('#menu').appendChild(c)}c.innerHTML=ico('wrench',13)+'Desarrollador'}else if(c)c.remove()}
 setInterval(devCheck,3000);setTimeout(devCheck,600);
+
+// =========================================================
+//  VERSIÓN PARA MÓVILES
+//  - body.mob en pantallas táctiles pequeñas (y body.portrait si está en vertical)
+//  - aviso para girar el móvil durante la partida
+//  - joystick flotante: aparece donde pongas el dedo en la mitad izquierda
+//  - botón de emotes, lista de tareas plegable, papel compacto, actividad del lobby plegable
+//  - instalar como app en iPhone (Compartir → Añadir a pantalla de inicio)
+//  - en Android: pantalla completa y horizontal al empezar
+// =========================================================
+const IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function mobCheck(){const t=document.body.classList.contains('touch')||'ontouchstart' in window||navigator.maxTouchPoints>0;const small=Math.min(innerWidth,innerHeight)<=560;
+ document.body.classList.toggle('mob',t&&small);document.body.classList.toggle('portrait',innerHeight>innerWidth);
+ document.documentElement.style.setProperty('--vh',innerHeight+'px');rotCheck()}
+addEventListener('resize',mobCheck);addEventListener('orientationchange',()=>setTimeout(mobCheck,250));
+
+// ---- girar el móvil ----
+function rotCheck(){const need=document.body.classList.contains('mob')&&document.body.classList.contains('portrait')&&['lobby','play','meeting'].includes(S.phase)&&!store.get('portraitOk',false);
+ let r=$('#rotBox');if(need&&!r){r=document.createElement('div');r.id='rotBox';
+  r.innerHTML=`<div class="rotIn"><div class="rotPh"><i></i></div><h2>Gira el móvil</h2><p>Lunáticos se juega mejor en horizontal: verás más del mapa y los botones no tapan nada.</p><button class="ghostb" id="rotKeep">Seguir en vertical</button></div>`;
+  document.body.appendChild(r);$('#rotKeep').onclick=()=>{store.set('portraitOk',true);rotCheck()}}
+ if(r)r.classList.toggle('hide',!need)}
+
+// ---- joystick flotante: el dedo en la mitad izquierda hace de joystick allí donde lo pongas ----
+{const J=$('#joy'),K=$('#joyK');let fid=null;
+ const fmv=e=>{const r=J.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width*.38),y=(e.clientY-r.top-r.height/2)/(r.height*.38);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}
+  joy.x=x;joy.y=y;K.style.transform=`translate(${x*r.width*.32}px,${y*r.width*.32}px)`};
+ addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||fid!=null||!document.body.classList.contains('mob'))return;if(S.phase!=='play'&&S.phase!=='lobby')return;
+  if(!renderer||e.target!==renderer.domElement)return;if(e.clientX>innerWidth*.45)return;if(VIEW==='pov'&&e.clientX>innerWidth*.3)return;
+  const w=J.offsetWidth||120;J.style.left=Math.max(8,e.clientX-w/2)+'px';J.style.top=Math.max(8,Math.min(innerHeight-w-8,e.clientY-w/2))+'px';J.style.bottom='auto';J.classList.add('float');
+  fid=e.pointerId;fmv(e)},true);
+ addEventListener('pointermove',e=>{if(e.pointerId===fid)fmv(e)},true);
+ const end=e=>{if(e.pointerId!==fid)return;fid=null;joy.x=joy.y=0;K.style.transform='';J.classList.remove('float');J.style.left='';J.style.top='';J.style.bottom=''};
+ addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true)}
+
+// ---- emotes con el dedo ----
+const EMOS=[['⬆️','Saltar'],['🔄','Girar'],['👋','Saludar'],['💃','Bailar'],['🤔','Pensar'],['👏','Aplaudir']];
+function emoBtns(){for(const host of['#bottomL','#lobbyHud .lhint']){const h=$(host);if(!h||h.querySelector('.emoBtn'))continue;
+  const b=document.createElement('button');b.className='emoBtn glass';b.title='Emotes';b.textContent='😀';b.onclick=e=>{e.stopPropagation();emoPop(b)};h.appendChild(b)}}
+function emoPop(b){let p=$('#emoPop');if(p){p.remove();return}p=document.createElement('div');p.id='emoPop';p.className='glass';
+ p.innerHTML=EMOS.map((x,i)=>`<button data-e="${i+1}"><span>${x[0]}</span><small>${x[1]}</small></button>`).join('');document.body.appendChild(p);
+ const r=b.getBoundingClientRect();p.style.left=Math.min(innerWidth-p.offsetWidth-8,Math.max(8,r.left))+'px';p.style.bottom=(innerHeight-r.top+8)+'px';
+ p.onclick=e=>{const x=e.target.closest('[data-e]');if(!x)return;if((S.phase==='lobby'||S.phase==='play')&&meP()&&(meP().alive||S.phase==='lobby'))sendToHost({t:'em',e:+x.dataset.e});p.remove()};
+ setTimeout(()=>addEventListener('pointerdown',function f(e){if(!e.target.closest('#emoPop')){p.remove();removeEventListener('pointerdown',f,true)}},true),50)}
+
+// ---- tareas plegables, papel compacto y actividad del lobby plegable ----
+$('#taskBox').addEventListener('click',()=>{if(document.body.classList.contains('mob'))$('#taskBox').classList.toggle('open')});
+$('#roleBox').addEventListener('click',()=>{if(document.body.classList.contains('mob'))$('#roleBox').classList.toggle('open')});
+function lsideBtn(){const c=$('#lobbyHud .lcard');if(!c||$('#lsideTg'))return;const b=document.createElement('button');b.id='lsideTg';b.className='ghostb';
+ b.innerHTML=ico('info',15)+'<span>Actividad y ajustes</span>';b.onclick=()=>document.body.classList.toggle('lsideOpen');c.appendChild(b)}
+
+// ---- consejos sin teclas en pantallas táctiles ----
+const TOUCHTIP=[[/Pulsa M para ver el plano/,'Toca el botón Mapa para ver el plano'],[/con G /,'con el botón Seguir '],[/Pulsa N para activar o silenciar el micro del chat de voz/,'Toca el botón del micro para activar o silenciar el chat de voz'],[/Las teclas 1 a 6 hacen emotes/,'El botón 😀 hace emotes']];
+function touchTip(t){if(!document.body.classList.contains('touch'))return t;for(const[a,b]of TOUCHTIP)t=t.replace(a,b);return t}
+
+// ---- instalar como app en iPhone: quita las barras de Safari y se ve a pantalla completa ----
+function iosInstall(){if(!IS_IOS||navigator.standalone||matchMedia('(display-mode: standalone)').matches)return;if($('#pwaBtn'))return;
+ const card=document.querySelector('#menu .mcard');if(!card)return;const b=document.createElement('button');b.id='pwaBtn';b.innerHTML=ico('download',16)+'<span>Instalar como app</span>';card.appendChild(b);
+ b.onclick=()=>{const m=document.createElement('div');m.id='iosHelp';m.innerHTML=`<div class="glass"><h3>Instálalo en tu iPhone</h3><ol><li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b> y pulsa <b>Añadir</b>.</li></ol><p>Así se abre a pantalla completa, sin las barras de Safari, como una app de verdad.</p><button class="gold" id="iosOk">Entendido</button></div>`;
+  document.body.appendChild(m);$('#iosOk').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}}}
+
+// ---- Android: pantalla completa y horizontal al entrar en una partida ----
+async function mobFull(){if(IS_IOS||!document.body.classList.contains('mob')||document.fullscreenElement||!document.documentElement.requestFullscreen)return;if(store.get('mobFull',true)===false)return;
+ try{await document.documentElement.requestFullscreen({navigationUI:'hide'});if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}}
+for(const id of['#btnCreate','#btnJoin','#btnTest','#btnTut'])$(id)&&$(id).addEventListener('click',mobFull);
+
+mobCheck();emoBtns();lsideBtn();setTimeout(iosInstall,800);
+setInterval(()=>{mobCheck();emoBtns();lsideBtn();if(S.phase!=='play'){$('#taskBox').classList.remove('open')}},1000);
 
 // =========================================================
 //  MENÚ, TECLADO Y ARRANQUE
