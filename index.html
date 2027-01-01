@@ -31,7 +31,7 @@ SOFTWARE.
 
 <html lang="es">
 <head>
-<script>window.LUN_BUILD='20261228134416';window.LUN_VER='18f';</script>
+<script>window.LUN_BUILD='20270101200231';window.LUN_VER='18g';</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='30%25' cy='20%25' r='90%25'%3E%3Cstop offset='0' stop-color='%233550c8'/%3E%3Cstop offset='.5' stop-color='%2316205e'/%3E%3Cstop offset='1' stop-color='%23080e2c'/%3E%3C/radialGradient%3E%3ClinearGradient id='moon' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4c2'/%3E%3Cstop offset='.5' stop-color='%23ffd25e'/%3E%3Cstop offset='1' stop-color='%23f29b26'/%3E%3C/linearGradient%3E%3CradialGradient id='shell' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.7' stop-color='%23dfe6f5'/%3E%3Cstop offset='1' stop-color='%23a9b5d3'/%3E%3C/radialGradient%3E%3ClinearGradient id='visor' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d2a6e'/%3E%3Cstop offset='.6' stop-color='%230b1238'/%3E%3Cstop offset='1' stop-color='%2305081c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='92' cy='104' r='5'/%3E%3Ccircle cx='420' cy='86' r='4' opacity='.85'/%3E%3Ccircle cx='440' cy='330' r='3.5' opacity='.7'/%3E%3Ccircle cx='62' cy='356' r='3' opacity='.6'/%3E%3Ccircle cx='170' cy='58' r='3' opacity='.7'/%3E%3Ccircle cx='466' cy='210' r='2.5' opacity='.6'/%3E%3Cpath d='M396 132l7 16 16 7-16 7-7 16-7-16-16-7 16-7z'/%3E%3C/g%3E%3C%21-- luna creciente --%3E%3Cpath d='M226 70a186 186 0 1 0 176 262a150 150 0 1 1-176-262z' fill='url(%23moon)'/%3E%3Ccircle cx='128' cy='214' r='18' fill='%23e09a33' opacity='.5'/%3E%3Ccircle cx='112' cy='312' r='12' fill='%23e09a33' opacity='.45'/%3E%3Ccircle cx='182' cy='384' r='14' fill='%23e09a33' opacity='.4'/%3E%3C%21-- casco de astronauta redondo dentro de la luna --%3E%3Cg transform='translate(300 262) rotate(14)'%3E%3Cellipse cx='6' cy='10' rx='104' ry='100' fill='%23050a24' opacity='.35'/%3E%3Ccircle cx='0' cy='0' r='98' fill='url(%23shell)' stroke='%230b1538' stroke-width='8'/%3E%3Crect x='-70' y='-46' width='140' height='96' rx='48' fill='url(%23visor)' stroke='%230b1538' stroke-width='7'/%3E%3Cellipse cx='-26' cy='0' rx='11' ry='15' fill='%2345e0ff'/%3E%3Cellipse cx='26' cy='0' rx='11' ry='15' fill='%2345e0ff'/%3E%3Cpath d='M-48 -26q18-14 44-10' stroke='%239fefff' stroke-width='9' stroke-linecap='round' fill='none' opacity='.75'/%3E%3Crect x='-7' y='-128' width='14' height='34' rx='6' fill='%23ffd25e'/%3E%3Ccircle cx='0' cy='-132' r='13' fill='%23ff5d6c' stroke='%230b1538' stroke-width='5'/%3E%3Ccircle cx='-98' cy='6' r='14' fill='%23c7d1ea' stroke='%230b1538' stroke-width='6'/%3E%3Ccircle cx='98' cy='6' r='14' fill='%23c7d1ea' stroke='%230b1538' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E ">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -895,6 +895,8 @@ body.mob.portrait .mchat{min-height:220px}
 body.mob #meet{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left))}
 body.mob #meet .tablet{padding:8px;border-radius:20px}
 body.mob #menu .mcard{padding-top:44px}
+#invBan{display:flex;align-items:center;gap:8px;text-align:left;margin:0 0 12px;padding:10px 12px;border-radius:14px;font-size:13.5px;background:rgba(75,224,138,.13);border:1px solid rgba(75,224,138,.45);color:#dcffe9}
+#shareLink{padding:8px;margin-left:4px}#shareLink.hide{display:none}
 </style>
 <div id="gear" class="overlay dim hide"><div class="pnl glass" style="width:min(400px,94vw)"><button class="mx" data-close="gear" data-ico="close"></button><h3 data-ico="gear" data-s="24">Opciones</h3><div id="gearBody"></div></div></div>
 
@@ -5787,7 +5789,7 @@ const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:
 // ---------- estado ----------
 const SET_KEYS=['imp','killCd','killDist','speed','impSpeed','vision','impVision','tasks','disc','vote','emerg','emergCd','confirm','anon','bots','testRole','roles'];
 const SLOWS=[0,3,5,10,20];
-const DEFSET={chatMode:0,chatSlow:0,dark:false,names:true,visTasks:true,ventTime:8,sabCd:30,voice:1,map:0,gm:0,gmTime:240,gmFinal:60,taskSec:4,ventUses:3,imp:1,killCd:25,killDist:1,speed:1,impSpeed:1,vision:1,impVision:1.4,tasks:4,longTasks:2,disc:15,vote:45,emerg:1,emergCd:15,confirm:true,anon:false,bots:7,testRole:'random',roles:Object.fromEntries([...CREW_SP,...IMP_SP,'bufon'].map(r=>[r,true]))};
+const DEFSET={chatMode:0,chatSlow:0,fill:0,dark:false,names:true,visTasks:true,ventTime:8,sabCd:30,voice:1,map:0,gm:0,gmTime:240,gmFinal:60,taskSec:4,ventUses:3,imp:1,killCd:25,killDist:1,speed:1,impSpeed:1,vision:1,impVision:1.4,tasks:4,longTasks:2,disc:15,vote:45,emerg:1,emergCd:15,confirm:true,anon:false,bots:7,testRole:'random',roles:Object.fromEntries([...CREW_SP,...IMP_SP,'bufon'].map(r=>[r,true]))};
 const ME={id:null,name:'',look:{color:0,hat:0,outfit:0,visor:0,pet:0}};
 let mode=null; // 'host' | 'client' | 'test'
 const S={doorsClosed:{},doorCd:{},sabReadyAt:0,gm:0,gmEnd:0,reveal:[],infected:{},camUsers:{},phase:'menu',players:{},bodies:{},settings:JSON.parse(JSON.stringify(DEFSET)),hostId:null,code:'',taskDone:0,taskTotal:0,sab:null,shape:{},scan:{},countdown:0};
@@ -6187,6 +6189,12 @@ function hostSetBots(n){
  while(bots.length<n){const id='bot'+(++H.botSeq);const nm=BOTNAMES.find(x=>!usedN.has(x))||('Bot '+H.botSeq);usedN.add(nm);hostAddPlayer(id,nm,{hat:Math.floor(Math.random()*HATS.length),outfit:Math.floor(Math.random()*OUTFITS.length),visor:Math.floor(Math.random()*VISORS.length),pet:Math.random()<.3?1+Math.floor(Math.random()*(PETS.length-1)):0},true);bots.push(S.players[id])}
  S.settings.bots=n;pushLobby();
 }
+// bots de relleno en salas de verdad: si hay menos personas que «fill», el anfitrión completa con bots;
+// cuando entra alguien, ocupa el sitio de un bot
+function hostFill(force){if(mode!=='host'||isTest()||S.phase!=='lobby'||!H||!H.p)return;const f=(S.settings.fill|0);
+ const ps=Object.values(S.players),humans=ps.filter(p=>!p.bot).length,bots=ps.length-humans;const want=f?Math.max(0,Math.min(MAXP-humans,f-humans)):0;
+ if(want!==bots||force&&want!==bots){const keep=S.settings.bots;hostSetBots(want);S.settings.bots=keep}}
+setInterval(()=>{try{hostFill()}catch(e){}},1000);
 function pushLobby(){bcast({t:'lobby',succ:H.succ,players:Object.values(S.players).map(p=>({id:p.id,name:p.name,look:p.look,bot:p.bot,x:p.x,z:p.z,off:!!p.off,pp:p.pp,acct:p.acct||null,net:p.bot?'b':p.id===S.hostId?'h':conns[p.id]?(conns[p.id]._relay?'r':'d'):mode==='test'?'h':'x'})),settings:S.settings,hostId:S.hostId,code:S.code,kv:kvPublic(),test:isTest()})}
 function hostSys(text){bcast({t:'chat',from:null,text,sys:true})}
 function hostDrop(id,why){
@@ -8382,7 +8390,7 @@ function onEnd(m){
  $('#endTitle').textContent=title;$('#endReason').textContent=m.reason;
  $('#endMe').textContent=mine?(won?'¡Has ganado!':'Has perdido…'):'';$('#endMe').className=won?'win':'lose';
  try{statsOnEnd(m,won)}catch(e){}
- const earn=(mine?15:0)+(won?35:0);if(earn)addCoins(earn);PRIV.earned+=earn;
+ let earn=(mine?15:0)+(won?35:0);if(mode==='test'&&earn)earn=Math.max(1,Math.round(earn*.4));if(earn)addCoins(earn);PRIV.earned+=earn;
  $('#endAw').innerHTML=(m.aw||[]).map((a,k)=>{const ps=(a.ids||[a.id]).map(id=>S.players[id]).filter(Boolean);if(!ps.length)return '';return `<div class="aw" style="animation-delay:${.4+k*.15}s"><div class="awi">${ico(a.i,20)}</div><div class="awp">${ps.map(p=>avSvg(p.color,30,!p.alive,p.look&&p.look.visor)).join('')}</div><div><small>${esc(a.t)}</small><b>${esc(ps.map(p=>p.name).join(', '))}</b><span>${esc(a.v)}</span></div></div>`}).join('');
  $('#endCoins').innerHTML=PRIV.earned?`${ico('coin',22)} +${PRIV.earned} luna${PRIV.earned===1?"":"s"}`:'';
  const ps=Object.values(S.players).sort((a,b)=>{const ta=winsEnd(m,a.id)?1:0,tb=winsEnd(m,b.id)?1:0;return tb-ta});
@@ -8462,7 +8470,7 @@ $('#gearBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.
 // =========================================================
 let lapCat='modo';
 const LAPCATS=[
- {id:'modo',n:'Modo de juego',i:'timer'},{id:'general',n:'General',i:'gear'},{id:'imp',n:'Impostores',i:'knife'},{id:'tasks',n:'Tareas',i:'check'},{id:'meet',n:'Reuniones',i:'megaphone'},{id:'roles',n:'Roles',i:'mask'},{id:'rcfg',n:'Ajustes de roles',i:'wrench'},{id:'test',n:'Bots',i:'bot',test:true}
+ {id:'modo',n:'Modo de juego',i:'timer'},{id:'general',n:'General',i:'gear'},{id:'imp',n:'Impostores',i:'knife'},{id:'tasks',n:'Tareas',i:'check'},{id:'meet',n:'Reuniones',i:'megaphone'},{id:'roles',n:'Roles',i:'mask'},{id:'rcfg',n:'Ajustes de roles',i:'wrench'},{id:'test',n:'Bots',i:'bot',test:true},{id:'botsr',n:'Bots',i:'bot',real:true}
 ];
 const STEPS={
  gm:{n:'Modo de juego',min:0,max:2,step:1,lbl:['Clásico','Escondite','Infección']},voice:{n:'Chat de voz',min:0,max:2,step:1,lbl:['Desactivado','Por cercanía','Toda la sala']},chatMode:{n:'Chat de texto',min:0,max:2,step:1,lbl:['Libre','Solo emojis','Desactivado']},chatSlow:{n:'Modo lento del chat',min:0,max:4,step:1,lbl:['Desactivado','3 s','5 s','10 s','20 s']},map:{n:'Mapa',min:0,max:2,step:1,lbl:['Base Selene','Colonia de Marte','Estación Órbita']},ventUses:{n:'Usos de alcantarilla por jugador',min:1,max:5,step:1},ventTime:{n:'Segundos que puedes estar dentro de la alcantarilla',min:3,max:30,step:1,suf:' s'},gmFinal:{n:'Tiempo final (el buscador ve dónde estáis cada 5 s)',min:0,max:120,step:15,suf:' s'},taskSec:{n:'Segundos que quita cada tarea',min:0,max:15,step:1,suf:' s'},gmTime:{n:'Duración (Escondite e Infección)',min:60,max:600,step:30,suf:' s'},
@@ -8470,18 +8478,19 @@ const STEPS={
  sabCd:{n:'Espera entre sabotajes',min:10,max:90,step:5,suf:' s'},killCd:{n:'Recarga de matar',min:10,max:60,step:2.5,suf:' s'},killDist:{n:'Distancia para matar',min:0,max:2,step:1,lbl:['Corta','Normal','Larga']},
  tasks:{n:'Tareas cortas por jugador',min:1,max:10,step:1},longTasks:{n:'Tareas largas por jugador',min:0,max:4,step:1},
  emerg:{n:'Reuniones de emergencia',min:0,max:5,step:1},emergCd:{n:'Espera del botón',min:0,max:60,step:5,suf:' s'},disc:{n:'Tiempo de debate',min:0,max:120,step:5,suf:' s'},vote:{n:'Tiempo de votación',min:15,max:300,step:15,suf:' s'},
- bots:{n:'Bots',min:2,max:19,step:1}
+ bots:{n:'Bots',min:2,max:19,step:1},
+ fill:{n:'Rellenar con bots hasta',d:'Si sois pocos, los bots completan la sala. Cuando entra alguien, ocupa el sitio de un bot. La partida cuenta como real; para el ranking hacen falta 3 personas.',min:0,max:15,step:1,lbl:['No rellenar',...Array.from({length:15},(_,i)=>`${i+1} jugadores`)]}
 };
-const CATKEYS={modo:['gm','gmTime','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],test:['bots','testRole']};
+const CATKEYS={modo:['gm','gmTime','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],test:['bots','testRole'],botsr:['fill']};
 function openLaptop(){if(amHost()){LAPSNAP=JSON.stringify(S.settings);LAPMODE=false}$('#lapSave').classList.toggle('hide',!amHost());renderLaptop();show('#laptop');$('#laptop .lap').classList.remove('on');void $('#laptop .lap').offsetWidth;$('#laptop .lap').classList.add('on');beep(700,.06)}
 // ---------- cada modo tiene su configuración ----------
 const MODEKEYS=['ventUses','gmFinal','taskSec','imp','speed','impSpeed','vision','impVision','killCd','killDist','tasks','longTasks','gmTime','emerg','emergCd','disc','vote'];
 const MODEPRESET={0:{imp:1,speed:1,impSpeed:1,vision:1,impVision:1.4,killCd:25,killDist:1,tasks:4,longTasks:2,gmTime:240,emerg:1,emergCd:15,disc:15,vote:45},
  1:{ventUses:3,gmFinal:60,taskSec:4,imp:1,speed:1,impSpeed:1.25,vision:1,impVision:1.5,killCd:25,killDist:1,tasks:5,longTasks:1,gmTime:300,emerg:1,emergCd:15,disc:15,vote:45},
  2:{gmFinal:60,taskSec:4,imp:1,speed:1,impSpeed:1.1,vision:1,impVision:1.2,killCd:10,killDist:1,tasks:4,longTasks:1,gmTime:240,emerg:1,emergCd:15,disc:15,vote:45}};
-const MODECATS={0:{modo:['gm','map','pub','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks','visTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],roles:1,rcfg:1,test:['bots','testRole']},
- 1:{modo:['gm','map','pub','gmTime','gmFinal','dark','names','modeinfo'],general:['speed','impSpeed','vision','impVision','ventUses','ventTime','voice','chatMode','chatSlow'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']},
- 2:{modo:['gm','map','pub','gmTime','modeinfo'],general:['speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole']}};
+const MODECATS={0:{modo:['gm','map','pub','modeinfo'],general:['imp','speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist','sabCd'],tasks:['tasks','longTasks','visTasks'],meet:['emerg','emergCd','disc','vote','confirm','anon'],roles:1,rcfg:1,test:['bots','testRole'],botsr:['fill']},
+ 1:{modo:['gm','map','pub','gmTime','gmFinal','dark','names','modeinfo'],general:['speed','impSpeed','vision','impVision','ventUses','ventTime','voice','chatMode','chatSlow'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole'],botsr:['fill']},
+ 2:{modo:['gm','map','pub','gmTime','modeinfo'],general:['speed','impSpeed','vision','impVision','voice','chatMode','chatSlow'],imp:['killCd','killDist'],tasks:['tasks','longTasks','taskSec'],test:['bots','testRole'],botsr:['fill']}};
 function stepName(k){const gm=S.settings.gm|0;if(gm===1)return{impSpeed:'Velocidad del buscador',impVision:'Visión del buscador'}[k]||STEPS[k].n;if(gm===2)return{impSpeed:'Velocidad de los infectados',impVision:'Visión de los infectados',killCd:'Recarga de contagio',killDist:'Distancia para contagiar'}[k]||STEPS[k].n;return STEPS[k].n}
 function switchMode(nv){const s=S.settings,ov=s.gm|0;if(nv===ov)return;s.prof=s.prof||{};
  s.prof[ov]=Object.fromEntries(MODEKEYS.map(k=>[k,s[k]]));Object.assign(s,MODEPRESET[nv],s.prof[nv]||{});s.gm=nv;
@@ -8491,7 +8500,7 @@ let LAPMODE=false;
 function fmtStep(k,v){const d=STEPS[k];if(d.lbl)return d.lbl[v];return(Number.isInteger(v)?v:v.toFixed(2).replace(/0$/,''))+(d.suf||'')}
 function renderLaptop(){
  const host=amHost();const s=S.settings;const test=isTest();
- const MC=MODECATS[s.gm|0];$('#lapSide').innerHTML=LAPCATS.filter(c=>(!c.test||test)&&MC[c.id]).map(c=>`<button data-c="${c.id}" class="${lapCat===c.id?'on':''}">${ico(c.i,22)}<span>${c.n}</span></button>`).join('');
+ const MC=MODECATS[s.gm|0];$('#lapSide').innerHTML=LAPCATS.filter(c=>(!c.test||test)&&(!c.real||!test)&&MC[c.id]).map(c=>`<button data-c="${c.id}" class="${lapCat===c.id?'on':''}">${ico(c.i,22)}<span>${c.n}</span></button>`).join('');
  let h=`<h3>${esc((LAPCATS.find(c=>c.id===lapCat)||{}).n||'')}</h3>${host?'':`<p class="ro">${ico('lock',16)} Solo el anfitrión puede cambiar los ajustes.</p>`}`;
  if(lapCat==='roles'){
   for(const team of['crew','imp','neutral']){h+=`<h4 style="color:${TEAMCOL[team]}">${TEAMNAME[team]}</h4><div class="rolegrid">`;
@@ -8506,7 +8515,7 @@ function renderLaptop(){
     else h+=`<div class="srow"><span>${c.n}</span><div class="stepper"><button data-rk="${r}|${c.k}" data-d="-1" ${host?'':'disabled'}>−</button><output>${c.k==='shots'&&v>=9?'Sin límite':(Number.isInteger(v)?v:v.toFixed(1))+(c.suf||'')}</output><button data-rk="${r}|${c.k}" data-d="1" ${host?'':'disabled'}>+</button></div></div>`}
    h+='</div>'}
  }else for(const k of (MC[lapCat]&&MC[lapCat].length?MC[lapCat]:CATKEYS[lapCat])||[]){
-  if(STEPS[k])h+=`<div class="srow"><span>${stepName(k)}</span><div class="stepper"><button data-k="${k}" data-d="-1" ${host?'':'disabled'}>−</button><output>${fmtStep(k,s[k])}</output><button data-k="${k}" data-d="1" ${host?'':'disabled'}>+</button></div></div>`;
+  if(STEPS[k])h+=`<div class="srow"><span>${stepName(k)}${STEPS[k].d?` <small class="sdesc">${STEPS[k].d}</small>`:''}</span><div class="stepper"><button data-k="${k}" data-d="-1" ${host?'':'disabled'}>−</button><output>${fmtStep(k,s[k])}</output><button data-k="${k}" data-d="1" ${host?'':'disabled'}>+</button></div></div>`;
   else if(k==='dark'||k==='names'){const on=k==='dark'?!!s.dark:s.names!==false;h+=`<div class="srow"><span>${ico(k==='dark'?'flash':'tag',16)} ${k==='dark'?'Modo linterna':'Ver los nombres de los demás'} <small class="sdesc">${k==='dark'?'A oscuras: cada uno enciende y apaga su linterna con Espacio, y todos ven lo que alumbran los demás.':'Si lo quitas, nadie ve los nombres encima de los jugadores: más difícil reconocer a quién has visto.'}</small></span><button class="toggle ${on?'on':''}" data-t="${k}" ${host?'':'disabled'}><i></i></button></div>`}
   else if(k==='visTasks'){const on=s.visTasks!==false;h+=`<div class="srow"><span>${ico('eye',16)} Tareas visuales <small class="sdesc">Algunas tareas (la basura, los asteroides y el escáner) se ven desde fuera: quien las hace demuestra que es inocente.</small></span><button class="toggle ${on?'on':''}" data-t="visTasks" ${host?'':'disabled'}><i></i></button></div>`}
   else if(k==='pub'){if(!test)h+=`<div class="srow"><span>${ico('globe',16)} Partida pública <small class="sdesc">${s.pub?'Sale en «Partidas públicas»: puede entrar cualquiera.':'Privada: solo entra quien tenga el código.'}</small></span><button class="toggle ${s.pub?'on':''}" data-t="pub" ${host?'':'disabled'}><i></i></button></div>`}
@@ -8518,7 +8527,7 @@ function renderLaptop(){
 }
 $('#lapSide').onclick=e=>{const b=e.target.closest('button');if(!b)return;lapCat=b.dataset.c;beep(600,.03);renderLaptop()};
 $('#lapMain').onclick=e=>{if(!amHost())return;const b=e.target.closest('button');if(!b)return;const s=S.settings;
- if(b.dataset.k){const k=b.dataset.k,d=STEPS[k];let v=+(s[k]+(+b.dataset.d)*d.step).toFixed(2);v=Math.max(d.min,Math.min(d.max,v));if(k==='bots'){hostSetBots(v)}else if(k==='gm'){switchMode(v);pushLobby()}else{s[k]=v;pushLobby()}beep(650,.03)}
+ if(b.dataset.k){const k=b.dataset.k,d=STEPS[k];let v=+(s[k]+(+b.dataset.d)*d.step).toFixed(2);v=Math.max(d.min,Math.min(d.max,v));if(k==='bots'){hostSetBots(v)}else if(k==='fill'){s[k]=v;hostFill(true);pushLobby()}else if(k==='gm'){switchMode(v);pushLobby()}else{s[k]=v;pushLobby()}beep(650,.03)}
  if(b.dataset.t){s[b.dataset.t]=!s[b.dataset.t];pushLobby()}
  if(b.dataset.r){s.roles[b.dataset.r]=!s.roles[b.dataset.r];pushLobby()}
  if(b.dataset.rk||b.dataset.rt){const[r,k]=(b.dataset.rk||b.dataset.rt).split('|');const c=ROLECFG[r].find(q=>q.k===k);s.rc=s.rc||{};s.rc[r]=s.rc[r]||{};
@@ -10283,6 +10292,7 @@ function hostConnData(conn,m){if(!m||typeof m!=='object')return;conn._rx=now();
  if(m.t==='join'){
   if(conn.provider&&conn.provider._retired){conn.send({t:'error',k:'code',text:'Ese código de sala ya no sirve: el anfitrión lo ha cambiado. Pídele el nuevo.'});setTimeout(()=>conn.close(),500);return}
   if(S.phase!=='lobby'){conn.send({t:'error',k:'started',text:'Están jugando ahora mismo. Cuando acabe la partida y vuelvan al lobby, podrás entrar.'});setTimeout(()=>conn.close(),500);return}
+  if(Object.keys(S.players).length>=MAXP&&S.phase==='lobby'){const b=Object.values(S.players).find(p=>p.bot);if(b){delete S.players[b.id];delete H.p[b.id]}}
   if(Object.keys(S.players).length>=MAXP){conn.send({t:'error',k:'full',text:'Ya hay '+MAXP+' jugadores dentro, que es el máximo. Espera a que alguien salga o pide otra sala.'});setTimeout(()=>conn.close(),500);return}
   // la misma cuenta no puede estar dos veces en la sala
   const acct=m.acct?String(m.acct).toLowerCase():null;
@@ -10969,7 +10979,7 @@ async function roomsLoad(){const box=$('#roomsList');if(!box)return;$('#roomsUpd
 const GMN=['Clásico','Escondite','Infección'],MAPN=()=>MAPS.map(m=>m.n);
 function roomsRender(list){const box=$('#roomsList');
  if(!list.length){box.innerHTML=`<div class="rempty">${ico('globe',34)}<b>Ahora mismo no hay partidas públicas</b><span>Crea una tú marcando «Pública» y aparecerá aquí para los demás.</span></div>`;return}
- box.innerHTML=list.map(r=>{const i=r.info||{};const inGame=i.ph&&i.ph!=='lobby';const full=(i.n+(i.bots||0))>=(i.max||20);
+ box.innerHTML=list.map(r=>{const i=r.info||{};const inGame=i.ph&&i.ph!=='lobby';const full=i.n>=(i.max||20);
   const chips=[[i.gm===1?'eye':i.gm===2?'radiation':'knife',GMN[i.gm|0]||'Clásico'],['map',MAPN()[i.map|0]||'Base Selene'],
    ...(i.gm===1?[['timer',Math.round((i.gmTime||240)/60)+' min']]:[['knife',(i.imp||1)+' impostor'+((i.imp|0)===1?'':'es')]]),
    ['run','Velocidad '+(+i.speed||1)+'×'],...(i.gm===0?[['skull','Matar cada '+(i.killCd|0)+' s'],['mask',(i.roles|0)+' roles']]:[]),['check',(i.tasks|0)+'+'+(i.longTasks|0)+' tareas'],...(i.voice?[['mic','Chat de voz']]:[])];
@@ -11653,6 +11663,37 @@ for(const id of['#btnCreate','#btnJoin','#btnTest','#btnTut'])$(id)&&$(id).addEv
 
 mobCheck();emoBtns();lsideBtn();setTimeout(iosInstall,800);
 setInterval(()=>{mobCheck();emoBtns();lsideBtn();if(S.phase!=='play'){$('#taskBox').classList.remove('open')}},1000);
+
+// =========================================================
+//  ENLACE DE INVITACIÓN Y AVISO DE SALAS DE AMIGOS
+//  - «…/?sala=ABCD» rellena el código y entra solo si ya tienes nombre
+//  - botón en el lobby para copiar o compartir el enlace (en el móvil abre el menú de compartir)
+//  - si un amigo abre una sala y tú estás en el menú, te sale un aviso para unirte
+// =========================================================
+const inviteUrl=code=>location.origin+location.pathname+'?sala='+encodeURIComponent(code);
+{const q=new URLSearchParams(location.search).get('sala')||(location.hash.length===5?location.hash.slice(1):'');const code=String(q||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(code.length>=4&&code.length<=6){$('#codeIn').value=code;history.replaceState(null,'',location.pathname);
+  const card=$('#menu .mcard');if(card){const b=document.createElement('div');b.id='invBan';b.innerHTML=`${ico('users',18)}<span>Te han invitado a la sala <b>${esc(code)}</b>. ${store.get('name','')?'Entrando…':'Escribe tu nombre y pulsa <b>Unirse</b>.'}</span>`;card.insertBefore(b,card.querySelector('.mform'))}
+  // con nombre guardado, entra directamente cuando el juego ha cargado
+  if(store.get('name',''))setTimeout(()=>{if(S.phase==='menu'&&mode==null&&$('#nameIn').value.trim()){$('#btnJoin').click();setTimeout(()=>$('#invBan')&&$('#invBan').remove(),4000)}},1200)}}
+// botón para compartir el enlace (solo en salas de verdad)
+{const cc=$('#copyCode');if(cc){const b=document.createElement('button');b.id='shareLink';b.className='ghostb';b.title='Compartir enlace de invitación';b.innerHTML=ico('send',16);cc.after(b);
+ b.onclick=async()=>{const url=inviteUrl(S.code);const text=`¡Únete a mi partida de Lunáticos! Sala ${S.code}`;
+  if(navigator.share&&document.body.classList.contains('touch')){try{await navigator.share({title:'Lunáticos',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('Enlace copiado: pégalo en WhatsApp y tus amigos entrarán directos.',3200,'copy')}catch(e){toast(url,6000,'copy')}}}}
+setInterval(()=>{const b=$('#shareLink');if(b)b.classList.toggle('hide',isTest()||!S.code||S.phase==='menu')},1000);
+
+// ---- aviso cuando un amigo abre una sala ----
+const FRSEEN=new Set();let frT=0;
+async function friendRooms(){if(!ACC||accSandbox()||S.phase!=='menu'||document.hidden)return;if(Date.now()-frT<20000)return;frT=Date.now();
+ let L;try{L=await rpc('lun_friends_list',{p_token:ACC.token})}catch(e){return}
+ for(const f of L||[]){if(f.st!=='ok'||!f.on||!f.room||f.phase!=='lobby')continue;const k=f.user+'|'+f.room;if(FRSEEN.has(k))continue;FRSEEN.add(k);
+  if(document.querySelectorAll('.invCard').length>=2)continue;
+  const c=document.createElement('div');c.className='glass invCard';
+  c.innerHTML=`${ico('users',20)}<div><b>${esc(f.name)} ha abierto una sala</b><small>Código ${esc(f.room)}${f.pub?' · pública':''}</small></div><button class="gold">Unirse</button><button class="mx2">${ico('close',14)}</button>`;
+  document.body.appendChild(c);try{SFX.post&&SFX.post()}catch(e){}const close=()=>c.remove();setTimeout(close,40000);
+  c.querySelector('.mx2').onclick=close;c.querySelector('.gold').onclick=()=>{close();socJoin(f.room)}}}
+setInterval(friendRooms,5000);
 
 // =========================================================
 //  MENÚ, TECLADO Y ARRANQUE
